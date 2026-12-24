@@ -46,19 +46,20 @@
 
 .tariff-card .tariff-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.tariff-actions{display:flex;gap:8px}.tariff-actions button{min-width:125px}.tariff-result{margin-top:12px;border-radius:13px;padding:12px 14px;font-size:12px;line-height:1.9;border:1px solid #dbe3ec;background:#f7fafd}.tariff-result.ok{background:#eaf8f1;border-color:#cce9d9;color:#166b4b}.tariff-result.special{background:#f1efff;border-color:#ded9fa;color:#44369a}.tariff-result.no{background:#fff7e5;border-color:#f2dda8;color:#78570d}.tariff-code{font-weight:800;direction:ltr;display:inline-block}.tariff-meta{font-size:10px;color:#64748b;margin-top:6px}@media(max-width:600px){.tariff-card .tariff-grid{grid-template-columns:1fr}.tariff-actions{flex-direction:column}.tariff-actions button{width:100%}}
 @media print{.tariff-card{display:none}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{border:1px solid #dbe3ec;border-radius:14px;padding:12px;background:#f7fafd}.col.new{background:#eef4ff;border-color:#b9cdf5}.col h3{margin:0;font-size:16px;color:#17324d}.col .sub{font-size:10px;color:#64748b;margin:3px 0 8px}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #dbe3ec;font-size:12px}.kv b{color:#17324d}.fin{margin-top:9px;text-align:center;background:#fff;border-radius:11px;padding:10px}.fin small{display:block;font-size:10px;color:#64748b}.fin strong{font-size:21px;color:#16845b}.fin em{display:block;font-style:normal;font-size:11px;margin-top:4px}.fin em.exp{color:#c0392b;font-weight:bold}.diffline{margin-top:10px;text-align:center;font-weight:bold;font-size:13px;color:#7c2d12;background:#fff1e6;border-radius:10px;padding:9px}@media(max-width:600px){.cmp{grid-template-columns:1fr 1fr}.fin strong{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="header">
-<div class="brand"><div class="logo">▣</div><div><h1>سامانه محاسبه مهلت حواله‌های ارزی</h1><p>محاسبه دقیق مهلت، بند قابل اعمال و سررسید نهایی بر اساس تاریخ حواله</p></div></div>
+<div class="brand"><div class="logo">▣</div><div><h1>سامانه محاسبه مهلت حواله‌های ارزی</h1><p>محاسبه مهلت به دو روش: قدیم و بخشنامه ۳۸۰۰، با تمدید اصلاحیه پنجم مقاوم‌سازی</p></div></div>
 <div class="badges"><span class="badge">نسخه حرفه‌ای</span><span class="badge">اعداد فارسی و انگلیسی</span><span class="badge">مناسب موبایل</span></div>
 </header>
 
 <section class="card tariff-card">
 <h2 class="title"><span class="title-icon">⌕</span> جستجوی کد تعرفه</h2>
 <div class="tariff-grid">
-<div class="field"><label>کد تعرفه ۸ رقمی</label><input id="tariffSearch" inputmode="numeric" maxlength="8" placeholder="مثال: ۸۴۱۳۱۹۰۰"><div class="hint">این بخش فقط برای شناسایی فهرست تعرفه است و هیچ اثری بر محاسبه مهلت ندارد.</div></div>
+<div class="field"><label>کد تعرفه ۸ رقمی</label><input id="tariffSearch" inputmode="numeric" maxlength="8" placeholder="مثال: ۸۴۱۳۱۹۰۰"><div class="hint">اگر کد در فهرست ۳۵۲/۷۴ باشد، نوع کالا خودکار انتخاب می‌شود.</div></div>
 <div class="tariff-actions"><button class="primary" onclick="searchTariff()">⌕ جستجو</button><button class="secondary" onclick="clearTariffSearch()">⌫ پاک کردن</button></div>
 </div>
 <div id="tariffResult" class="tariff-result" style="display:none"></div>
@@ -68,27 +69,43 @@
 <section class="card input-card">
 <h2 class="title"><span class="title-icon">▦</span> اطلاعات حواله</h2>
 <div class="grid">
-<div class="field"><label>تاریخ صدور حواله</label><input id="issue" inputmode="numeric" maxlength="10" placeholder="۱۴۰۴/۱۱/۱۳"><div class="hint">مثال: ۱۴۰۴۱۱۱۳</div></div>
-<div class="field"><label>سررسید بر مبنای پیوست ۸</label><input id="due" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۰۷/۰۸"><div class="hint">مثال: ۱۴۰۵۰۷۰۸</div></div>
+<div class="field"><label>تاریخ صدور حواله</label><input id="issue" inputmode="numeric" maxlength="10" placeholder="۱۴۰۴/۰۵/۱۹"><div class="hint">مثال: ۱۴۰۴۰۵۱۹</div></div>
+<div class="field"><label>نوع کالا</label><select id="grp" style="width:100%;padding:13px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:14px Tahoma">
+<option value="oth_p">سایر کالاها و اساسی - واحد تولیدی</option>
+<option value="oth_n">سایر کالاها و اساسی - واحد غیرتولیدی</option>
+<option value="mach">ماشین‌آلات با تأییدیه دوره ساخت</option>
+<option value="l352">۳۵۲ / ۷۴ ردیف خط تولید</option>
+<option value="cocoa">دانه کاکائو</option>
+</select><div class="hint">با جستجوی کد تعرفه، ۳۵۲/۷۴ خودکار انتخاب می‌شود.</div></div>
+<div class="field"><label>سررسید پیوست ۸ قدیم (اختیاری)</label><input id="due" inputmode="numeric" maxlength="10" placeholder="خالی = محاسبه خودکار"><div class="hint">اگر سررسید سامانه را دارید وارد کنید؛ وگرنه از تاریخ حواله حساب می‌شود.</div></div>
 </div>
 <div id="error" class="error"></div>
-<div class="actions"><button class="primary" onclick="calculate()">▣ محاسبه مهلت</button><button class="secondary" onclick="resetForm()">⌫ پاک کردن</button><button class="secondary" onclick="fillSample()">نمونه</button></div>
+<div class="actions"><button class="primary" onclick="calculate()">▣ محاسبه دو روش</button><button class="secondary" onclick="resetForm()">⌫ پاک کردن</button><button class="secondary" onclick="fillSample()">نمونه</button></div>
 </section>
 
 <section id="result" class="card result">
-<h2 class="result-title">▤ نتیجه محاسبات</h2>
-<div class="result-grid">
-<div class="result-box green"><div class="r-icon">▣</div><small>بند قابل اعمال</small><strong id="clause">—</strong></div>
-<div class="result-box orange"><div class="r-icon">◷</div><small>میزان تمدید</small><strong id="extension">—</strong></div>
-<div class="result-box blue"><div class="r-icon">▦</div><small>سررسید بر مبنای پیوست ۸</small><strong id="rDue">—</strong></div>
-<div class="result-box purple"><div class="r-icon">◉</div><small>مهلت نهایی</small><strong id="finalDate">—</strong></div>
+<h2 class="result-title">▤ نتیجه: روش قدیم و روش بخشنامه ۳۸۰۰</h2>
+<div class="cmp">
+<div class="col old"><h3>روش قدیم</h3><div class="sub">انتقال ۳۰ + اسناد حمل + ترخیص ۳۰</div>
+<div class="kv"><span>مهلت پایه</span><b id="oDays">—</b></div>
+<div class="kv"><span>سررسید پیوست ۸</span><b id="oDue">—</b></div>
+<div class="kv"><span>بند اصلاحیه پنجم</span><b id="oCl">—</b></div>
+<div class="kv"><span>تمدید</span><b id="oExt">—</b></div>
+<div class="fin"><small>مهلت نهایی</small><strong id="oFin">—</strong><em id="oLeft"></em></div></div>
+<div class="col new"><h3>روش ۳۸۰۰</h3><div class="sub">یک مهلت: از صدور حواله تا سند ترخیص</div>
+<div class="kv"><span>مهلت پایه</span><b id="nDays">—</b></div>
+<div class="kv"><span>سررسید پیوست ۸ جدید</span><b id="nDue">—</b></div>
+<div class="kv"><span>بند اصلاحیه پنجم</span><b id="nCl">—</b></div>
+<div class="kv"><span>تمدید</span><b id="nExt">—</b></div>
+<div class="fin"><small>مهلت نهایی</small><strong id="nFin">—</strong><em id="nLeft"></em></div></div>
 </div>
-<div class="explain"><b>توضیح و مستند محاسبه</b><p id="basis">—</p></div>
-<div class="note"><b>نکات مهم</b><ul><li>تاریخ‌ها را به‌صورت صحیح و با فرمت سال/ماه/روز وارد کنید.</li><li>محاسبه صرفاً بر اساس قواعد تعریف‌شده برای بندهای ۱ تا ۴ انجام می‌شود.</li><li>در دوره تمدید، مطابق بند ۴، تفاوت نرخ ارز ناشی از تأخیر و پیگیری تعهد ارزی مشمول این تمدید نیست.</li></ul></div>
-<div class="details"><div><span>تاریخ صدور</span><b id="rIssue">—</b></div><div><span>بازه مرجع</span><b>۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</b></div></div>
+<div class="diffline" id="diffline"></div>
+<div class="kv" style="margin-top:8px"><span>مهلت ترخیص برای معافیت از مابه‌التفاوت (پیوست ۱۰ جدید)</span><b id="ap10">—</b></div>
+<div class="note"><b>نکات مهم</b><ul><li>شمول بخشنامه ۳۸۰۰ (۱۴۰۵/۱۰/۰۱) بر حواله‌های صادره قبل از آن در متن نیامده؛ پیش از اقدام از اداره عملیات ارزی استعلام شود.</li><li>اصلاحیه پنجم مقاوم‌سازی: بازه مرجع ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹؛ بند ۱، ۲ و ۳.</li><li>در روش قدیم، مهلت کل از تاریخ تأمین ارز است؛ اینجا برابر تاریخ حواله فرض شده.</li><li>در دوره تمدید، مطابق بند ۴، مابه‌التفاوت تأخیر ترخیص اخذ نمی‌شود.</li></ul></div>
+<div class="details"><div><span>تاریخ صدور</span><b id="rIssue">—</b></div><div><span>امروز</span><b id="rToday">—</b></div></div>
 <div class="actions"><button class="primary" onclick="window.print()">▤ چاپ نتیجه</button></div>
 </section>
-<div class="footer">سامانه محاسبه مهلت حواله‌های ارزی<br>مبنای محاسبه: بازه مرجع ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹ و قواعد بندهای ۱ تا ۴</div>
+<div class="footer">سامانه محاسبه مهلت حواله‌های ارزی<br>مبنا: پیوست ۸ قدیم (نامه 04/254489) و جدید (بخشنامه ۳۸۰۰، ۱۴۰۵/۱۰/۰۱)؛ اصلاحیه پنجم، بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</div>
 </div>
 
 <script>
@@ -113,7 +130,7 @@ function searchTariff(){
  let code=normTariff(document.getElementById('tariffSearch').value),box=document.getElementById('tariffResult');
  document.getElementById('tariffSearch').value=code.replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
  if(code.length!==8){box.className='tariff-result no';box.style.display='block';box.textContent='لطفاً کد تعرفه را به‌صورت ۸ رقمی وارد کنید.';return}
- let in352=tariff352Set.has(code),in74=tariff74Set.has(code);
+ let in352=tariff352Set.has(code),in74=tariff74Set.has(code);if(in352||in74)document.getElementById('grp').value='l352';
  box.style.display='block';
  if(in352&&in74){box.className='tariff-result special';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در <b>هر دو فهرست</b> ۳۵۲ ردیف تولیدی و تجاری و ۷۴ ردیف مخصوص واحدهای تولیدی قرار دارد.';}
  else if(in352){box.className='tariff-result ok';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در <b>فهرست ۳۵۲ ردیف تولیدی و تجاری</b> قرار دارد.';}
@@ -121,36 +138,34 @@ function searchTariff(){
  else{box.className='tariff-result no';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در هیچ‌یک از دو فهرست تعرفه‌ای تعریف‌شده یافت نشد.';}
 }
 function clearTariffSearch(){document.getElementById('tariffSearch').value='';let box=document.getElementById('tariffResult');box.style.display='none';box.textContent='';}
+const OLD={oth_p:330,oth_n:240,mach:540,l352:840,cocoa:null}, NEW={oth_p:300,oth_n:210,mach:510,l352:810,cocoa:510}, AP10={oth_p:360,oth_n:270,mach:570,l352:810,cocoa:null};
+function P(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function amend(i,d){let issueIn=diff(rs,i)>=0&&diff(i,re)>=0,issueBefore=diff(i,rs)>0,dueIn=diff(rs,d)>=0&&diff(d,re)>=0,dueAfter=diff(re,d)>0,dueBefore=diff(d,rs)>0;
+ if(issueIn)return{c:'بند ۳',e:Math.max(0,180-diff(rs,i))};
+ if(issueBefore&&dueIn)return{c:'بند ۱',e:180};
+ if(issueBefore&&dueAfter)return{c:'بند ۲',e:180};
+ if(dueBefore)return{c:'شامل نمی‌شود (قبل از بازه تمام شده)',e:0};
+ return{c:'—',e:0}}
+function todayJ(){let t=new Date();return gj(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())))}
+function leftTxt(f,el){let n=diff(todayJ(),f);el.className=n<0?'exp':'';el.textContent=n<0?'منقضی ('+P(-n)+' روز گذشته)':P(n)+' روز مانده'}
+function show(p,i,days,d){let a=amend(i,d),f=add(d,a.e);document.getElementById(p+'Days').textContent=days?P(days)+' روز':'ورود دستی';document.getElementById(p+'Due').textContent=fmt(d);document.getElementById(p+'Cl').textContent=a.c;document.getElementById(p+'Ext').textContent=P(a.e)+' روز';document.getElementById(p+'Fin').textContent=fmt(f);leftTxt(f,document.getElementById(p+'Left'));return f}
 function calculate(){
- let i=parse(document.getElementById('issue').value),d=parse(document.getElementById('due').value),e=document.getElementById('error');e.textContent='';
- if(!i||!d){e.textContent='لطفاً هر دو تاریخ را به صورت صحیح وارد کنید.';return}
- if(diff(d,i)>0){e.textContent='سررسید بر مبنای پیوست ۸ نمی‌تواند قبل از تاریخ صدور باشد.';return}
- let c='—',ext=0,basis='ترکیب تاریخ‌ها در محدوده قواعد تعریف‌شده قرار نگرفت.';
- let issueIn=diff(rs,i)>=0&&diff(i,re)>=0;
- let issueBefore=diff(i,rs)>0;
- let dueIn=diff(rs,d)>=0&&diff(d,re)>=0;
- let dueAfter=diff(re,d)>0;
- if(issueIn){
-   c='بند ۳';
-   ext=Math.max(0,180-diff(rs,i));
-   basis='تاریخ صدور داخل بازه مرجع است؛ ۱۸۰ روز منهای روزهای سپری‌شده از ابتدای بازه.';
- }else if(issueBefore&&dueIn){
-   c='بند ۱'; ext=180;
-   basis='تاریخ صدور قبل از بازه مرجع و سررسید بر مبنای پیوست ۸ داخل بازه مرجع است.';
- }else if(issueBefore&&dueAfter){
-   c='بند ۲'; ext=180;
-   basis='تاریخ صدور قبل از بازه مرجع و سررسید بر مبنای پیوست ۸ بعد از پایان بازه مرجع است.';
- }
- document.getElementById('clause').textContent=c;
- document.getElementById('rIssue').textContent=fmt(i);
- document.getElementById('rDue').textContent=fmt(d);
- document.getElementById('basis').textContent=basis;
- document.getElementById('extension').textContent=String(ext).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])+' روز';
- document.getElementById('finalDate').textContent=fmt(add(d,ext));
+ let i=parse(document.getElementById('issue').value),g=document.getElementById('grp').value,dv=document.getElementById('due').value.trim(),e=document.getElementById('error');e.textContent='';
+ if(!i){e.textContent='لطفاً تاریخ صدور حواله را صحیح وارد کنید.';return}
+ let od=null,odays=OLD[g];
+ if(dv){od=parse(dv);if(!od){e.textContent='سررسید قدیم صحیح نیست.';return}if(diff(od,i)>0){e.textContent='سررسید نمی‌تواند قبل از تاریخ صدور باشد.';return}odays=null}
+ else if(OLD[g])od=add(i,OLD[g]);
+ let nd=add(i,NEW[g]),of=null;
+ if(od)of=show('o',i,odays,od);else{['oDays','oDue','oCl','oExt','oFin'].forEach(x=>document.getElementById(x).textContent='—');document.getElementById('oLeft').textContent='در جدول قدیم ردیف جدا نداشت'}
+ let nf=show('n',i,NEW[g],nd);
+ let dl=document.getElementById('diffline');
+ if(of){let k=diff(nf,of);dl.textContent=k>0?'روش ۳۸۰۰ '+P(k)+' روز زودتر تمام می‌شود.':k<0?'روش ۳۸۰۰ '+P(-k)+' روز دیرتر تمام می‌شود.':'هر دو روش یک تاریخ می‌دهند.'}else dl.textContent='';
+ document.getElementById('ap10').textContent=AP10[g]?fmt(add(i,AP10[g]))+' ('+P(AP10[g])+' روز از حواله)':'—';
+ document.getElementById('rIssue').textContent=fmt(i);document.getElementById('rToday').textContent=fmt(todayJ());
  document.getElementById('result').classList.add('show');
  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function fillSample(){document.getElementById('issue').value='۱۴۰۴/۱۱/۱۳';document.getElementById('due').value='۱۴۰۵/۰۷/۰۸';calculate()}
+function fillSample(){document.getElementById('issue').value='۱۴۰۴/۰۵/۱۹';document.getElementById('grp').value='oth_p';document.getElementById('due').value='';calculate()}
 function resetForm(){document.getElementById('issue').value='';document.getElementById('due').value='';document.getElementById('error').textContent='';document.getElementById('result').classList.remove('show')}
 </script>
 
