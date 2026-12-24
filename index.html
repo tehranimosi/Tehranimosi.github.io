@@ -47,6 +47,7 @@
 .tariff-card .tariff-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.tariff-actions{display:flex;gap:8px}.tariff-actions button{min-width:125px}.tariff-result{margin-top:12px;border-radius:13px;padding:12px 14px;font-size:12px;line-height:1.9;border:1px solid #dbe3ec;background:#f7fafd}.tariff-result.ok{background:#eaf8f1;border-color:#cce9d9;color:#166b4b}.tariff-result.special{background:#f1efff;border-color:#ded9fa;color:#44369a}.tariff-result.no{background:#fff7e5;border-color:#f2dda8;color:#78570d}.tariff-code{font-weight:800;direction:ltr;display:inline-block}.tariff-meta{font-size:10px;color:#64748b;margin-top:6px}@media(max-width:600px){.tariff-card .tariff-grid{grid-template-columns:1fr}.tariff-actions{flex-direction:column}.tariff-actions button{width:100%}}
 @media print{.tariff-card{display:none}}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{border:1px solid #dbe3ec;border-radius:14px;padding:12px;background:#f7fafd}.col.new{background:#eef4ff;border-color:#b9cdf5}.col h3{margin:0;font-size:16px;color:#17324d}.col .sub{font-size:10px;color:#64748b;margin:3px 0 8px}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #dbe3ec;font-size:12px}.kv b{color:#17324d}.fin{margin-top:9px;text-align:center;background:#fff;border-radius:11px;padding:10px}.fin small{display:block;font-size:10px;color:#64748b}.fin strong{font-size:21px;color:#16845b}.fin em{display:block;font-style:normal;font-size:11px;margin-top:4px}.fin em.exp{color:#c0392b;font-weight:bold}.diffline{margin-top:10px;text-align:center;font-weight:bold;font-size:13px;color:#7c2d12;background:#fff1e6;border-radius:10px;padding:9px}@media(max-width:600px){.cmp{grid-template-columns:1fr 1fr}.fin strong{font-size:17px}}
+.mt{width:100%;border-collapse:collapse;font-size:12px}.mt th{background:#17324d;color:#fff;padding:7px 4px}.mt td{border-bottom:1px solid #dbe3ec;padding:7px 4px;text-align:center}.mt td.ex{color:#c0392b;font-weight:bold}.mt tr:nth-child(even) td{background:#f7fafd}
 </style>
 </head>
 <body>
@@ -87,12 +88,14 @@
 <div class="field"><label>تاریخ ترخیص (اختیاری)</label><input id="clr" inputmode="numeric" maxlength="10" placeholder="اگر ترخیص شده"><div class="hint">برای تشخیص مابه‌التفاوت و مهلت ۱۸۰ روزه پرداخت آن</div></div>
 <div class="field"><label>سررسید پیوست ۸ قدیم (اختیاری)</label><input id="due" inputmode="numeric" maxlength="10" placeholder="خالی = محاسبه خودکار"><div class="hint">فقط برای ستون روش قدیم</div></div>
 </div>
+<div class="field" style="margin-top:13px"><label>چند کد تعرفه (اختیاری)</label><textarea id="multi" rows="3" placeholder="هر کد در یک خط یا با فاصله: ۸۴۱۳۱۹۰۰ ۸۴۱۹۲۰۹۰ ۹۰۳۰۸۹۰۰" style="width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:15px Tahoma;direction:ltr;text-align:center"></textarea><div class="hint">هر کد جدا حساب می‌شود؛ کدهایی که در فهرست ۳۵۲/۷۴ نیستند با «نوع کالا»ی انتخاب‌شده حساب می‌شوند.</div></div>
 <div id="error" class="error"></div>
 <div class="actions"><button class="primary" onclick="calculate()">▣ محاسبه</button><button class="secondary" onclick="resetForm()">⌫ پاک کردن</button><button class="secondary" onclick="fillSample()">نمونه</button></div>
 </section>
 
 <section id="result" class="card result">
 <h2 class="result-title">▤ نتیجه: روش قدیم و روش بخشنامه ۳۸۰۰</h2>
+<div id="multiOut" style="display:none;margin-bottom:12px;overflow-x:auto"></div>
 <div class="kv"><span>مهلت انتقال ارز (۳۰ روز از تأمین)</span><b id="trf">—</b></div>
 <div class="kv"><span>تاریخ مبنای مهلت (۳۸۰۰)</span><b id="baseD">—</b></div>
 <div class="cmp" style="margin-top:10px">
@@ -167,6 +170,30 @@ function todayJ(){let t=new Date();return gj(new Date(Date.UTC(t.getFullYear(),t
 function leftTxt(f,el){let n=diff(todayJ(),f);el.className=n<0?'exp':'';el.textContent=n<0?'منقضی ('+P(-n)+' روز گذشته)':P(n)+' روز مانده'}
 function T(id,v){document.getElementById(id).textContent=v}
 function opt(id){let v=document.getElementById(id).value.trim();if(!v)return{v:null};let p=parse(v);return p?{v:p}:{err:true}}
+
+const GN={oth:'سایر/اساسی',pref:'اساسی ترجیحی',mach:'ماشین‌آلات (دوره ساخت)',l352:'۳۵۲ ردیف',l74:'۷۴ ردیف',used:'مستعمل',temp:'ورود موقت',cocoa:'کاکائو'};
+function core(g,u,tm,i,base,cu,clv){let r={};
+ if(NEW[g][u]==null)return{err:'برای واحد غیرتولیدی تعریف نشده'};
+ let o=OLD[g][u];if(o){let od=add(tm,o),a=amend(i,od);r.of=add(od,a.e);r.oc=a.c}
+ let nd=add(base,NEW[g][u]+cu),a=amend(base,nd);r.nf=add(nd,a.e);r.nc=a.c;
+ let tbl=diff(base,CUT)>0?AP10pre:AP10post;r.ad=add(base,tbl[g][u]);
+ if(clv)r.pd=diff(r.ad,clv)>0?'تعلق می‌گیرد؛ اخذ تا '+fmt(add(clv,180)):'معاف';else r.pd='—';
+ return r}
+function lt(f){let n=diff(todayJ(),f);return n<0?'منقضی':P(n)+' روز'}
+function multi(tm,i,base,u,cu,clv,gsel){let box=document.getElementById('multiOut');
+ let codes=fa(document.getElementById('multi').value).split(/[^0-9]+/).filter(x=>x.length);
+ if(!codes.length){box.style.display='none';box.innerHTML='';return}
+ let gdef=(gsel==='l352'||gsel==='l74')?'oth':gsel;
+ let h='<table class="mt"><tr><th>کد تعرفه</th><th>گروه</th><th>قدیم</th><th>۳۸۰۰</th><th>مانده (۳۸۰۰)</th><th>معافیت مابه‌التفاوت تا</th><th>مابه‌التفاوت</th></tr>';
+ for(const c of codes){if(c.length!==8){h+='<tr><td>'+P(c)+'</td><td colspan="6" class="ex">کد باید ۸ رقمی باشد</td></tr>';continue}
+  let g=tariff352Set.has(c)?'l352':tariff74Set.has(c)?'l74':gdef;
+  if(g==='l74'&&u==='n'&&tariff352Set.has(c))g='l352';
+  let r=core(g,u,tm,i,base,cu,clv);
+  if(r.err){h+='<tr><td>'+P(c)+'</td><td>'+GN[g]+'</td><td colspan="5" class="ex">'+r.err+'</td></tr>';continue}
+  let L=lt(r.nf);
+  h+='<tr><td>'+P(c)+'</td><td>'+GN[g]+'</td><td>'+(r.of?fmt(r.of):'—')+'</td><td><b>'+fmt(r.nf)+'</b></td><td class="'+(L==='منقضی'?'ex':'')+'">'+L+'</td><td>'+fmt(r.ad)+'</td><td>'+r.pd+'</td></tr>'}
+ h+='</table><div class="hint">مهلت‌ها با اصلاحیه پنجم؛ قدیم از تأمین ارز، ۳۸۰۰ از تاریخ مبنا.</div>';
+ box.innerHTML=h;box.style.display='block'}
 function calculate(){
  let e=document.getElementById('error');e.textContent='';
  let tm=parse(document.getElementById('tamin').value),i=parse(document.getElementById('issue').value);
@@ -179,6 +206,7 @@ function calculate(){
  let base=i,bnote='تاریخ صدور اولین حواله';
  if(lp.v){if(diff(tm,lp.v)>=0&&diff(lp.v,trf)>=0){base=lp.v;bnote='آخرین واریز به ذینفع (بند ۳-۵)'}else bnote='تاریخ حواله (واریز بعد از ۳۰ روز بود؛ بند ۳-۵ اعمال نشد)'}
  T('baseD',fmt(base)+' — '+bnote);
+ multi(tm,i,base,u,cu,cl.v,g);
  // old
  let of=null,od=od0.v,odays=OLD[g][u];
  if(od){odays=null}else if(odays)od=add(tm,odays);
@@ -198,7 +226,7 @@ function calculate(){
  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function fillSample(){document.getElementById('tamin').value='۱۴۰۴/۰۵/۱۹';document.getElementById('issue').value='۱۴۰۴/۰۵/۱۹';document.getElementById('unit').value='p';document.getElementById('grp').value='oth';document.getElementById('cust').value='0';['lastpay','clr','due'].forEach(x=>document.getElementById(x).value='');calculate()}
-function resetForm(){['tamin','issue','lastpay','clr','due'].forEach(x=>document.getElementById(x).value='');document.getElementById('error').textContent='';document.getElementById('result').classList.remove('show')}
+function resetForm(){document.getElementById('multi').value='';document.getElementById('multiOut').style.display='none';['tamin','issue','lastpay','clr','due'].forEach(x=>document.getElementById(x).value='');document.getElementById('error').textContent='';document.getElementById('result').classList.remove('show')}
 </script>
 
 
