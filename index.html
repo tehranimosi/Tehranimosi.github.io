@@ -1,234 +1,2099 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سامانه محاسبه مهلت حواله‌های ارزی</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef4fa,#f8fafc);font-family:Tahoma,Arial,sans-serif;color:#17202a}.wrap{max-width:820px;margin:auto;padding:18px 12px 32px}.header{background:linear-gradient(135deg,#17324d,#244f73);color:white;border-radius:22px;padding:24px 20px;box-shadow:0 12px 35px #17324d2e}.brand{display:flex;align-items:center;gap:13px}.logo{width:56px;height:56px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff25}.header h1{font-size:21px;margin:0 0 7px}.header p{margin:0;color:#dbeafe;font-size:12px;line-height:1.9}.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.badge{font-size:10px;padding:6px 9px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff20}.card{background:#fff;border:1px solid #dbe3ec;border-radius:19px;padding:20px;margin-top:15px;box-shadow:0 8px 25px #0f172a0f}.title{font-size:15px;font-weight:700;color:#17324d;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}input{width:100%;padding:13px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:15px Tahoma;text-align:center;direction:ltr;outline:0}input:focus{border-color:#6ea0ed;box-shadow:0 0 0 4px #2563eb14}.hint{font-size:10px;color:#64748b;margin-top:5px}.actions{display:flex;gap:9px;margin-top:16px}button{border:0;border-radius:11px;padding:13px 16px;font:700 13px Tahoma;cursor:pointer}.primary{background:#2563eb;color:white;flex:1}.secondary{background:#eef2f6;color:#334155}.error{color:#c0392b;font-size:11px;min-height:18px;margin-top:9px}.result{display:none}.result.show{display:block}.resulttop{display:flex;justify-content:space-between;align-items:center}.clause{font-size:20px;font-weight:800;color:#16845b}.status{font-size:10px;background:#eaf8f1;color:#16845b;padding:7px 9px;border-radius:99px}.summary{margin-top:13px;background:#f7fafd;border:1px solid #dbe3ec;border-radius:14px;padding:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #dbe3ec;font-size:12px}.row:last-child{border:0}.row b{color:#334155}.final{margin-top:13px;background:#edf8f3;border:1px solid #cbead9;border-radius:14px;padding:15px;text-align:center}.final small{display:block;color:#4b6b5b;font-size:10px;margin-bottom:6px}.final strong{font-size:23px;color:#16845b}.note{margin-top:13px;background:#fff8eb;border:1px solid #f3dfb8;border-radius:12px;padding:11px 13px;color:#536273;font-size:11px;line-height:2}.footer{text-align:center;color:#8190a0;font-size:9px;line-height:1.9;margin-top:16px}@media(max-width:600px){.grid{grid-template-columns:1fr}.header{padding:20px 16px}.header h1{font-size:18px}.card{padding:16px}.actions{flex-direction:column}.primary{flex:none}}@media print{
-  @page{size:A4 portrait;margin:8mm}
-  body{background:#fff;font-size:10px}
-  .wrap{max-width:100%;padding:0}
-  .header{box-shadow:none;border-radius:10px;padding:10px 14px;margin:0 0 7px}
-  .header h1{font-size:15px;margin:0 0 3px}
-  .header p{font-size:9px;line-height:1.4}
-  .badges{margin-top:6px;gap:4px}
-  .badge{font-size:7px;padding:3px 6px}
-  .input-card{display:none}
-  .card{box-shadow:none;border-radius:10px;padding:9px;margin:0}
-  .result{display:block!important}
-  .result-title{font-size:12px;padding:7px;margin:0 0 7px}
-  .result-grid{gap:5px}
-  .result-box{min-height:45px;padding:6px 8px;border-radius:8px;gap:7px}
-  .r-icon{font-size:13px;flex-basis:20px}
-  .result-box small{font-size:7px;margin:0 0 2px}
-  .result-box strong{font-size:12px}
-  .explain,.note{margin-top:7px;padding:7px 9px;border-radius:8px;font-size:8px;line-height:1.6}
-  .explain b,.note b{font-size:9px}
-  .note ul{margin:2px 0 0;padding-right:14px}
-  .details{gap:5px;margin-top:7px}
-  .details div{padding:6px 8px;border-radius:7px;font-size:7px}
-  .details b{font-size:8px}
-  .actions,.footer{display:none}
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2340'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f59e0b'%3E%E2%9A%96%3C/text%3E%3C/svg%3E" />
+  <title>سامانه جامع مهلت حواله‌های ارزی، اعتبار و برات اسنادی — بخشنامه ۳۸۰۰ و نامه پنجم مقاوم‌سازی</title>
+  <meta name="description" content="محاسبه‌گر دقیق و ضدسوتی مهلت حواله ارزی، اعتبار اسنادی و برات اسنادی بر اساس بخشنامه ۳۸۰۰، فایل نهایی بخش اول ۲۸ آذر ۱۴۰۵ و نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م) همراه با بانک کامل ۳۵۲ و ۷۴ ردیف تعرفه." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #dbe3ec;
+      --line-strong: #cbd5e1;
 
-.title-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf2ff;color:#2563eb;margin-left:7px}
-.result-title{text-align:center;color:#174f8b;font-size:17px;background:#e7f2ff;border-radius:12px;padding:12px;margin:0 0 14px}
-.result-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.result-box{border-radius:14px;padding:12px 15px;text-align:right;border:1px solid #dbe3ec;min-height:72px;display:flex;align-items:center;gap:13px}
-.result-box.green{background:#eaf8f1;border-color:#cce9d9}.result-box.orange{background:#fff5df;border-color:#f1dfb5}.result-box.blue{background:#eaf3ff;border-color:#d2e3fa}.result-box.purple{background:#f1efff;border-color:#ded9fa}
-.r-icon{font-size:22px;flex:0 0 34px;text-align:center}.result-box small{display:block;font-size:11px;color:#536273;margin:0 0 4px}.result-box strong{display:block;font-size:19px;color:#17324d;word-break:break-word}.green strong{color:#16845b}.orange strong{color:#9b5a08}.blue strong{color:#185da8}.purple strong{color:#44369a}
-.explain{margin-top:14px;background:#eff7ff;border:1px solid #d5e8fb;border-radius:13px;padding:14px;line-height:1.9;font-size:12px;color:#52677d}.explain b{color:#174f8b;font-size:14px}.explain p{margin:6px 0 0}
-.note{margin-top:14px;background:#fff7e5;border:1px solid #f2dda8;border-radius:13px;padding:13px;color:#66552e;font-size:11px;line-height:2}.note b{font-size:14px;color:#78570d}.note ul{margin:6px 0 0;padding-right:18px}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.details div{background:#f7fafd;border:1px solid #dbe3ec;border-radius:11px;padding:10px;font-size:10px}.details span{display:block;color:#718096;margin-bottom:5px}.details b{font-size:11px}
+      --navy: #0c2340;
+      --navy-2: #163b68;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-line: #bfdbfe;
 
-.result-box strong{font-variant-numeric:normal;font-feature-settings:"tnum" 0}
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --ok-line: #a7f3d0;
 
-.tariff-card .tariff-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.tariff-actions{display:flex;gap:8px}.tariff-actions button{min-width:125px}.tariff-result{margin-top:12px;border-radius:13px;padding:12px 14px;font-size:12px;line-height:1.9;border:1px solid #dbe3ec;background:#f7fafd}.tariff-result.ok{background:#eaf8f1;border-color:#cce9d9;color:#166b4b}.tariff-result.special{background:#f1efff;border-color:#ded9fa;color:#44369a}.tariff-result.no{background:#fff7e5;border-color:#f2dda8;color:#78570d}.tariff-code{font-weight:800;direction:ltr;display:inline-block}.tariff-meta{font-size:10px;color:#64748b;margin-top:6px}@media(max-width:600px){.tariff-card .tariff-grid{grid-template-columns:1fr}.tariff-actions{flex-direction:column}.tariff-actions button{width:100%}}
-@media print{.tariff-card{display:none}}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{border:1px solid #dbe3ec;border-radius:14px;padding:12px;background:#f7fafd}.col.new{background:#eef4ff;border-color:#b9cdf5}.col h3{margin:0;font-size:16px;color:#17324d}.col .sub{font-size:10px;color:#64748b;margin:3px 0 8px}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #dbe3ec;font-size:12px}.kv b{color:#17324d}.fin{margin-top:9px;text-align:center;background:#fff;border-radius:11px;padding:10px}.fin small{display:block;font-size:10px;color:#64748b}.fin strong{font-size:21px;color:#16845b}.fin em{display:block;font-style:normal;font-size:11px;margin-top:4px}.fin em.exp{color:#c0392b;font-weight:bold}.diffline{margin-top:10px;text-align:center;font-weight:bold;font-size:13px;color:#7c2d12;background:#fff1e6;border-radius:10px;padding:9px}@media(max-width:600px){.cmp{grid-template-columns:1fr 1fr}.fin strong{font-size:17px}}
-.mt{width:100%;border-collapse:collapse;font-size:12px}.mt th{background:#17324d;color:#fff;padding:7px 4px}.mt td{border-bottom:1px solid #dbe3ec;padding:7px 4px;text-align:center}.mt td.ex{color:#c0392b;font-weight:bold}.mt tr:nth-child(even) td{background:#f7fafd}
-</style>
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-line: #fde68a;
+
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-line: #fecaca;
+
+      --info: #4338ca;
+      --info-soft: #eef2ff;
+      --info-line: #c7d2fe;
+
+      --radius-lg: 16px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 6px 20px -8px rgba(12, 35, 64, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --font: "Vazirmatn", "Tahoma", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: linear-gradient(180deg, #e8eff7 0%, #f1f5f9 360px, #f8fafc 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0b2239 0%, #163e6c 65%, #1e4d82 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 24px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.2px;
+    }
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 12.8px;
+      color: rgba(255,255,255,0.88);
+    }
+    .today-chip {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12px;
+      text-align: center;
+      min-width: 126px;
+    }
+    .today-chip strong { display: block; font-size: 14px; font-weight: 800; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-tag {
+      font-size: 11.4px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f8fafc;
+    }
+    .meta-tag.accent {
+      background: #f59e0b;
+      color: #0b2239;
+      border-color: #f59e0b;
+      font-weight: 800;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 1 0 auto;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font);
+      font-size: 12.6px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+    .tab-btn:hover { background: #eff6ff; color: var(--primary); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(12,35,64,0.22);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .card-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-dot {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; border: 1px solid var(--primary-line);
+    }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    /* Segmented control for payment instrument */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn small { display: block; font-size: 10.6px; font-weight: 500; opacity: 0.78; margin-top: 1px; }
+    .seg-btn:hover { background: rgba(255,255,255,0.65); }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+
+    /* Form Controls */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .full { grid-column: 1 / -1; }
+
+    .field label {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .req { color: var(--danger); font-weight: 800; }
+    .opt { font-size: 10.8px; font-weight: 500; color: var(--muted); }
+    input[type="text"], select, textarea {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .ltr-in { direction: ltr; text-align: center; font-weight: 700; letter-spacing: 0.4px; }
+    .hint {
+      font-size: 11.2px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Quick Tariff Bar */
+    .tariff-bar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .tariff-feedback {
+      margin-top: 8px;
+      font-size: 12.3px;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: none;
+    }
+    .tariff-feedback.show { display: block; }
+    .tariff-feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok-line); color: #065f46; }
+    .tariff-feedback.warn { background: var(--warn-soft); border: 1px solid var(--warn-line); color: #92400e; }
+    .tariff-feedback.err { background: var(--danger-soft); border: 1px solid var(--danger-line); color: #991b1b; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-ghost { background: #f1f5f9; color: var(--ink-2); border-color: var(--line-strong); }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-sm { padding: 5px 10px; font-size: 11.6px; border-radius: 8px; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #065f46; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .actions .main-act { flex: 1 1 200px; padding: 11px 20px; font-size: 14px; }
+
+    /* Accordion */
+    details.adv {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    details.adv summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.adv summary::-webkit-details-marker { display: none; }
+    details.adv summary::after { content: "▾"; font-size: 13px; color: var(--muted); transition: transform 0.2s; }
+    details.adv[open] summary::after { transform: rotate(180deg); }
+    .adv-body { padding: 12px 14px 14px; border-top: 1px solid var(--line); background: #fff; }
+
+    /* Checkboxes inline */
+    .toggle-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 12.4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .toggle-box input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+
+    /* Sample chips */
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: var(--font);
+      font-size: 11.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    /* Results */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: var(--surface-alt);
+    }
+    .kpi.ok { background: var(--ok-soft); border-color: var(--ok-line); }
+    .kpi.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+    .kpi.danger { background: var(--danger-soft); border-color: var(--danger-line); }
+    .kpi.info { background: var(--info-soft); border-color: var(--info-line); }
+    .kpi .kl { font-size: 11.2px; color: var(--muted); font-weight: 600; }
+    .kpi.ok .kl { color: #065f46; }
+    .kpi.warn .kl { color: #92400e; }
+    .kpi.danger .kl { color: #991b1b; }
+    .kpi .kv { font-size: 16px; font-weight: 900; color: var(--navy); margin: 2px 0; }
+    .kpi.ok .kv { color: #065f46; }
+    .kpi.warn .kv { color: #92400e; }
+    .kpi.danger .kv { color: #991b1b; }
+    .kpi .ks { font-size: 11.1px; color: var(--ink-2); }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .cmp-col {
+      border: 1.5px solid var(--line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .cmp-col.new-col { border-color: #60a5fa; }
+    .cmp-col-hdr {
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cmp-col.new-col .cmp-col-hdr { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .cmp-col-hdr h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy); }
+    .cmp-col-hdr small { font-size: 11px; color: var(--muted); display: block; font-weight: 500; }
+    .cmp-rows { padding: 8px 14px 12px; display: flex; flex-direction: column; flex: 1; }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 12.6px;
+    }
+    .kv-row:last-child { border-bottom: 0; }
+    .kv-row span { color: var(--ink-2); }
+    .kv-row strong { font-weight: 800; color: var(--ink); text-align: left; }
+    .final-row {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .final-row.ok { background: var(--ok-soft); border-color: var(--ok-line); color: #065f46; }
+    .final-row.danger { background: var(--danger-soft); border-color: var(--danger-line); color: #991b1b; }
+    .final-row.warn { background: var(--warn-soft); border-color: var(--warn-line); color: #92400e; }
+    .final-row .fdate { font-size: 16.5px; font-weight: 900; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.9px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .b-blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .b-green { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .b-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .b-red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .b-slate { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+    .b-purple { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12.6px;
+      line-height: 1.6;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      margin-top: 10px;
+    }
+    .callout.blue { background: var(--primary-soft); border-color: var(--primary-line); color: #1e3a8a; }
+    .callout.green { background: var(--ok-soft); border-color: var(--ok-line); color: #065f46; }
+    .callout.amber { background: var(--warn-soft); border-color: var(--warn-line); color: #78350f; }
+    .callout.red { background: var(--danger-soft); border-color: var(--danger-line); color: #7f1d1d; }
+    .callout ul { margin: 4px 0 0; padding-right: 18px; }
+    .callout li { margin-bottom: 3px; }
+    .callout strong { font-weight: 800; }
+
+    /* Progress bar timeline */
+    .tl-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+    .tl-title { font-size: 12.4px; font-weight: 800; color: var(--navy); margin-bottom: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .tl-track { position: relative; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .tl-seg { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+    .tl-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.4px; color: var(--ink-2); }
+    .tl-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.4px;
+      background: #fff;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    tbody tr:hover td { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .c { text-align: center; }
+    .code-cell { font-family: "DejaVu Sans Mono", ui-monospace, monospace; direction: ltr; unicode-bidi: embed; font-weight: 700; font-size: 12.2px; }
+
+    /* Date Spotlight Cards */
+    .dcard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .dcard {
+      border-radius: 14px;
+      padding: 13px 12px;
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .dcard.amber { background: linear-gradient(135deg, #92400e 0%, #d97706 100%); }
+    .dcard.navy { background: linear-gradient(135deg, #0b2239 0%, #1d4ed8 100%); }
+    .dcard.emerald { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); }
+    .dcard.crimson { background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%); }
+    .dcard .dl { font-size: 11px; opacity: 0.92; font-weight: 600; }
+    .dcard .dv { font-size: 16px; font-weight: 900; margin: 4px 0; line-height: 1.3; }
+    .dcard .ds { font-size: 10.8px; opacity: 0.9; line-height: 1.4; }
+
+    .dpill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 12.4px;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+    .dp-blue { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
+    .dp-amber { background: #fef3c7; color: #78350f; border-color: #f59e0b; }
+    .dp-red { background: #fee2e2; color: #7f1d1d; border-color: #ef4444; }
+    .dp-green { background: #d1fae5; color: #064e3b; border-color: #10b981; }
+    .dp-purple { background: #ede9fe; color: #4c1d95; border-color: #a78bfa; }
+    .dp-slate { background: #e2e8f0; color: #1e293b; border-color: #94a3b8; }
+
+    /* Interactive Checklist */
+    .chk-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 12.7px;
+    }
+    .chk-item.done { background: var(--ok-soft); border-color: var(--ok-line); color: #065f46; }
+    .chk-item.done .chk-text { text-decoration: line-through; opacity: 0.85; }
+    .chk-item input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--ok); flex-shrink: 0; }
+
+    .iban-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .iban {
+      direction: ltr; unicode-bidi: embed;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+      font-weight: 800; font-size: 12.6px;
+      background: #e2e8f0; color: var(--navy);
+      padding: 3px 8px; border-radius: 6px;
+    }
+
+    /* Footer & Toast */
+    .footer {
+      text-align: center;
+      font-size: 11.6px;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-strong);
+      line-height: 1.7;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.6px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .svg-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .svg-wrap svg { width: 100%; min-width: 680px; height: auto; display: block; direction: ltr; }
+    .svg-wrap svg text { direction: rtl; unicode-bidi: plaintext; }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .grid-2, .cmp-grid, .status-strip, .dcard-grid { grid-template-columns: 1fr; }
+      .seg { grid-template-columns: 1fr; }
+      .tariff-bar { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 17px; }
+    }
+
+    /* Print A4 */
+    @media print {
+      body { background: #fff !important; font-size: 11px; }
+      .nav-wrap, .no-print, .samples, .toast { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { box-shadow: none; padding: 12px 16px; border-radius: 10px; }
+      .card { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; padding: 12px 14px; }
+      .cmp-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .status-strip { grid-template-columns: repeat(3, 1fr) !important; }
+      .tab-panel { display: none !important; }
+      .tab-panel.active { display: block !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header class="header">
-<div class="brand"><div class="logo">▣</div><div><h1>سامانه محاسبه مهلت حواله‌های ارزی</h1><p>محاسبه مهلت به دو روش: قدیم و بخشنامه ۳۸۰۰، با تمدید اصلاحیه پنجم مقاوم‌سازی</p></div></div>
-<div class="badges"><span class="badge">نسخه حرفه‌ای</span><span class="badge">اعداد فارسی و انگلیسی</span><span class="badge">مناسب موبایل</span></div>
-</header>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-row">
+        <div class="brand">
+          <div class="brand-icon">⚖</div>
+          <div>
+            <h1>سامانه جامع مهلت حواله‌های ارزی، اعتبار و برات اسنادی</h1>
+            <p class="hero-sub">مقایسه ضدسوتی روش قدیم (۲۰ مهر ۱۴۰۵) و بخشنامه ۳۸۰۰ (۲۸ آذر ۱۴۰۵) + اعمال دقیق هر سه بند نامه پنجم مقاوم‌سازی (شرایط جنگی)</p>
+          </div>
+        </div>
+        <div class="today-chip">
+          <span>تاریخ امروز (شمسی)</span>
+          <strong id="todayDisplay">—</strong>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-tag accent">نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م)</span>
+        <span class="meta-tag">بخشنامه ۳۸۰۰ (۰۵/۲۵۴۲۹۴)</span>
+        <span class="meta-tag">فایل رسمی ۲۸ آذر ۱۴۰۵</span>
+        <span class="meta-tag">بانک کامل ۳۵۲ + ۷۴ ردیف تعرفه</span>
+        <span class="meta-tag">حواله + اعتبار و برات اسنادی</span>
+      </div>
+    </header>
 
-<section class="card tariff-card">
-<h2 class="title"><span class="title-icon">⌕</span> جستجوی کد تعرفه</h2>
-<div class="tariff-grid">
-<div class="field"><label>کد تعرفه ۸ رقمی</label><input id="tariffSearch" inputmode="numeric" maxlength="8" placeholder="مثال: ۸۴۱۳۱۹۰۰"><div class="hint">اگر کد در فهرست ۳۵۲/۷۴ باشد، نوع کالا خودکار انتخاب می‌شود.</div></div>
-<div class="tariff-actions"><button class="primary" onclick="searchTariff()">⌕ جستجو</button><button class="secondary" onclick="clearTariffSearch()">⌫ پاک کردن</button></div>
-</div>
-<div id="tariffResult" class="tariff-result" style="display:none"></div>
-<div class="tariff-meta">فهرست ۳۵۲ ردیف: تولیدی و تجاری &nbsp;|&nbsp; فهرست ۷۴ ردیف: مخصوص واحدهای تولیدی</div>
-</section>
+    <div class="nav-wrap no-print">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="calc">محاسبه‌گر هوشمند</button>
+        <button class="tab-btn" data-tab="batch">محاسبه گروهی تعرفه‌ها</button>
+        <button class="tab-btn" data-tab="tariffs">بانک تعرفه‌های ۳۵۲ و ۷۴</button>
+        <button class="tab-btn" data-tab="dates">تقویم تاریخ‌ها و عطف به ماسبق</button>
+        <button class="tab-btn" data-tab="guide">ضدسوتی ۳۸۰۰، مغایرت‌ها و مقاوم‌سازی</button>
+      </nav>
+    </div>
 
-<section class="card input-card">
-<h2 class="title"><span class="title-icon">▦</span> اطلاعات حواله</h2>
-<div class="grid">
-<div class="field"><label>تاریخ تأمین ارز</label><input id="tamin" inputmode="numeric" maxlength="10" placeholder="۱۴۰۴/۰۵/۱۹"><div class="hint">مبنای مهلت ۳۰ روزه انتقال ارز</div></div>
-<div class="field"><label>تاریخ صدور اولین حواله (همان نوبت تأمین)</label><input id="issue" inputmode="numeric" maxlength="10" placeholder="۱۴۰۴/۰۵/۱۹"><div class="hint">بند ۳-۴: اولین حواله هر نوبت ارز تأمین‌شده</div></div>
-<div class="field"><label>آخرین واریز به حساب ذینفع (اختیاری)</label><input id="lastpay" inputmode="numeric" maxlength="10" placeholder="خالی بگذارید"><div class="hint">بند ۳-۵: اگر کل ارز ظرف ۳۰ روز از تأمین واریز شده، این تاریخ مبنا می‌شود</div></div>
-<div class="field"><label>نوع واحد</label><select id="unit" style="width:100%;padding:13px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:14px Tahoma"><option value="p">تولیدی</option><option value="n">غیرتولیدی</option></select></div>
-<div class="field"><label>نوع کالا</label><select id="grp" style="width:100%;padding:13px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:14px Tahoma">
-<option value="oth">کالاهای اساسی و سایر کالاها (مواد اولیه، قطعات، دارو و ...)</option>
-<option value="pref">کالای اساسی با ارز ترجیحی (۴۲٬۰۰۰ ریال و کمتر)</option>
-<option value="mach">ماشین‌آلات خط تولید با تأییدیه دوره ساخت</option>
-<option value="l352">۳۵۲ ردیف (پیوست ۱۱)</option>
-<option value="l74">۷۴ ردیف (پیوست ۱۲، فقط تولیدی)</option>
-<option value="used">ماشین‌آلات و تجهیزات مستعمل</option>
-<option value="temp">مواد اولیه ورود موقت برای پردازش (تولیدی)</option>
-<option value="cocoa">دانه کاکائو</option>
-</select><div class="hint">با جستجوی کد تعرفه، ۳۵۲/۷۴ خودکار انتخاب می‌شود.</div></div>
-<div class="field"><label>کالا وارد اماکن گمرکی شده؟</label><select id="cust" style="width:100%;padding:13px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:14px Tahoma"><option value="0">خیر</option><option value="30">بله (۳۰ روز اضافه)</option><option value="60">بله، با تأیید گمرک بر موجه بودن تأخیر (۶۰ روز)</option></select><div class="hint">تبصره بند ۱۷؛ مهلت معافیت از مابه‌التفاوت (پیوست ۱۰) را زیاد نمی‌کند</div></div>
-<div class="field"><label>تاریخ ترخیص (اختیاری)</label><input id="clr" inputmode="numeric" maxlength="10" placeholder="اگر ترخیص شده"><div class="hint">برای تشخیص مابه‌التفاوت و مهلت ۱۸۰ روزه پرداخت آن</div></div>
-<div class="field"><label>سررسید پیوست ۸ قدیم (اختیاری)</label><input id="due" inputmode="numeric" maxlength="10" placeholder="خالی = محاسبه خودکار"><div class="hint">فقط برای ستون روش قدیم</div></div>
-</div>
-<div class="field" style="margin-top:13px"><label>چند کد تعرفه (اختیاری)</label><textarea id="multi" rows="3" placeholder="هر کد در یک خط یا با فاصله: ۸۴۱۳۱۹۰۰ ۸۴۱۹۲۰۹۰ ۹۰۳۰۸۹۰۰" style="width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:11px;background:#fbfdff;font:15px Tahoma;direction:ltr;text-align:center"></textarea><div class="hint">هر کد جدا حساب می‌شود؛ کدهایی که در فهرست ۳۵۲/۷۴ نیستند با «نوع کالا»ی انتخاب‌شده حساب می‌شوند.</div></div>
-<div id="error" class="error"></div>
-<div class="actions"><button class="primary" onclick="calculate()">▣ محاسبه</button><button class="secondary" onclick="resetForm()">⌫ پاک کردن</button><button class="secondary" onclick="fillSample()">نمونه</button></div>
-</section>
+    <!-- ==================== TAB 1: SMART CALCULATOR ==================== -->
+    <section id="tab-calc" class="tab-panel active">
+      <!-- Quick Tariff Search -->
+      <div class="card no-print">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۱</span>جستجوی سریع کد تعرفه ۸ رقمی</h2>
+          <span class="card-sub">داده‌های رسمی پیوست ۱۱ (۳۵۲ ردیف) و پیوست ۱۲ (۷۴ ردیف) از فایل ۲۸ آذر ۱۴۰۵</span>
+        </div>
+        <div class="tariff-bar">
+          <input id="quickTariff" type="text" class="ltr-in" inputmode="numeric" maxlength="8" placeholder="مثلاً 84131900 یا ۸۴۲۱۲۱۲۰" />
+          <button class="btn btn-navy" id="btnQuickSearch" type="button">جستجو و انتخاب خودکار</button>
+          <button class="btn btn-ghost" id="btnQuickClear" type="button">پاک کردن</button>
+        </div>
+        <div id="quickTariffResult" class="tariff-feedback"></div>
+      </div>
 
-<section id="result" class="card result">
-<h2 class="result-title">▤ نتیجه: روش قدیم و روش بخشنامه ۳۸۰۰</h2>
-<div id="multiOut" style="display:none;margin-bottom:12px;overflow-x:auto"></div>
-<div class="kv"><span>مهلت انتقال ارز (۳۰ روز از تأمین)</span><b id="trf">—</b></div>
-<div class="kv"><span>تاریخ مبنای مهلت (۳۸۰۰)</span><b id="baseD">—</b></div>
-<div class="cmp" style="margin-top:10px">
-<div class="col old"><h3>روش قدیم</h3><div class="sub">از تأمین ارز: انتقال ۳۰ + اسناد حمل + ترخیص ۳۰</div>
-<div class="kv"><span>مهلت پایه</span><b id="oDays">—</b></div>
-<div class="kv"><span>سررسید پیوست ۸</span><b id="oDue">—</b></div>
-<div class="kv"><span>بند اصلاحیه پنجم</span><b id="oCl">—</b></div>
-<div class="kv"><span>تمدید</span><b id="oExt">—</b></div>
-<div class="fin"><small>مهلت نهایی</small><strong id="oFin">—</strong><em id="oLeft"></em></div></div>
-<div class="col new"><h3>روش ۳۸۰۰</h3><div class="sub">از صدور حواله تا ارائه سند ترخیص</div>
-<div class="kv"><span>مهلت پایه</span><b id="nDays">—</b></div>
-<div class="kv"><span>اضافه گمرکی</span><b id="nCust">—</b></div>
-<div class="kv"><span>سررسید پیوست ۸ جدید</span><b id="nDue">—</b></div>
-<div class="kv"><span>بند اصلاحیه پنجم</span><b id="nCl">—</b></div>
-<div class="kv"><span>تمدید</span><b id="nExt">—</b></div>
-<div class="fin"><small>مهلت نهایی ایفای تعهد</small><strong id="nFin">—</strong><em id="nLeft"></em></div></div>
-</div>
-<div class="diffline" id="diffline"></div>
-<div class="col" style="margin-top:10px"><h3>مابه‌التفاوت تأخیر ترخیص (پیوست ۱۰)</h3>
-<div class="kv"><span>مهلت ترخیص برای معافیت</span><b id="ap10">—</b></div>
-<div class="kv"><span>وضعیت</span><b id="pd">—</b></div></div>
-<div class="note"><b>نکات مهم</b><ul><li>شمول بخشنامه ۳۸۰۰ (۱۴۰۵/۱۰/۰۱) بر حواله‌های صادره قبل از آن در متن نیامده؛ پیش از اقدام از اداره عملیات ارزی استعلام شود.</li><li>روش قدیم از تاریخ تأمین ارز و روش ۳۸۰۰ از تاریخ صدور حواله شمرده می‌شود.</li><li>اصلاحیه پنجم مقاوم‌سازی (بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹) روی مهلت ایفای تعهد اعمال شده است.</li><li>اضافه گمرکی تبصره بند ۱۷ مهلت معافیت از مابه‌التفاوت را زیاد نمی‌کند.</li><li>مابه‌التفاوت با اخذ وثیقه حداکثر ظرف ۱۸۰ روز از ترخیص اخذ می‌شود؛ در غیر این صورت، شکایت به تعزیرات ظرف ۷ روز.</li><li>تأییدیه دوره ساخت ماشین‌آلات: حداکثر تا پایان مهلت پرداخت مابه‌التفاوت (۶ ماه از ترخیص).</li></ul></div>
-<div class="details"><div><span>امروز</span><b id="rToday">—</b></div></div>
-<div class="actions"><button class="primary" onclick="window.print()">▤ چاپ نتیجه</button></div>
-</section>
-<div class="footer">سامانه محاسبه مهلت حواله‌های ارزی<br>مبنا: پیوست ۸ قدیم (نامه 04/254489) و جدید (بخشنامه ۳۸۰۰، ۱۴۰۵/۱۰/۰۱)؛ اصلاحیه پنجم، بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</div>
-</div>
+      <!-- Main Calculator Form -->
+      <div class="card no-print">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۲</span>اطلاعات ابزار پرداخت و تاریخ‌ها</h2>
+          <span class="card-sub">ورود تاریخ با اعداد فارسی یا انگلیسی (YYYY/MM/DD)</span>
+        </div>
 
-<script>
-const rs={y:1404,m:12,d:9}, re={y:1405,m:6,d:9};
-function fa(s){return String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
-function norm(v){v=fa(v).replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,4)+'/'+v.slice(4);if(v.length>7)v=v.slice(0,7)+'/'+v.slice(7);return v.replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
-document.querySelectorAll('#tamin,#issue,#lastpay,#clr,#due').forEach(x=>x.oninput=()=>x.value=norm(x.value));
-const tariffInput=document.getElementById('tariffSearch');
-tariffInput.oninput=()=>{ tariffInput.value=fa(tariffInput.value).replace(/\D/g,'').slice(0,8).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); };
-tariffInput.addEventListener('keydown',e=>{if(e.key==='Enter')searchTariff()});
-function parse(s){let a=fa(s).split('/').map(Number);if(a.length!=3)return null;let[y,m,d]=a;if(y<1300||y>1500||m<1||m>12||d<1||d>(m<=6?31:m==12?30:30))return null;return{y,m,d}}
-function jg(y,m,d){let gy=y<=979?621:1600;y-=y<=979?0:979;let days=365*y+Math.floor(y/33)*8+Math.floor((y%33+3)/4)+78+d+(m<7?(m-1)*31:(m-7)*30+186);gy+=400*Math.floor(days/146097);days%=146097;if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++}gy+=4*Math.floor(days/1461);days%=1461;if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365}let gd=days+1,leap=gy%4==0&&gy%100!=0||gy%400==0,md=[0,31,leap?29:28,31,30,31,30,31,31,30,31,30,31],gm=1;while(gd>md[gm]){gd-=md[gm];gm++}return new Date(Date.UTC(gy,gm-1,gd))}
-function gj(dt){let gy=dt.getUTCFullYear(),gm=dt.getUTCMonth()+1,gd=dt.getUTCDate(),g=[0,31,59,90,120,151,181,212,243,273,304,334],gy2=gm>2?gy+1:gy,days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+g[gm-1],jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}let jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30),jd=1+(days<186?days%31:(days-186)%30);return{y:jy,m:jm,d:jd}}
-function diff(a,b){return Math.round((jg(b.y,b.m,b.d)-jg(a.y,a.m,a.d))/86400000)}
-function add(j,n){let d=jg(j.y,j.m,j.d);d.setUTCDate(d.getUTCDate()+n);return gj(d)}
-function fmt(j){let z=n=>String(n).padStart(2,'0').replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);let y=String(j.y).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);return y+'/'+z(j.m)+'/'+z(j.d)}
-const tariff352=["84051000", "84059000", "84061000", "84068110", "84068190", "84068210", "84068290", "84069000", "84101100", "84101200", "84101300", "84109000", "84111100", "84111200", "84112100", "84112200", "84118100", "84118200", "84119100", "84119910", "84119990", "84111210", "84111220", "84111290", "84112210", "84112290", "84118100", "84118210", "84118220", "84118290", "84193100", "84193200", "84193900", "84194010", "84194090", "84194020", "84194090", "84195010", "84195090", "84196000", "84198100", "84198930", "84198950", "84198960", "84198970", "84198990", "84199040", "84199090", "84201000", "84209100", "84209900", "84211100", "84211900", "84212120", "84212200", "84212910", "84212950", "84212960", "84212990", "84213950", "84213990", "84219100", "84211910", "84212120", "84219900", "84221900", "84222000", "84223000", "84224000", "84229090", "84261110", "84261910", "84283210", "84283310", "84289010", "84303110", "84303120", "84303190", "84303900", "84304110", "84336010", "84336090", "84341000", "84342000", "84349000", "84351010", "84351090", "84359000", "84361000", "84362100", "84362900", "84368000", "84369100", "84369900", "84371000", "84378010", "84378020", "84378030", "84378090", "84379010", "84379090", "84381000", "84382000", "84383000", "84384000", "84385000", "84386000", "84388000", "84389000", "84391000", "84392000", "84393000", "84399100", "84399900", "84401000", "84409000", "84411000", "84412000", "84413000", "84414000", "84418000", "84419000", "84423000", "84424000", "84425010", "84425090", "84431100", "84431200", "84431300", "84431400", "84431500", "84431600", "84431700", "84431900", "84433900", "84439100", "84440000", "84451100", "84451200", "84451300", "84451900", "84452000", "84453000", "84454000", "84459000", "84461000", "84462100", "84462900", "84463000", "84471100", "84471200", "84472000", "84479000", "84481110", "84481190", "84481900", "84482000", "84483100", "84483200", "84483300", "84483900", "84484200", "84484900", "84485100", "84485900", "84490000", "84502000", "84511000", "84512900", "84513090", "84514000", "84515000", "84518000", "84519000", "84522100", "84522900", "84531000", "84532000", "84538000", "84539000", "84551010", "84551090", "84552100", "84552200", "84553000", "84559000", "84561110", "84561190", "84561200", "84562000", "84563000", "84564000", "84565000", "84569000", "84571000", "84572000", "84573000", "84581100", "84581900", "84589100", "84589900", "84591000", "84592100", "84592900", "84593100", "84593900", "84594100", "84594900", "84595100", "84595900", "84596100", "84596900", "84597000", "84601200", "84601900", "84602200", "84602300", "84602400", "84602900", "84603100", "84603910", "84603990", "84604000", "84609010", "84609090", "84612000", "84613000", "84614000", "84615010", "84615090", "84619000", "84621000", "84622100", "84622900", "84623100", "84623900", "84624100", "84624900", "84629100", "84629900", "84631000", "84632000", "84633000", "84639010", "84639090", "84641000", "84642000", "84649000", "84651000", "84652000", "84659100", "84659200", "84659300", "84659400", "84659500", "84659600", "84659900", "84661000", "84662000", "84663000", "84669100", "84669200", "84669300", "84669400", "84688000", "84689000", "84741000", "84742000", "84743200", "84743900", "84748000", "84748010", "84748090", "84749010", "84749090", "84751000", "84752100", "84752900", "84759000", "84771000", "84772000", "84773000", "84774000", "84775100", "84775900", "84778000", "84779000", "84781000", "84789000", "84792000", "84798965", "84793010", "84793090", "84793000", "84794000", "84795000", "84798100", "84798200", "84798985", "84798989", "84801000", "84802000", "84803000", "84804100", "84804900", "84805000", "84806000", "84807100", "84807900", "84861000", "84862000", "84863000", "84864000", "84869000", "85023110", "85023190", "85023910", "85023990", "85152110", "85153120", "85158010", "85158090", "85433000", "94061010", "94061090", "94069010", "94069090", "84111210", "84111220", "84111290", "84112210", "84112290", "84118100", "84118210", "84118220", "84118290", "84194090", "84211910", "84541000", "84543000", "84011000", "84012010", "84012020", "84012030", "84012040", "84012090", "84013000", "84014000", "84194010", "84194020", "84798986", "84798990"];
-const tariff74=["73090000", "84131900", "84132000", "84133090", "84135010", "84135020", "84135030", "84135090", "84136010", "84136020", "84136030", "84136040", "84136090", "84137020", "84137030", "84137090", "84138110", "84138120", "84138130", "84138190", "84138200", "84139100", "84139200", "84171000", "84172000", "84178000", "84179000", "84242000", "84243090", "84244100", "84244990", "84248910", "84248990", "84253130", "84798980", "85142010", "85142020", "85143000", "84148010", "84148090", "84149020", "84144030", "84148065", "84148070", "84148075", "84212120", "84542000", "84549000", "84021100", "84021200", "84021900", "84022000", "84029000", "84041000", "84042000", "84049000", "84121000", "84122100", "84122900", "84123100", "84123900", "84128000", "84301000", "84304190", "84304900", "84305000", "84306100", "84306900", "84682000", "84743100", "84798100", "84798930", "84798940", "84799090"];
-const tariff352Set=new Set(tariff352), tariff74Set=new Set(tariff74);
-function normTariff(v){return fa(v).replace(/\D/g,'').slice(0,8)}
-function searchTariff(){
- let code=normTariff(document.getElementById('tariffSearch').value),box=document.getElementById('tariffResult');
- document.getElementById('tariffSearch').value=code.replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
- if(code.length!==8){box.className='tariff-result no';box.style.display='block';box.textContent='لطفاً کد تعرفه را به‌صورت ۸ رقمی وارد کنید.';return}
- let in352=tariff352Set.has(code),in74=tariff74Set.has(code);if(in352)document.getElementById('grp').value='l352';else if(in74)document.getElementById('grp').value='l74';
- box.style.display='block';
- if(in352&&in74){box.className='tariff-result special';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در <b>هر دو فهرست</b> ۳۵۲ ردیف تولیدی و تجاری و ۷۴ ردیف مخصوص واحدهای تولیدی قرار دارد.';}
- else if(in352){box.className='tariff-result ok';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در <b>فهرست ۳۵۲ ردیف تولیدی و تجاری</b> قرار دارد.';}
- else if(in74){box.className='tariff-result special';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در <b>فهرست ۷۴ ردیف مخصوص واحدهای تولیدی</b> قرار دارد.';}
- else{box.className='tariff-result no';box.innerHTML='کد <span class="tariff-code">'+code+'</span> در هیچ‌یک از دو فهرست تعرفه‌ای تعریف‌شده یافت نشد.';}
-}
-function clearTariffSearch(){document.getElementById('tariffSearch').value='';let box=document.getElementById('tariffResult');box.style.display='none';box.textContent='';}
-const OLD={oth:{p:330,n:240},pref:{p:330,n:240},mach:{p:540,n:540},l352:{p:840,n:840},l74:{p:840,n:null},used:{p:null,n:null},temp:{p:null,n:null},cocoa:{p:null,n:null}};
-const NEW={oth:{p:300,n:210},pref:{p:300,n:210},mach:{p:510,n:510},l352:{p:810,n:810},l74:{p:810,n:null},used:{p:300,n:210},temp:{p:210,n:null},cocoa:{p:510,n:510}};
-const AP10post={oth:{p:360,n:270},pref:{p:360,n:270},mach:{p:570,n:570},l352:{p:810,n:810},l74:{p:810,n:null},used:{p:300,n:210},temp:{p:210,n:null},cocoa:{p:510,n:510}};
-const AP10pre={oth:{p:300,n:210},pref:{p:90,n:90},mach:{p:510,n:510},l352:{p:810,n:810},l74:{p:810,n:null},used:{p:300,n:210},temp:{p:210,n:null},cocoa:{p:510,n:510}};
-const CUT={y:1399,m:8,d:28};
-function P(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
-function amend(i,d){let issueIn=diff(rs,i)>=0&&diff(i,re)>=0,issueBefore=diff(i,rs)>0,dueIn=diff(rs,d)>=0&&diff(d,re)>=0,dueAfter=diff(re,d)>0,dueBefore=diff(d,rs)>0;
- if(issueIn)return{c:'بند ۳',e:Math.max(0,180-diff(rs,i))};
- if(issueBefore&&dueIn)return{c:'بند ۱',e:180};
- if(issueBefore&&dueAfter)return{c:'بند ۲',e:180};
- if(dueBefore)return{c:'شامل نمی‌شود',e:0};
- return{c:'—',e:0}}
-function todayJ(){let t=new Date();return gj(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())))}
-function leftTxt(f,el){let n=diff(todayJ(),f);el.className=n<0?'exp':'';el.textContent=n<0?'منقضی ('+P(-n)+' روز گذشته)':P(n)+' روز مانده'}
-function T(id,v){document.getElementById(id).textContent=v}
-function opt(id){let v=document.getElementById(id).value.trim();if(!v)return{v:null};let p=parse(v);return p?{v:p}:{err:true}}
+        <div class="seg" role="group" aria-label="نوع ابزار پرداخت">
+          <button type="button" class="seg-btn active" data-inst="remit">
+            حواله ارزی
+            <small>مقایسه قدیم در برابر ۳۸۰۰ + پیوست ۱۰</small>
+          </button>
+          <button type="button" class="seg-btn" data-inst="lc">
+            اعتبار اسنادی (LC)
+            <small>اسناد حمل + تبصره ۱۷ + نامه پنجم</small>
+          </button>
+          <button type="button" class="seg-btn" data-inst="coll">
+            برات / وصولی اسنادی
+            <small>ثبت وصولی + تبصره ۱۷ + نامه پنجم</small>
+          </button>
+        </div>
 
-const GN={oth:'سایر/اساسی',pref:'اساسی ترجیحی',mach:'ماشین‌آلات (دوره ساخت)',l352:'۳۵۲ ردیف',l74:'۷۴ ردیف',used:'مستعمل',temp:'ورود موقت',cocoa:'کاکائو'};
-function core(g,u,tm,i,base,cu,clv){let r={};
- if(NEW[g][u]==null)return{err:'برای واحد غیرتولیدی تعریف نشده'};
- let o=OLD[g][u];if(o){let od=add(tm,o),a=amend(i,od);r.of=add(od,a.e);r.oc=a.c}
- let nd=add(base,NEW[g][u]+cu),a=amend(base,nd);r.nf=add(nd,a.e);r.nc=a.c;
- let tbl=diff(base,CUT)>0?AP10pre:AP10post;r.ad=add(base,tbl[g][u]);
- if(clv)r.pd=diff(r.ad,clv)>0?'تعلق می‌گیرد؛ اخذ تا '+fmt(add(clv,180)):'معاف';else r.pd='—';
- return r}
-function lt(f){let n=diff(todayJ(),f);return n<0?'منقضی':P(n)+' روز'}
-function multi(tm,i,base,u,cu,clv,gsel){let box=document.getElementById('multiOut');
- let codes=fa(document.getElementById('multi').value).split(/[^0-9]+/).filter(x=>x.length);
- if(!codes.length){box.style.display='none';box.innerHTML='';return}
- let gdef=(gsel==='l352'||gsel==='l74')?'oth':gsel;
- let h='<table class="mt"><tr><th>کد تعرفه</th><th>گروه</th><th>قدیم</th><th>۳۸۰۰</th><th>مانده (۳۸۰۰)</th><th>معافیت مابه‌التفاوت تا</th><th>مابه‌التفاوت</th></tr>';
- for(const c of codes){if(c.length!==8){h+='<tr><td>'+P(c)+'</td><td colspan="6" class="ex">کد باید ۸ رقمی باشد</td></tr>';continue}
-  let g=tariff352Set.has(c)?'l352':tariff74Set.has(c)?'l74':gdef;
-  if(g==='l74'&&u==='n'&&tariff352Set.has(c))g='l352';
-  let r=core(g,u,tm,i,base,cu,clv);
-  if(r.err){h+='<tr><td>'+P(c)+'</td><td>'+GN[g]+'</td><td colspan="5" class="ex">'+r.err+'</td></tr>';continue}
-  let L=lt(r.nf);
-  h+='<tr><td>'+P(c)+'</td><td>'+GN[g]+'</td><td>'+(r.of?fmt(r.of):'—')+'</td><td><b>'+fmt(r.nf)+'</b></td><td class="'+(L==='منقضی'?'ex':'')+'">'+L+'</td><td>'+fmt(r.ad)+'</td><td>'+r.pd+'</td></tr>'}
- h+='</table><div class="hint">مهلت‌ها با اصلاحیه پنجم؛ قدیم از تأمین ارز، ۳۸۰۰ از تاریخ مبنا.</div>';
- box.innerHTML=h;box.style.display='block'}
-function calculate(){
- let e=document.getElementById('error');e.textContent='';
- let tm=parse(document.getElementById('tamin').value),i=parse(document.getElementById('issue').value);
- let u=document.getElementById('unit').value,g=document.getElementById('grp').value,cu=+document.getElementById('cust').value;
- let lp=opt('lastpay'),cl=opt('clr'),od0=opt('due');
- if(!tm||!i){e.textContent='تاریخ تأمین ارز و تاریخ صدور حواله را صحیح وارد کنید.';return}
- if(lp.err||cl.err||od0.err){e.textContent='یکی از تاریخ‌های اختیاری صحیح نیست.';return}
- if(NEW[g][u]==null){e.textContent='این نوع کالا برای واحد غیرتولیدی تعریف نشده است.';return}
- let trf=add(tm,30);T('trf',fmt(trf));
- let base=i,bnote='تاریخ صدور اولین حواله';
- if(lp.v){if(diff(tm,lp.v)>=0&&diff(lp.v,trf)>=0){base=lp.v;bnote='آخرین واریز به ذینفع (بند ۳-۵)'}else bnote='تاریخ حواله (واریز بعد از ۳۰ روز بود؛ بند ۳-۵ اعمال نشد)'}
- T('baseD',fmt(base)+' — '+bnote);
- multi(tm,i,base,u,cu,cl.v,g);
- // old
- let of=null,od=od0.v,odays=OLD[g][u];
- if(od){odays=null}else if(odays)od=add(tm,odays);
- if(od){let a=amend(i,od);of=add(od,a.e);T('oDays',odays?P(odays)+' روز':'ورود دستی');T('oDue',fmt(od));T('oCl',a.c);T('oExt',P(a.e)+' روز');T('oFin',fmt(of));leftTxt(of,document.getElementById('oLeft'))}
- else{['oDays','oDue','oCl','oExt','oFin'].forEach(x=>T(x,'—'));T('oLeft','در جدول قدیم ردیف جدا نداشت');document.getElementById('oLeft').className=''}
- // new
- let D=NEW[g][u],nd=add(base,D+cu),a=amend(base,nd),nf=add(nd,a.e);
- T('nDays',P(D)+' روز');T('nCust',P(cu)+' روز');T('nDue',fmt(nd));T('nCl',a.c);T('nExt',P(a.e)+' روز');T('nFin',fmt(nf));leftTxt(nf,document.getElementById('nLeft'));
- if(of){let k=diff(nf,of);T('diffline',k>0?'روش ۳۸۰۰ '+P(k)+' روز زودتر تمام می‌شود.':k<0?'روش ۳۸۰۰ '+P(-k)+' روز دیرتر تمام می‌شود.':'هر دو روش یک تاریخ می‌دهند.')}else T('diffline','');
- // ap10
- let tbl=diff(base,CUT)>0?AP10pre:AP10post,A=tbl[g][u],ad=add(base,A);
- T('ap10',fmt(ad)+' ('+P(A)+' روز از حواله)');
- if(cl.v){let late=diff(ad,cl.v);if(late>0){T('pd','ترخیص '+P(late)+' روز بعد از مهلت؛ مابه‌التفاوت تعلق می‌گیرد. مهلت اخذ: '+fmt(add(cl.v,180)))}else T('pd','ترخیص در مهلت؛ معاف از مابه‌التفاوت')}
- else T('pd','تاریخ ترخیص وارد نشده');
- T('rToday',fmt(todayJ()));
- document.getElementById('result').classList.add('show');
- document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function fillSample(){document.getElementById('tamin').value='۱۴۰۴/۰۵/۱۹';document.getElementById('issue').value='۱۴۰۴/۰۵/۱۹';document.getElementById('unit').value='p';document.getElementById('grp').value='oth';document.getElementById('cust').value='0';['lastpay','clr','due'].forEach(x=>document.getElementById(x).value='');calculate()}
-function resetForm(){document.getElementById('multi').value='';document.getElementById('multiOut').style.display='none';['tamin','issue','lastpay','clr','due'].forEach(x=>document.getElementById(x).value='');document.getElementById('error').textContent='';document.getElementById('result').classList.remove('show')}
-</script>
+        <div class="grid-2">
+          <div class="field" id="wrapTamin">
+            <label for="inTamin">تاریخ تأمین ارز <span class="req">*</span></label>
+            <input id="inTamin" type="text" class="ltr-in" maxlength="10" placeholder="1404/05/19" />
+            <div class="hint" id="hintTamin">مبنای مهلت ۳۰ روزه انتقال ارز و مبنای ستون «روش قدیم».</div>
+          </div>
 
+          <div class="field">
+            <label for="inIssue"><span id="lblIssue">تاریخ صدور اولین حواله (همان نوبت تأمین)</span> <span class="req">*</span></label>
+            <input id="inIssue" type="text" class="ltr-in" maxlength="10" placeholder="1404/05/19" />
+            <div class="hint" id="hintIssue">بند ۳-۴: اولین حواله از محل هر نوبت ارز تأمین‌شده مبنای محاسبه ۳۸۰۰ است.</div>
+          </div>
 
+          <div class="field" id="wrapLastPay">
+            <label for="inLastPay">آخرین واریز به حساب ذینفع <span class="opt">(اختیاری — بند ۳-۵)</span></label>
+            <input id="inLastPay" type="text" class="ltr-in" maxlength="10" placeholder="در صورت نیاز وارد کنید" />
+            <div class="hint">فقط اگر کل ارز همان نوبت ظرف ۳۰ روز تقویمی از تأمین واریز شده باشد، مبنا می‌شود.</div>
+          </div>
+
+          <div class="field">
+            <label for="inUnit">نوع واحد واردکننده</label>
+            <select id="inUnit">
+              <option value="p">تولیدی</option>
+              <option value="n">غیرتولیدی (تجاری)</option>
+            </select>
+            <div class="hint">روی سایر کالاها، ماشین‌آلات مستعمل و مجاز بودن پیوست ۱۲ اثر مستقیم دارد.</div>
+          </div>
+
+          <div class="field full">
+            <label for="inGroup">نوع کالا / ردیف مقرراتی</label>
+            <select id="inGroup">
+              <option value="oth">کالاهای اساسی و ضروری و سایر کالاها (مواد اولیه، قطعات، دارو، تجهیزات پزشکی و ...)</option>
+              <option value="pref">کالای اساسی با ارز ترجیحی ۴۲,۰۰۰ ریالی و کمتر (توجه: ردیف مجزا در پیوست ۱۰)</option>
+              <option value="mach">ماشین‌آلات و تجهیزات خط تولید (مشمول تأییدیه طول دوره ساخت صمت)</option>
+              <option value="l352">۳۵۲ ردیف تعرفه خط تولید (پیوست ۱۱ — تولیدی و تجاری)</option>
+              <option value="l74">۷۴ ردیف تعرفه خط تولید (پیوست ۱۲ — فقط واحد تولیدی)</option>
+              <option value="used">ماشین‌آلات و تجهیزات مستعمل (بند ۳-۱ — تغییر عددی مستقیم در ۳۸۰۰)</option>
+              <option value="temp">مواد اولیه ورود موقت برای پردازش (بند ۳-۳ — فقط تولیدی)</option>
+              <option value="cocoa">دانه کاکائو</option>
+              <option value="gold">فلزات گرانبها: شمش طلا، نقره، پلاتین (بند ۱۲-۴ و ۱۲-۶)</option>
+            </select>
+            <div class="hint" id="groupHint">پیوست ۸ جدید: غیرتولیدی ۲۱۰ روز و تولیدی ۳۰۰ روز از تاریخ صدور حواله ارزی.</div>
+          </div>
+        </div>
+
+        <details class="adv" id="advBox">
+          <summary>گزینه‌های تکمیلی و ضدسوتی (اماکن گمرکی، تاریخ ترخیص، طلا، معافیت‌های بند ۸ و کمیته توسعه تجارت)</summary>
+          <div class="adv-body">
+            <div class="grid-2">
+              <div class="field">
+                <label for="inCust">کالا وارد اماکن گمرکی شده؟ <span class="opt">(تبصره بند ۱۷)</span></label>
+                <select id="inCust">
+                  <option value="0">خیر</option>
+                  <option value="30">بله — با رسید مالی / قبض انبار معتبر (۳۰ روز اضافه)</option>
+                  <option value="60">بله — با تأیید گمرک بر موجه بودن تأخیر (۶۰ روز اضافه)</option>
+                </select>
+                <div class="hint">فقط جلوی شکایت عدم ایفای تعهد را می‌گیرد؛ معافیت مابه‌التفاوت پیوست ۱۰ را زیاد نمی‌کند.</div>
+              </div>
+
+              <div class="field">
+                <label for="inClear">تاریخ ترخیص / رسید مالی / ورود منطقه آزاد <span class="opt">(اختیاری)</span></label>
+                <input id="inClear" type="text" class="ltr-in" maxlength="10" placeholder="در صورت ترخیص وارد کنید" />
+                <div class="hint">برای تشخیص مابه‌التفاوت، مهلت ۶ ماهه (۱۸۰ روز) پرداخت و مهلت ۷ روزه تعزیرات.</div>
+              </div>
+
+              <div class="field" id="wrapGoldSale" style="display:none;">
+                <label for="inGoldSale">تاریخ تأییدیه تحویل/فروش شمش طلا <span class="opt">(بند ۱۲-۴)</span></label>
+                <input id="inGoldSale" type="text" class="ltr-in" maxlength="10" placeholder="1405/04/10" />
+                <div class="hint">برای کنترل ۲۱۰ روزه و قاعده جدید عدم جریمه دوبل در همپوشانی با تأخیر ۱۲۰ روزه ترخیص.</div>
+              </div>
+
+              <div class="field">
+                <label for="inExempt">معافیت یا شرایط خاص پرونده</label>
+                <select id="inExempt">
+                  <option value="none">هیچ‌کدام (حالت عادی)</option>
+                  <option value="self_fx">بند ۸-۳: منابع ارزی خود واردکننده (صدور از ۱۳۹۹/۰۹/۱۸ به بعد)</option>
+                  <option value="facility">بند ۸-۹: تسهیلات ارزی (در طول دوره اجرا و قبل از شروع اقساط)</option>
+                  <option value="gov">بند ۸-۶: قرارداد دولتی (تأیید معاون وزیر — تا ۱ سال تأخیر)</option>
+                  <option value="sanction">بند ۳-۶: تحریم و مسدودی در بانک خارجی (تأیید هیئت‌مدیره)</option>
+                  <option value="fraud">بند ۳-۷: کلاهبرداری (حکم / دستور قضایی)</option>
+                  <option value="ets285">بخشنامه ۳۷۷۰: نرخ ۲۸۵,۰۰۰ ریالی بعد از ۱۴۰۱/۱۲/۱۴</option>
+                </select>
+                <div class="hint">معافیت‌های مهمی که قبل از مطالبه مابه‌التفاوت باید حتماً کنترل شوند.</div>
+              </div>
+
+              <div class="field" id="wrapOldDue">
+                <label for="inOldDue">سررسید پیوست ۸ قدیم <span class="opt">(اختیاری — دستی)</span></label>
+                <input id="inOldDue" type="text" class="ltr-in" maxlength="10" placeholder="خالی = محاسبه خودکار" />
+                <div class="hint">فقط برای مقایسه دستی ستون روش قدیم با عدد ثبت‌شده در سیستم قدیمی.</div>
+              </div>
+
+              <div class="field" id="wrapBuildDate" style="display:none;">
+                <label for="inBuildDate">تاریخ صدور تأییدیه طول دوره ساخت صمت <span class="opt">(اختیاری)</span></label>
+                <input id="inBuildDate" type="text" class="ltr-in" maxlength="10" placeholder="1405/10/20" />
+                <div class="hint">برای تشخیص شمول قاعده جدید ۱۵ روز بعد از ابلاغ (۱۰/۱۳ مرکزی و ۱۰/۱۶ پارسیان).</div>
+              </div>
+            </div>
+
+            <label class="toggle-box">
+              <input id="chkWar" type="checkbox" checked />
+              <div>
+                <strong>اعمال تمدید نامه پنجم مقاوم‌سازی (شرایط جنگی — ۰۵-۳۴۱۰۶۲/ا.م)</strong><br />
+                <span style="color:var(--muted);">بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹: شامل بند ۱ (خاتمه در بازه: مجموعاً ۱۸۰ روز)، بند ۲ (پوشش بازه: ۱۸۰ روز) و بند ۳ (صدور/ثبت/گشایش در بازه: ۱۸۰ منهای روزهای سپری‌شده از ۱۴۰۴/۱۲/۰۹).</span>
+              </div>
+            </label>
+
+            <label class="toggle-box">
+              <input id="chkTpo" type="checkbox" />
+              <div>
+                <strong>پرونده از «کمیته تمدید مهلت واردات سازمان توسعه تجارت» تمدید گرفته است</strong><br />
+                <span style="color:var(--muted);">بند ۵ نامه پنجم مقاوم‌سازی: مهلت‌های مقاوم‌سازی به سقف قانونی اضافه نمی‌شود و کمیته صرفاً در سقف مقررات بانک مرکزی اقدام می‌کند.</span>
+              </div>
+            </label>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary main-act" id="btnCalc">محاسبه و تحلیل کامل پرونده</button>
+          <button type="button" class="btn btn-ghost" id="btnReset">پاک کردن فرم</button>
+        </div>
+
+        <div class="samples">
+          <span>سناریوهای نمونه آماده:</span>
+          <button type="button" class="chip" data-sample="p_b1">تولیدی — بند ۱ نامه پنجم</button>
+          <button type="button" class="chip" data-sample="p_b3">صدور داخل بازه جنگ (بند ۳)</button>
+          <button type="button" class="chip" data-sample="gold">شمش طلا (تداخل ۱۲۰ و ۲۱۰ روز)</button>
+          <button type="button" class="chip" data-sample="used">ماشین‌آلات مستعمل (بند ۳-۱)</button>
+          <button type="button" class="chip" data-sample="old99">حواله قدیمی قبل از ۹۹/۰۸/۲۸</button>
+          <button type="button" class="chip" data-sample="late_pay">انتقال بیش از ۳۰ روز (۳۷۹۵)</button>
+        </div>
+      </div>
+
+      <!-- Error banner -->
+      <div id="calcErr" class="callout red" style="display:none; margin-bottom:14px;"></div>
+
+      <!-- Results container -->
+      <div id="resultsWrap" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== TAB 2: BATCH TARIFFS ==================== -->
+    <section id="tab-batch" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۳</span>محاسبه گروهی چند کد تعرفه (پشتیبانی از اکسل)</h2>
+          <span class="card-sub">تاریخ‌ها و تنظیمات اصلی از تب «محاسبه‌گر هوشمند» خوانده می‌شود</span>
+        </div>
+        <div class="field">
+          <label for="batchInput">لیست کدهای تعرفه ۸ رقمی (با فاصله، ویرگول یا هر کد در یک خط)</label>
+          <textarea id="batchInput" rows="4" class="ltr-in" style="text-align:right;" placeholder="84131900&#10;84192090&#10;84212120&#10;90308900"></textarea>
+          <div class="hint">کدهایی که در پیوست ۱۱ یا ۱۲ نباشند، با «نوع کالا»ی انتخاب‌شده در محاسبه‌گر اصلی محاسبه می‌شوند.</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnBatchRun">اجرای محاسبه گروهی</button>
+          <button type="button" class="btn btn-ok" id="btnBatchCsv" style="display:none;">دانلود خروجی Excel (CSV)</button>
+          <button type="button" class="btn btn-ghost" id="btnBatchPrint" style="display:none;">چاپ جدول</button>
+          <button type="button" class="btn btn-ghost" id="btnBatchSample">پر کردن نمونه</button>
+        </div>
+        <div id="batchErr" class="callout red" style="display:none;"></div>
+        <div id="batchOut" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TARIFF DIRECTORY ==================== -->
+    <section id="tab-tariffs" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۴</span>بانک رسمی تعرفه‌های پیوست ۱۱ و ۱۲ (فایل ۲۸ آذر ۱۴۰۵)</h2>
+          <span class="card-sub" id="tariffCountLbl">—</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <input id="dirSearch" type="text" placeholder="جستجوی کد ۸ رقمی یا نام کالا..." />
+          <select id="dirFilter">
+            <option value="all">همه ردیف‌ها (پیوست ۱۱ و ۱۲)</option>
+            <option value="a11">فقط پیوست ۱۱ (۳۵۲ ردیف — تولیدی و تجاری)</option>
+            <option value="a12">فقط پیوست ۱۲ (۷۴ ردیف — فقط تولیدی)</option>
+            <option value="both">فقط کدهای مشترک در هر دو پیوست</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="btnDirClear">پاک کردن فیلتر</button>
+        </div>
+        <div class="callout amber" style="margin-top:0; margin-bottom:12px;">
+          <strong>نکته دقیق استخراج‌شده از PDF رسمی بانک مرکزی:</strong> در پیوست ۱۱، برخی کدها بیش از یک ردیف دارند (مجموعاً ۳۵۲ ردیف شامل ۳۳۶ کد یکتا) و دو کد <span class="code-cell">84212120</span> و <span class="code-cell">84798100</span> در <strong>هر دو پیوست ۱۱ و ۱۲</strong> آمده‌اند. این سامانه هر دو را خودکار نشان می‌دهد.
+        </div>
+        <div class="tbl-wrap" style="max-height:540px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th class="c" style="width:9%;">پیوست</th>
+                <th class="c" style="width:7%;">ردیف</th>
+                <th class="c" style="width:14%;">کد تعرفه</th>
+                <th>شرح تعرفه (استخراج مستقیم از فایل رسمی)</th>
+                <th class="c" style="width:18%;">وضعیت / اقدام</th>
+              </tr>
+            </thead>
+            <tbody id="dirBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DATES & RETROACTIVITY ==================== -->
+    <section id="tab-dates" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۵</span>تقویم طلایی تمام تاریخ‌های محاسباتی (۱۳۹۷ تا ۱۴۰۵)</h2>
+          <span class="card-sub">تمامی مرزهای بخشنامه ۳۸۰۰، نامه پنجم مقاوم‌سازی و بخش اول ۲۸ آذر</span>
+        </div>
+
+        <div class="dcard-grid">
+          <div class="dcard amber">
+            <div class="dl">بزرگ‌ترین مرز پیوست ۱۰</div>
+            <div class="dv">۱۳۹۹/۰۸/۲۸</div>
+            <div class="ds">قدیم: ۲۷۰ / ۳۶۰ / ۵۷۰ روز<br />جدید: ۹۰ / ۲۱۰ / ۳۰۰ / ۵۱۰ روز</div>
+          </div>
+          <div class="dcard navy">
+            <div class="dl">بازه جنگی نامه پنجم مقاوم‌سازی</div>
+            <div class="dv">۱۴۰۴/۱۲/۰۹<br />تا ۱۴۰۵/۰۶/۰۹</div>
+            <div class="ds">بند ۱ و ۲: ۱۸۰ روز<br />بند ۳: ۱۸۰ منهای سپری‌شده</div>
+          </div>
+          <div class="dcard emerald">
+            <div class="dl">شروع اجرای بخشنامه ۳۸۰۰</div>
+            <div class="dv">۱۴۰۵/۰۹/۲۸<br />۱۴۰۵/۱۰/۰۱</div>
+            <div class="ds">نامه بانک مرکزی و ثبت دبیرخانه<br />ابلاغ داخلی بانک پارسیان</div>
+          </div>
+          <div class="dcard crimson">
+            <div class="dl">شرط آینده‌نگر دوره ساخت صمت</div>
+            <div class="dv">۱۴۰۵/۱۰/۱۳<br />۱۴۰۵/۱۰/۱۶</div>
+            <div class="ds">۱۵ روز تقویمی بعد از ابلاغ<br />(بدون عطف به ماسبق)</div>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 920 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="908" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="460" y="25" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0b2239">خط زمانی کامل از ۱۳۹۷ تا ۱۴۰۵ (راست به چپ: قدیمی‌ترین تا جدیدترین)</text>
+            <line x1="55" y1="62" x2="865" y2="62" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+
+            <circle cx="845" cy="62" r="7" fill="#64748b" stroke="#fff" stroke-width="2"/>
+            <rect x="802" y="33" width="86" height="20" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+            <text x="845" y="47" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#1e293b">۱۳۹۷/۰۵/۱۶</text>
+            <text x="845" y="84" text-anchor="middle" font-size="7.4" fill="#334155">ستون قدیم</text>
+            <text x="845" y="95" text-anchor="middle" font-size="7.4" fill="#334155">پیوست ۱۰</text>
+
+            <circle cx="745" cy="62" r="8" fill="#d97706" stroke="#fff" stroke-width="2"/>
+            <rect x="702" y="33" width="86" height="20" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="745" y="47" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#78350f">۱۳۹۹/۰۸/۲۸</text>
+            <text x="745" y="84" text-anchor="middle" font-size="7.4" fill="#78350f">مرز اصلی</text>
+            <text x="745" y="95" text-anchor="middle" font-size="7.4" fill="#78350f">پیوست ۱۰</text>
+
+            <circle cx="648" cy="62" r="7" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+            <rect x="605" y="33" width="86" height="20" rx="5" fill="#ede9fe" stroke="#a78bfa"/>
+            <text x="648" y="47" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#4c1d95">۱۳۹۹/۰۹/۱۸</text>
+            <text x="648" y="84" text-anchor="middle" font-size="7.4" fill="#4c1d95">منابع خود</text>
+            <text x="648" y="95" text-anchor="middle" font-size="7.4" fill="#4c1d95">(بند ۸-۳)</text>
+
+            <circle cx="548" cy="62" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+            <rect x="505" y="33" width="86" height="20" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+            <text x="548" y="47" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#1e3a8a">۱۴۰۱/۰۵/۱۰</text>
+            <text x="548" y="84" text-anchor="middle" font-size="7.4" fill="#1e3a8a">بند ۸</text>
+            <text x="548" y="95" text-anchor="middle" font-size="7.4" fill="#1e3a8a">در ۳۸۰۰</text>
+
+            <circle cx="450" cy="62" r="7" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>
+            <rect x="407" y="33" width="86" height="20" rx="5" fill="#dbeafe" stroke="#60a5fa"/>
+            <text x="450" y="47" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#1e3a8a">۱۴۰۳/۰۴/۱۴</text>
+            <text x="450" y="84" text-anchor="middle" font-size="7.4" fill="#1e3a8a">تبصره بند ۸</text>
+            <text x="450" y="95" text-anchor="middle" font-size="7.4" fill="#1e3a8a">در ۳۸۰۰</text>
+
+            <circle cx="348" cy="62" r="8" fill="#b45309" stroke="#fff" stroke-width="2"/>
+            <rect x="298" y="33" width="100" height="20" rx="5" fill="#ffedd5" stroke="#fb923c"/>
+            <text x="348" y="47" text-anchor="middle" font-size="8.1" font-weight="bold" fill="#9a3412">۱۴۰۴/۱۲/۰۹</text>
+            <text x="348" y="84" text-anchor="middle" font-size="7.4" fill="#9a3412">شروع بازه جنگ</text>
+            <text x="348" y="95" text-anchor="middle" font-size="7.4" fill="#9a3412">نامه پنجم</text>
+
+            <circle cx="245" cy="62" r="8" fill="#b45309" stroke="#fff" stroke-width="2"/>
+            <rect x="195" y="33" width="100" height="20" rx="5" fill="#ffedd5" stroke="#fb923c"/>
+            <text x="245" y="47" text-anchor="middle" font-size="8.1" font-weight="bold" fill="#9a3412">۱۴۰۵/۰۶/۰۹</text>
+            <text x="245" y="84" text-anchor="middle" font-size="7.4" fill="#9a3412">پایان بازه جنگ</text>
+            <text x="245" y="95" text-anchor="middle" font-size="7.4" fill="#9a3412">(مصوب ۰۵/۲۰)</text>
+
+            <circle cx="148" cy="62" r="8" fill="#059669" stroke="#fff" stroke-width="2"/>
+            <rect x="104" y="33" width="88" height="20" rx="5" fill="#d1fae5" stroke="#10b981"/>
+            <text x="148" y="47" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#064e3b">۱۴۰۵/۰۹/۲۸</text>
+            <text x="148" y="84" text-anchor="middle" font-size="7.4" fill="#064e3b">ابلاغ ۳۸۰۰</text>
+            <text x="148" y="95" text-anchor="middle" font-size="7.4" fill="#064e3b">(داخلی: ۱۰/۰۱)</text>
+
+            <circle cx="62" cy="62" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+            <rect x="18" y="33" width="88" height="20" rx="5" fill="#fee2e2" stroke="#ef4444"/>
+            <text x="62" y="47" text-anchor="middle" font-size="7.9" font-weight="bold" fill="#7f1d1d">۱۰/۱۳ تا ۱۰/۱۶</text>
+            <text x="62" y="84" text-anchor="middle" font-size="7.4" fill="#7f1d1d">۱۵ روز بعد</text>
+            <text x="62" y="95" text-anchor="middle" font-size="7.4" fill="#7f1d1d">(آینده‌نگر)</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="c" style="width:16%;">تاریخ دقیق</th>
+                <th style="width:22%;">بند / بخشنامه</th>
+                <th>اثر محاسباتی و اجرایی دقیق</th>
+                <th class="c" style="width:16%;">وضعیت</th>
+              </tr>
+            </thead>
+            <tbody id="datesTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout red">
+          <strong>جمع‌بندی رسمی درباره عطف به ماسبق شدن بخشنامه ۳۸۰۰ و بخش اول جدید:</strong>
+          <ul>
+            <li>در متن رسمی نامه بانک مرکزی (<span class="code-cell">05/254294</span>) هیچ اشاره‌ای به عطف به ماسبق شدن نیست و صراحتاً آمده: <strong>«از تاریخ ابلاغ قابل اجرا می‌باشد.»</strong></li>
+            <li>مهلت جدید ارائه تأییدیه طول دوره ساخت صمت (تا پایان ۶ ماه پرداخت مابه‌التفاوت) صراحتاً فقط شامل تأییدیه‌های صادره <strong>۱۵ روز تقویمی بعد از ابلاغ</strong> (<span class="code-cell">1405/10/13</span> یا <span class="code-cell">1405/10/16</span>) است و آینده‌نگر است.</li>
+            <li>برای حواله‌های باز صادرشده قبل از <span class="code-cell">1405/09/28</span> که بین مقررات قدیم و جدید اختلاف ایجاد می‌شود (مانند بند ۸-۴ یا ماشین‌آلات مستعمل ۳-۱)، بخشنامه بند انتقالی ندارد؛ پیش از اقدام از <strong>مدیریت عملیات ارزی / بانک مرکزی</strong> استعلام کتبی بگیرید.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ANTI-ERROR GUIDE ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۶</span>مرجع نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م — شرایط جنگی)</h2>
+          <span class="badge b-amber">مصوبه ۱۴۰۵/۰۵/۲۰ کمیسیون ارز</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:12.8px; color:var(--ink-2);">
+          پیرو بخشنامه شماره ۱۴۰۵/۹۵ (۱۴۰۵/۰۱/۰۹ — بسته اول دو ماهه) و مصوبه هیئت وزیران به شماره ۱۷۷۸۲/م/ت۶۵۸۶۹هـ مورخ ۱۴۰۵/۰۵/۱۸:
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="c" style="width:10%;">بند</th>
+                <th style="width:42%;">شرط مشمول شدن (حواله، اعتبار و برات اسنادی)</th>
+                <th style="width:28%;">میزان تمدید</th>
+                <th style="width:20%;">نکته اجرایی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="c"><strong>بند ۱</strong></td><td>مهلت واردات (جدول ۸)، مابه‌التفاوت (جدول ۱۰) یا سررسید اسناد LC/برات در بازه <strong>۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</strong> خاتمه می‌یابد.</td><td>۱۲۰ روز تقویمی دیگر (<strong>مجموعاً ۱۸۰ روز تقویمی</strong>)</td><td>۶۰ روز بسته اول + ۱۲۰ روز جدید</td></tr>
+              <tr><td class="c"><strong>بند ۲</strong></td><td>بازه زمانی <strong>۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</strong> داخل مهلت واردات، مابه‌التفاوت یا سررسید اسناد حمل قرار می‌گیرد.</td><td>حداکثر <strong>۱۸۰ روز تقویمی</strong></td><td>تمام‌مدت بازه داخل مهلت است</td></tr>
+              <tr><td class="c"><strong>بند ۳</strong></td><td>حواله‌های صادرشده یا LC/برات ثبت/گشایش‌یافته در بازه <strong>۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹</strong>.</td><td><strong>۱۸۰ روز منهای روزهای سپری‌شده از ۱۴۰۴/۱۲/۰۹</strong></td><td>در نسخه قبلی سایت جا افتاده بود!</td></tr>
+              <tr><td class="c"><strong>بند ۴</strong></td><td>طی هر یک از مهلت‌های تمدیدشده بندهای ۱ تا ۳</td><td>معافیت از مابه‌التفاوت تأخیر ترخیص و پیگیری ایفای تعهد</td><td>موضوعیت ندارد</td></tr>
+              <tr><td class="c"><strong>بند ۵</strong></td><td>تمدید توسط کمیته تمدید مهلت واردات سازمان توسعه تجارت</td><td><strong>به سقف قانونی اضافه نمی‌شود</strong></td><td>کمیته فقط داخل سقف بانک مرکزی تمدید می‌دهد</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hdr"><h2><span class="sec-dot" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line);">!</span>۳ مغایرت بین فایل ۲۸ آذر و PDF ۳۸۰۰</h2></div>
+          <div class="callout red" style="margin-top:0;">
+            <ul>
+              <li><strong>تبصره بند ۱۷ کلیات:</strong> در PDF بخشنامه ۳۸۰۰ عبارت <em>«تاریخ اظهار کالا»</em> هست اما در فایل تجمیعی ۲۸ آذر جا افتاده است.</li>
+              <li><strong>بند ۳ قسمت د:</strong> در PDF ۳۸۰۰ عبارت <em>«مهلت واردات کالا (از تأمین تا ترخیص)»</em> حذف شده اما در فایل تجمیعی هنوز باقی مانده است.</li>
+              <li><strong>عنوان پیوست ۱۰:</strong> کلمه اضافه <em>«اخذ»</em> در عبارت «معافیت از پرداخت اخذ مابه‌التفاوت» غلط تایپی است.</li>
+            </ul>
+          </div>
+          <div class="callout amber">
+            <strong>یادآوری بخشنامه ۳۷۷۰:</strong> برای کالاهای تأمین ارز شده به نرخ ETS پس از ۱۴۰۱/۱۲/۱۴ در محدوده ۲۸۵,۰۰۰ ریال، امکان تمدید در کمیته تمدید مهلت واردات وجود ندارد.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><h2><span class="sec-dot" style="background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line);">★</span>۴ تغییر مهم خارج از ۳۸۰۰ در فایل ۲۸ آذر</h2></div>
+          <div class="callout amber" style="margin-top:0;">
+            <ul>
+              <li><strong>قسمت ب — بند ۳-۴ (۰۵/۲۵۰۹۸۳):</strong> خدمات از محل تسهیلات ارزی تا سقف تسهیلات صرف‌نظر از مبلغ، با ثبت خدمت و تأیید بالاترین مقام و فرم جدید پیوست ۱۷ مجاز شد.</li>
+              <li><strong>قسمت ب — تبصره ۳-۲:</strong> تبصره معافیت اعتبارات اسنادی فاینانس از نسخه جدید صفحه ۲۲ حذف شده است (استعلام قبل از اقدام!).</li>
+              <li><strong>پیوست ۱۷ جدید:</strong> فرم «تأییدیه ثبت خدمت» — در منابع بانک مرکزی/مرکز مبادله/تسهیلات، معاون وزیر نیاز به معرفی وزیر دارد.</li>
+              <li><strong>قسمت هـ — بند ۳-۱ (بخشنامه ۳۷۹۷):</strong> مناطق آزاد از محل صادرات دیگران در مرکز مبادله مستقیم نیازمند شرط دوتایی <em>تأیید مدیرعامل منطقه + ابلاغ دبیرخانه شورای عالی</em> است.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">۷</span>شماره حساب‌ها و شباهای کلیدی بانک مرکزی (کپی یک‌کلیکه)</h2>
+        </div>
+        <div class="iban-box">
+          <div><strong>مابه‌التفاوت تأخیر در واردات کالا (بند ۹ قسمت د):</strong><br /><span style="font-size:12px;color:var(--muted);">حساب:</span> <span class="iban">8000300000107539</span></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="iban">IR260100008000300000107539</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="IR260100008000300000107539">کپی شبا</button>
+          </div>
+        </div>
+        <div class="iban-box">
+          <div><strong>عودت ارز انتقال‌نیافته مرکز مبادله (بخشنامه ۳۷۹۵ — بند ۱۰):</strong><br /><span style="font-size:12px;color:var(--muted);">حساب:</span> <span class="iban">8000300000108115</span></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="iban">IR910100008000300000108115</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="IR910100008000300000108115">کپی شبا</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot" style="background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line);">✓</span>چک‌لیست تعاملی ۱۰ گامی ضدسوتی پرونده</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnChkReset">پاک کردن تیک‌ها</button>
+        </div>
+        <div id="chkList"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      سامانه جامع مهلت حواله‌های ارزی، اعتبار و برات اسنادی — کاملاً آفلاین و بدون ارسال داده به هیچ سروری<br />
+      مستندات: بخش اول مقررات ارزی (۲۰ مهر و ۲۸ آذر ۱۴۰۵) | بخشنامه ۳۸۰۰ (۰۵/۲۵۴۲۹۴) | نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م) | بخشنامه‌های ۳۷۹۵، ۳۷۹۷ و ۳۷۷۰
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Official CBI Attachment 11 (352 rows) & Attachment 12 (74 rows) extracted from 1405-09-28 consolidated PDF
+    const A11_ROWS = [[1,"84051000","مولد گاز هوا یا مولد گاز آب ،با یا بدون تصفیهکنندههای آنها؛ مولد گاز استیلن و"],[2,"84059000","اجزاء و قطعات"],[3,"84061000","توربینها برای به حرکت درآوردن وسایل نقلیه آبی"],[4,"84068110","توربین نیروگاه زمین گرمایی"],[5,"84068190","سایر"],[6,"84068210","توربین نیروگاه زمین گرمایی"],[7,"84068290","سایر"],[8,"84069000","اجزاء و قطعات"],[9,"84101100","با قدرت حداکثر 1000کیلو وات"],[10,"84101200","با قدرت بیشتر از 1000کیلو وات و حداکثر 10000کیلو وات"],[11,"84101300","با قدرت بیش از 10000کیلو وات"],[12,"84109000","اجزاء و قطعات ،همچنین تنظیمکنندهها"],[13,"84111100","با قدرت پرتاب حداکثر 25کیلو نیوتن"],[14,"84111200","با قدرت پرتاب بیشتر از 25کیلو نیوتن ()KN"],[15,"84112100","با قدرت حداکثر 1100کیلووات ()KW"],[16,"84112200","با قدرت بیشتر از 1100کیلووات"],[17,"84118100","با قدرت حداکثر 5000کیلووات"],[18,"84118200","با قدرت بیشتر از 5000کیلووات"],[19,"84119100","توربوجتها یا توربوپراپلرها"],[20,"84119910","پرههای ثابت و متحرک توربین و کمپرسور مربوطه"],[21,"84119990","سایر اجزا و قطعات توربین"],[22,"84111210","با قدرت رانش بیش از 25کیلو نیوتن تا حداکثر 44کیلو نیوتن"],[23,"84111220","با قدرت رانش بیش از 44کیلو نیوتن تا حداکثر 132کیلو نیوتن"],[24,"84111290","با قدرت بیش از 132کیلو نیوتن"],[25,"84112210","با قدرت بیش از 1100کیلو وات تا حداکثر 3730کیلو وات"],[26,"84112290","با قدرت بیش از 3730کیلو وات"],[27,"84118100","با قدرت حداکثر 5000کیلووات"],[28,"84118210","با قدرت بیش از 5000کیلووات تا حداکثر 20000کیلووات"],[29,"84118220","با قدرت بیشتر از 20000کیلووات تا حداکثر 50000کیلو وات"],[30,"84118290","با قدرت بیشتر از 50000کیلو وات"],[31,"84193100","برای محصولات کشاورزی"],[32,"84193200","برای چوب ،خمیر کاغذ ،کاغذ یا مقوا"],[33,"84193900","سایر"],[34,"84194010","تجهیزات به طور ویژه طراحی یا آماده شده برای تبدیلات پلوتونیوم"],[35,"84194090","سایر ماشین‌آلات ) (Plantsتقطیر یا تصفیه"],[36,"84194020","مجموعه ماشین‌آلات و تجهیزات به طور ویژه طراحی یا آماده شده برای تبدیلات"],[37,"84194090","سایر"],[38,"84195010","مبدل های حراراتی ،به طور ویژه طراحی یا آماده شده برای فرآیند جداسازی"],[39,"84195090","سایر"],[40,"84196000","ماشین‌آلات و دستگاهها برای مایع کردن هوا یا سایر گازها"],[41,"84198100","برای تهیه کردن نوشیدنیهای گرم یا برای پختن و یا گرم کردن غذا"],[42,"84198930","دستگاه مهساز ) (THERMAL FOGGERجهت استفاده در باغها در زمان بروز"],[43,"84198950","اتوکلاوهای خوراکدهی ،به طور ویژه طراحی یا آماده شده برای فرآیند جداسازی"],[44,"84198960","تله سرد یا دستگاه جمعآوری گاز ، UF6به طور ویژه طراحی یا آماده شده برای"],[45,"84198970","راکتورهای شیمیایی"],[46,"84198990","سایر"],[47,"84199040","اجزاء و قطعات داخلی برجهای تقطیر ،راکتورهای شیمیایی و مخازن جداسازی"],[48,"84199090","سایر"],[49,"84201000","ماشینهای تختکردن یاسایر ماشینهای نوردکردن"],[50,"84209100","غلتک"],[51,"84209900","سایر"],[52,"84211100","خامهگیر"],[53,"84211900","سایر"],[54,"84212120","فیلترهای مخصوص دستگاه تصفیه آب صنعتی"],[55,"84212200","برای از صافی گذراندن یا تصفیهکردن نوشیدنیها غیر ازآب"],[56,"84212910","سیستمهای اولترافیلتراسیون ()U.H.T"],[57,"84212950","تجهیزات استخراج حاللی ،به طور ویژه طراحی یا آماده شده برای محلول سوخت"],[58,"84212960","دستگاه جداساز(سپراتور) رطوبت از کود"],[59,"84212990","سایر"],[60,"84213950","دستگاههای مکنده گرد و غبار برای استفاده با دستگاهها و ماشین ابزار"],[61,"84213990","سایر"],[62,"84219100","ماشینهای گریز از مرکز ،همچنین خشککنهای گریز از مرکز"],[63,"84211910","خشک کنهای گریز از مرکز مخصوص صنایع داروسازی"],[64,"84212120","فیلترهای مخصوص دستگاه تصفیه آب صنعتی"],[65,"84219900","سایر"],[66,"84221900","سایر"],[67,"84222000","ماشین‌آلات و دستگاهها برای تمیزکردن یا خشک کردن بطری یا سایر ظروف"],[68,"84223000","ماشین‌آلات و دستگاهها برای پرکردن ،بستن ،درزگیریکردن )(Sealingیا"],[69,"84224000","سایر ماشین‌آلات و دستگاههای بستهبندی کردن یا لفافکردن کالاها (همچنین"],[70,"84229090","سایر"],[71,"84261110","جرثقیلهای سقفی ریلی روی تکیهگاه ثابت ،به طور ویژه طراحی یا آماده شده"],[72,"84261910","سایر جرثقیلها ،به طور ویژه طراحی یا آماده شده برای سوختگذاری و سوخت"],[73,"84283210","سایر ،از نوع سطلی ،به طور ویژه طراحی یا آماده شده برای سوختگذاری و"],[74,"84283310","سایر ،از نوع نواری یا تسمهای ،به طور ویژه طراحی یا آماده شده برای سوخت"],[75,"84289010","سایر ماشین‌آلات ،به طور ویژه طراحی یا آماده شده برای سوخت گذاری و سوخت"],[76,"84303110","دستگاههای حفاریT.B.M"],[77,"84303120","دستگاههای حفاری ( )Road Headerردهدر"],[78,"84303190","سایر"],[79,"84303900","سایر"],[80,"84304110","انواع دریل واگن تا شش اینچ"],[81,"84336010","دستگاه درجه بندی قارچ"],[82,"84336090","سایر"],[83,"84341000","ماشینهای شیردوش"],[84,"84342000","ماشین‌آلات و دستگاههای تهیه لبنیات"],[85,"84349000","اجزاء و قطعات"],[86,"84351010","برای ساختن شراب و شراب سیب"],[87,"84351090","سایر"],[88,"84359000","اجزاء و قطعات"],[89,"84361000","ماشین‌آلات و دستگاههای تهیه علیق یا نواله برای حیوانات"],[90,"84362100","ماشینهایجوجهکشی و جوجهپروری برای پرورش پرندگان خانگی"],[91,"84362900","سایر"],[92,"84368000","سایر ماشین‌آلات و دستگاهها"],[93,"84369100","برای ماشین‌آلات و دستگاههای پرورش طیور ،یا جوجهکشی و جوجهپروری"],[94,"84369900","سایر"],[95,"84371000","ماشین برای پاککردن ،جورکردن یا درجهبندی کردن دانهها ،غلات یا سبزیجات"],[96,"84378010","دستگاه آسیاب غلطکی"],[97,"84378020","الک فلزی طبقاتی)(Roller mill"],[98,"84378030","الک مغز گندم)(Plansifter"],[99,"84378090","سایر"],[100,"84379010","غلتک آردسازی"],[101,"84379090","سایر"],[102,"84381000","ماشین‌آلات و دستگاههای نانوایی ،نان شیرینیپزی ،بیسکوئیتسازی یا برای تولید"],[103,"84382000","ماشین‌آلات و دستگاهها برای قنادی یا برای تولید کاکائو یا شکلات"],[104,"84383000","ماشین‌آلات و دستگاههای قندسازی"],[105,"84384000","ماشین‌آلات و دستگاههای آبجوسازی"],[106,"84385000","ماشین‌آلات و دستگاهها برای آماده کردن گوشت یا پرندگان خانگی"],[107,"84386000","ماشین‌آلات و دستگاهها برای آمادهکردن میوهها ،میوههای سخت پوست یا سبزیجات"],[108,"84388000","سایر ماشین‌آلات و دستگاهها"],[109,"84389000","اجزاء و قطعات"],[110,"84391000","ماشین‌آلات و دستگاهها برای ساختن خمیر از مواد سلولزی الیافی"],[111,"84392000","ماشین‌آلات و دستگاهها برای ساختن کاغذ یا مقوا"],[112,"84393000","ماشین‌آلات و دستگاهها برای تکمیل کردن کاغذ یا مقوا"],[113,"84399100","از ماشین‌آلات و دستگاهها برای ساختن خمیر از مواد سلولزی الیافی"],[114,"84399900","سایر"],[115,"84401000","ماشین‌آلات و دستگاهها"],[116,"84409000","اجزاء و قطعات"],[117,"84411000","ماشینهای برش"],[118,"84412000","ماشینها برای ساختن کیسه کوچک ،کیسه بزرگ ( )Sackیا پاکت ()Envelope"],[119,"84413000","ماشینها برای ساختن کارتن ،جعبه ،قوطی ،لوله ،بشکه ( )Drumیا ظروف همانند،"],[120,"84414000","ماشینها برای قالبریزی اشیای از خمیر کاغذ ،کاغذ یا مقوا"],[121,"84418000","سایر ماشین‌آلات و دستگاهها"],[122,"84419000","اجزاء و قطعات"],[123,"84423000","ماشین‌آلات ،دستگاهها و تجهیزات"],[124,"84424000","اجزاء و قطعات ماشین‌آلات ،دستگاهها یا تجهیزات پیشگفته"],[125,"84425010","استوانههای فلزی (سیلندر) دارای سطوح نقشدار شده به صورت برجسته یا گود"],[126,"84425090","سایر"],[127,"84431100","ماشین‌آلات چاپ افست ،با تغذیه قرقرهای ()Reel-fed"],[128,"84431200","ماشین‌آلات چاپ افست ،با تغذیه صفحهای ) ، (Sheet-fedنوع دفتری )(office"],[129,"84431300","سایر ماشین‌آلات چاپ افست"],[130,"84431400","ماشین‌آلات چاپ برجسته ( ،)Letterpressبا تغذیه قرقرهای ،به استثنای چاپ"],[131,"84431500","ماشین‌آلات چاپ برجسته ،به غیر از تغذیه قرقرهای ،بهاستثنای چاپ فلکسوگرافیک"],[132,"84431600","ماشین‌آلات چاپ فلکسوگرافیک"],[133,"84431700","ماشین‌آلات چاپ گراور ()Gravure"],[134,"84431900","سایر"],[135,"84433900","سایر"],[136,"84439100","قطعات و ملحقات ماشین‌آلات چاپ مورد استفاده برای چاپ بهوسیله صفحات،"],[137,"84440000","ماشینهای اکسترودینگ ( ،)Extrudingکشش ( ،)Drawingتکسچرینگ"],[138,"84451100","ماشینهای حالجی"],[139,"84451200","ماشینهای شانهزنی"],[140,"84451300","ماشینهای کشش یا فتیلهکنی الیاف"],[141,"84451900","سایر"],[142,"84452000","ماشینهای ریسندگی مواد نسجی"],[143,"84453000","ماشین دوال کردن یا تابیدن نخ نسجی"],[144,"84454000","ماشینهای نخ پیچی (از جمله ماسوره پیچی) ،قرقرهپیچی یا بازکردن مواد نسجی"],[145,"84459000","سایر"],[146,"84461000","برای بافتن پارچه به عرض حداکثر 30سانتیمتر"],[147,"84462100","دارای موتور (قدرت بافندگی)"],[148,"84462900","سایر"],[149,"84463000","برای بافتن پارچه به عرض بیشتر از 30سانتیمتر ،از نوع بدون ماکو"],[150,"84471100","با استوانهای به قطر حداکثر 165میلیمتر"],[151,"84471200","با استوانهای به قطر بیشتر از 165میلیمتر"],[152,"84472000","ماشین کشباف تخت باف؛ ماشینهای دوختنی – بافتنی ()Stitch-bonding"],[153,"84479000","سایر"],[154,"84481110","دابی ،ژاکارد"],[155,"84481190","سایر"],[156,"84481900","سایر"],[157,"84482000","اجزاء و قطعات و متفرعات مشمول شماره 84 44یا ماشین‌آلات و دستگاههای"],[158,"84483100","نوار خاردار ماشین کاردینگ"],[159,"84483200","برای ماشینهای تهیه الیاف نسجی غیر از نوار خاردار ماشین کاردینگ"],[160,"84483300","میله ،پره میله ،رینگ ریسندگی و شیطانک رینگ"],[161,"84483900","سایر"],[162,"84484200","شانه ماشین تار و پودباف ،میلمیلک و چارچوب میلمیلک"],[163,"84484900","سایر"],[164,"84485100","پالتین سوزن و سایر اشیایی که در تشکیل چشمههای پارچه به کار میروند."],[165,"84485900","سایر"],[166,"84490000","ماشین‌آلات و دستگاههای ساختن یا تکمیل کردن نمد یا نبافتهها به صورت توپ یا به"],[167,"84502000","ماشینهای با ظرفیت بیش از 10کیلوگرم شستنی خشک"],[168,"84511000","ماشینهای خشکشویی"],[169,"84512900","سایر"],[170,"84513090","سایر"],[171,"84514000","ماشینهای شستن ،سفیدکردن یا رنگ کردن"],[172,"84515000","ماشینهای پیچیدن ،بازکردن ،تاکردن ،برشدادن یا کنگرهدار کردن منسوجات"],[173,"84518000","سایر ماشینهای آلات و دستگاهها"],[174,"84519000","اجزاء و قطعات"],[175,"84522100","دستگاههای اتوماتیک"],[176,"84522900","سایر"],[177,"84531000","ماشین‌آلات و دستگاههای آمادهکردن ،دباغی کردن یا عمل آوردن پوست یا چرم"],[178,"84532000","ماشین‌آلات و دستگاههای ساختن یا تعمیرکردن کفش"],[179,"84538000","سایر ماشین‌آلات و دستگاهها"],[180,"84539000","اجزاء و قطعات"],[181,"84551010","ماشینهای نورد برای ساخت لوله به قطر تا سه ( )3اینچ"],[182,"84551090","سایر"],[183,"84552100","ماشینهای نورد گرم و ماشینهای نورد گرم و سرد توأم شده"],[184,"84552200","ماشینهای نورد سرد"],[185,"84553000","غلتکهای ماشینهای نورد"],[186,"84559000","سایر اجزاء و قطعات"],[187,"84561110","ماشینهای برش لیزری برای عناصر سوخت هستهای پرتودیده"],[188,"84561190","سایر"],[189,"84561200","با سایر فرآیندهای پرتو نوری یا فوتون کار کند."],[190,"84562000","که با فرآیندهای اولتراسونیک (ماوراء صوت) عملمیکند"],[191,"84563000","که با فرآیندهای تخلیه الکتریکی عمل میکنند"],[192,"84564000","که با قوس پالسما عمل میکند"],[193,"84565000","ماشینهای برش با آب با فشار زیاد (واتر جت)"],[194,"84569000","سایر:"],[195,"84571000","دستگاه متمرکز ماشینکاری ()Machining centers"],[196,"84572000","ماشینهای ساخت تک واحدی (یک مرحلهای)"],[197,"84573000","ماشینهای انتقالی چند مرحلهای"],[198,"84581100","با کنترل شمارهای"],[199,"84581900","سایر"],[200,"84589100","با کنترل شمارهای"],[201,"84589900","سایر"],[202,"84591000","ماشین ابزارهای دارای سر سرسرهای"],[203,"84592100","با کنترل شمارهای"],[204,"84592900","سایر"],[205,"84593100","با کنترل شمارهای"],[206,"84593900","سایر"],[207,"84594100","با کنترل شمارهای"],[208,"84594900","سایر"],[209,"84595100","با کنترل شمارهای"],[210,"84595900","سایر"],[211,"84596100","با کنترل شمارهای"],[212,"84596900","سایر"],[213,"84597000","سایر ماشینهای حدیدهکردن یا قالویز کردن"],[214,"84601200","با کنترل شمارهای"],[215,"84601900","سایر"],[216,"84602200","ماشینهای سنگزنی غیرتمرکزی ( )centrelessبا کنترل شمارهای"],[217,"84602300","سایر ماشینهای سنگزنی سیلندری با کنترل شمارهای"],[218,"84602400","سایر با کنترل شمارهای"],[219,"84602900","سایر"],[220,"84603100","با کنترل شمارهای"],[221,"84603910","ماشین سنگ سنباده (ابزار تیزکن)"],[222,"84603990","سایر"],[223,"84604000","ماشینهای هموار کردن یا صافکردن"],[224,"84609010","سنگ سنباده رومیزی"],[225,"84609090","سایر"],[226,"84612000","ماشینهای شکل دادن یا شکافدارکردن"],[227,"84613000","ماشینهای برقوزدن"],[228,"84614000","ماشینهای تراش دادن چرخدنده ،سنگزنی چرخدنده یا پرداختکردن چرخدنده"],[229,"84615010","ماشینهای اره کردن یا قطع کردن ،به طور ویژه طراحی شده برای عناصر سوخت"],[230,"84615090","سایر"],[231,"84619000","سایر"],[232,"84621000","ماشینهای آهنگری یا منگنهکاری قالبی ( از جمله پرسها) و چکشها"],[233,"84622100","با کنترل شمارهای"],[234,"84622900","سایر"],[235,"84623100","با کنترل شمارهای"],[236,"84623900","سایر"],[237,"84624100","با کنترل شمارهای"],[238,"84624900","سایر"],[239,"84629100","پرسهای هیدرولیک"],[240,"84629900","سایر"],[241,"84631000","دستگاههایکشش میله ،لوله ،پروفیل ،مفتول یا همانند"],[242,"84632000","ماشینهای حدیده کردن به وسیله نورد"],[243,"84633000","ماشینهای کارکردن روی مفتول"],[244,"84639010","دستگاه برقی ساختن یا کپی کردن کلید"],[245,"84639090","سایر"],[246,"84641000","ماشینهای ارهکردن"],[247,"84642000","ماشینهای سنگزنی یا صیقلکردن"],[248,"84649000","سایر"],[249,"84651000","ماشینهایی که انواع مختلف عملیات ماشینکاری را بدون تعویض ابزارها در بین این"],[250,"84652000","دستگاه متمرکز ماشینکاری"],[251,"84659100","ماشینهای اره کردن"],[252,"84659200","ماشینهای رندهکردن ،فرزکردن یا قالبسازی (با برش)"],[253,"84659300","ماشینهای سنگزدن ،سنباده زدن یا صیقل کردن"],[254,"84659400","ماشینهای خم کردن یا جفت و جورکردن"],[255,"84659500","ماشینهای سوراخ کردن یا اسکنه کردن"],[256,"84659600","ماشین شکاف دادن ،بریدن به صورت تختههای نازک یا ورقه ورقه کردن"],[257,"84659900","سایر"],[258,"84661000","ابزارگیر و حدیدهگیر خودکار"],[259,"84662000","قطعه کارگیر"],[260,"84663000","ادوات (سرهای) تقسیم و دیگر ملحقات ( )Attachmentsمختص برای ماشینها"],[261,"84669100","برای ماشینهای مشمول شماره 84 64"],[262,"84669200","برای ماشینهای مشمول شماره 84 65"],[263,"84669300","برای ماشینهای مشمول شماره 84 56لغایت 84 61"],[264,"84669400","برای ماشینهای مشمول شماره 84 62یا63 84"],[265,"84688000","سایر ماشین‌آلات و دستگاهها"],[266,"84689000","اجزاء و قطعات"],[267,"84741000","ماشینها و دستگاههای جورکردن ،غربال کردن ،جداکردن یا شستن"],[268,"84742000","ماشینها و دستگاههای خردکردن یا ساییدن"],[269,"84743200","ماشینهای مخلوطکردن مواد معدنی با قیر"],[270,"84743900","سایر"],[271,"84748000","سایر ماشین‌آلات و دستگاهها"],[272,"84748010","ماشینهای آگلومره کردن ،شکل دهی یا ریختهگری"],[273,"84748090","سایر اجزاء و قطعات ماشین‌آلات و دستگاههای 8474"],[274,"84749010","الینر (آستری) ،چکش ،کانکتیو ،منتل"],[275,"84749090","سایر"],[276,"84751000","ماشینها برای سوارکردن لامپ ،لوله یا والو یا حباب تولید نور آذرخشی الکتریکی یا"],[277,"84752100","ماشینهای تولید الیاف اپتیکی و طرحهای اولیه آنها"],[278,"84752900","سایر"],[279,"84759000","اجزاء و قطعات"],[280,"84771000","ماشینهای قالبگیری تزریقی"],[281,"84772000","اکسترودرها ()Extruders"],[282,"84773000","ماشینهای قالبگیری دمیدنی ()moulding machines Blow"],[283,"84774000","ماشینهای قالبگیری با تخلیه هوا و سایر ماشینهای شکل دادن با حرارت"],[284,"84775100","برای قالب گیری یا روکش کردن الستیک چرخ بادی یا برای قالبگیری یا شکل"],[285,"84775900","سایر"],[286,"84778000","سایر ماشین‌آلات و دستگاهها"],[287,"84779000","اجزاء و قطعات"],[288,"84781000","ماشین‌آلات و دستگاهها"],[289,"84789000","اجزاءو قطعات"],[290,"84792000","ماشین‌آلات و دستگاهها برای استخراج یا تهیه چربیها یا روغنهای نباتی ثابت یا"],[291,"84798965","ماشینهای خودکار جای گذاری قطعات الکترونیکی که منحصراً یا غالباً برای مونتاژ"],[292,"84793010","پرس برای تولید تخته از خرده چوب ،تخته فیبر ساختمانی از چوب یا سایر مواد"],[293,"84793090","سایر ماشین‌آلات برای عملآوری چوب یا چوب پنبه"],[294,"84793000","پرسها برای ساختن تخته از خرده چوب ،تخته فیبر ساختمانی از چوب یا از سایر"],[295,"84794000","ماشینهای طنابسازی یا کابلسازی"],[296,"84795000","روباتهای صنعتی ( )Industrial robotsکه در جای دیگر گفته نشده یا مشمول"],[297,"84798100","برای عمل آوردن فلزات ،همچنین دستگاههای بوبین پیچی سیم برق"],[298,"84798200","برای مخلوط کردن ،ورزدادن ،خرد کردن ،ساییدن ،غربال کردن ،الککردن،"],[299,"84798985","مخازن ،به طور ویژه طراحی یا آماده شده برای انحالل سوخت هستهای پرتودیده"],[300,"84798989","اتاق فشار"],[301,"84801000","شاسی قالبگیری برای ریختهگری فلزات"],[302,"84802000","کف قالب ()Mould base"],[303,"84803000","مدلهای قالب ()moulding Patterns"],[304,"84804100","نوع تزریقی یا فشاری"],[305,"84804900","سایر"],[306,"84805000","قالب برای شیشه"],[307,"84806000","قالب برای مواد معدنی"],[308,"84807100","نوع تزریقی یا فشاری"],[309,"84807900","سایر"],[310,"84861000","ماشینها و دستگاههایی برای ساخت گویهای بلورین و یا پولکهای نیمههادی"],[311,"84862000","ماشینها و دستگاههایی برای ساخت وسایل نیمهرسانا یا مدارهای مجتمع شده"],[312,"84863000","ماشینها و دستگاههایی برای ساخت نمایشگرهای صفحه تخت"],[313,"84864000","ماشینها و دستگاههای مشخص شده در یادداشت ( 9ج) این فصل"],[314,"84869000","قطعات و ملحقات."],[315,"85023110","2.5مگاوات و کمتر با جعبه دنده (گیربکس دار)"],[316,"85023190","سایر"],[317,"85023910","مجموعه توربین ژنراتور نیروگاهی"],[318,"85023990","سایر"],[319,"85152110","تمام خودکار"],[320,"85153120","ماشین جوشکاری الکترود تنگستن با گاز بیاثر ()TIG"],[321,"85158010","ماشین جوشکاری القایی"],[322,"85158090","سایر"],[323,"85433000","ماشینها و دستگاهها برای آبکاری الکتریکی ،الکترولیز ( )Electrolysisیا الکتوفورز"],[324,"94061010","گلخانه با تجهیزات کامل"],[325,"94061090","سایر"],[326,"94069010","گلخانه با تجهیزات کامل"],[327,"94069090","سایر"],[328,"84111210","با قدرت رانش بیش از 25کیلو نیوتن تا حداکثر 44کیلو نیوتن"],[329,"84111220","باقدرت رانش بیش از 44کیلو نیوتن تا حداکثر 132کیلو نیوتن"],[33,"84111290","باقدرت بیش از 132کیلو نیوتن"],[331,"84112210","باقدرت بیش از 1100کیلو وات تا حداکثر 3730کیلووات"],[332,"84112290","باقدرت بیش از 3730کیلو وات"],[333,"84118100","با قدرت حداکثر 5000کیلو وات"],[334,"84118210","با قدرت بیش از 5000کیلووات تا حداکثر 20000کیلو وات"],[335,"84118220","با قدرت بیشتر از 20000کیلو وات تا حداکثر 50000کیلووات"],[336,"84118290","باقدرت بیش از 50000کیلووات"],[337,"84194090","سایر ماشین آلات ( )Plantsتقطیر یا تصفیه"],[338,"84211910","خشک کن های گریزاز مرکز مخصوص صنایع داروسازی"],[339,"84541000","کانورتورها (مبدلها)"],[340,"84543000","ماشینهای ریختهگری (قالبریزی)"],[341,"84011000","رآکتورهای هستهای"],[342,"84012010","ماشین‌آلات و دستگاهها برای جداسازی ایزوتوپی اورانیوم به روش تبادل شیمیایی"],[343,"84012020","ماشین‌آلات و دستگاهها برای جداسازی ایزوتوپی اورانیوم به روش لیزری و اجزاء و"],[344,"84012030","ماشین‌آلات و دستگاهها برای جداسازی ایزوتوپی اورانیوم به روش پالسما و اجزاء و"],[345,"84012040","ماشین‌آلات و دستگاهها برای جداسازی ایزوتوپی اورانیوم به روش الکترومغناطیسی"],[346,"84012090","سایر"],[347,"84013000","عناصر سوخت ( ،)Cartridgesمصرف نشده"],[348,"84014000","اجزاء و قطعات رآکتورهای هستهای"],[349,"84194010","تجهیزات به طور ویژه طراحی یا آماده شده برای تبدیلات پلوتونیوم"],[350,"84194020","مجموعه ماشین‌آلات و تجهیزات به طور ویژه طراحی یا آماده شده برای تبدیلات"],[351,"84798986","ماشین‌آلات و دستگاهها ،به طور ویژه طراحی یا آماده شده برای تولید سوخت"],[352,"84798990","سایر"]];
+    const A12_ROWS = [[1,"73090000","مخزن،منبع ( ،)Tankبشکه و ظروف همانند برای هر گونه مواد (بهاستثنای گازهای فشرده یا مایعشده) ،از"],[2,"84131900","سایر"],[3,"84132000","تلمبههای دستی ،غیر از آنهایی که مشمول شمارههای فرعی 8413 11یا 8413 19میشوند."],[4,"84133090","سایر"],[5,"84135010","تلمبههای رفت و برگشتی از نوع پیستونی"],[6,"84135020","تلمبههای رفت و برگشتی از نوع دیافراگمی"],[7,"84135030","مدار اول تلمبههای تناوبی حجمی ،به طور ویژه طراحی یا آماده شده برای گردش خنک کننده"],[8,"84135090","سایر"],[9,"84136010","تلمبههای چرخ دندهای"],[10,"84136020","تلمبههای پرهای و پره پیستونی"],[11,"84136030","تلمبههای حلزونی"],[12,"84136040","اول راکتور تلمبههای دوار حجمی ،به طور ویژه طراحی یا آماده شده برای گردش خنک کننده مدار"],[13,"84136090","سایر"],[14,"84137020","استفاده در فرایند تبادل انواع تلمبهها ،به طور ویژه طراحی یا آماده شده برای تولید آب سنگین مورد"],[15,"84137030","گریز از مرکز ،به طور ویژه طراحی یا آماده شده برای گردش خنک کننده مدار اول تلمبههای"],[16,"84137090","سایر"],[17,"84138110","تلمبههای هرمتیک و امولوسیونی"],[18,"84138120","تلمبههای تزریقی"],[19,"84138130","راکتورهای هسته -تلمبهها ،به طور ویژه طراحی یا آماده شده برای گردش خنک کننده مدار اول سایر"],[20,"84138190","سایر"],[21,"84138200","بالابرهای آبگونها"],[22,"84139100","تلمبهها"],[23,"84139200","بالابرهای آبگونها"],[24,"84171000","کورهها و تنورها برای گداختن ( ،)Roastingذوبکردن یا تحت سایر عملیات حرارتی قراردادن"],[25,"84172000","تنورهای نانوایی یا بیسکوئیتپزی"],[26,"84178000","سایر"],[27,"84179000","اجزاء و قطعات"],[28,"84242000","پیستولههای مخصوص پاشیدن به صورت ذرات ریز و وسایل همانند"],[29,"84243090","سایر"],[30,"84244100","پاشندههای ( )sprayerقابل حمل"],[31,"84244990","سایر"],[32,"84248910","پاشنده مخصوص ظروف اسپری دارای مکانیسم پمپ یا شیر ،توأم شده با نازل پاشش"],[33,"84248990","سایر"],[34,"84253130","انواع وینچ با ظرفیت 10تن و بالاتر"],[35,"84798980","ماشین مکنده جمعآوری مکانیزه کود دامی با مکانیسم پمپ خأل"],[36,"85142010","کوره ها و فرها که بوسیله القا عمل میکنند"],[37,"85142020","کوره ها و فرها که بوسیله از دست دادن دی الکتریک عمل می کنند"],[38,"85143000","سایر کوره ها"],[39,"84148010",") (Air Endواحدهای هواساز"],[40,"84148090","سایر"],[41,"84149020","برای کمپرسورهای معدنی با هوادهی بالاتر از ? CFM 600"],[42,"84144030","CFMکمپرسورهای معدنی با هوادهی تا - - - 1100"],[43,"84148065",")پیستونی( سایر کمپرسورها رفت و برگشتی"],[44,"84148070","سایر کمپرسورهای گریز از مرکز (سانتیریفیوژ)"],[45,"84148075","سایرکمپرسورهای پیچشی"],[46,"84212120","فیلترهای مخصوص دستگاه تصفیه آب صنعتی"],[47,"84542000","قالبهای شمشریزی و مالقههای فلزریزی"],[48,"84549000","اجزاء و قطعات"],[49,"84021100","دیگهای بخار آب لولهای با تولید بخار بیشتر از 45تن در ساعت"],[50,"84021200","دیگهای بخار آب لولهای با تولید حداکثر 45تن بخار در ساعت"],[51,"84021900","سایر دیگهای مولد بخار ،همچنین دیگهای مختلط بخار ()Hybrid"],[52,"84022000","دیگهای مولد آب فوقالعاده گرم"],[53,"84029000","اجزاء و قطعات"],[54,"84041000","دستگاههای کمکی برای دیگهای شماره 84 02یا 84 03"],[55,"84042000","کندانسور برای ماشینهای بخار یا سایر واحدهایی که با نیروی بخار کار میکند"],[56,"84049000","اجزاء و قطعات"],[57,"84121000","موتورهای واکنشی غیر از توربو -جتها"],[58,"84122100","با حرکت خطی (سیلندرها)"],[59,"84122900","سایر"],[60,"84123100","با حرکت خطی (سیلندرها)"],[61,"84123900","سایر"],[62,"84128000","سایر"],[63,"84301000","ماشین پایهکوبی و ماشین پایهدرآوردن"],[64,"84304190","سایر"],[65,"84304900","سایر"],[66,"84305000","سایر ماشین‌آلات ،قادر به حرکت بدون نیروی محرکه خارجی (خودرو)"],[67,"84306100","ماشین‌آلات کوبیدن و سفتکردن زمین"],[68,"84306900","سایر"],[69,"84682000","سایر ماشین‌آلات و دستگاههای گازی"],[70,"84743100","مخلوطکنهای بتون و مالط"],[71,"84798100","برای عمل آوردن فلزات ،همچنین دستگاههای بوبین پیچی سیم برق"],[72,"84798930","پیگ سیگنالر"],[73,"84798940","پیگ تمیزکننده لولههای نفت و گاز فاقد برس"],[74,"84799090","سایر"]];
+
+    const A11_MAP = new Map();
+    A11_ROWS.forEach(r => { if (!A11_MAP.has(r[1])) A11_MAP.set(r[1], r); });
+    const A12_MAP = new Map();
+    A12_ROWS.forEach(r => { if (!A12_MAP.has(r[1])) A12_MAP.set(r[1], r); });
+
+    // ==================== EXACT JALALI CALENDAR ENGINE ====================
+    function toEn(str) {
+      return String(str || "")
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    }
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+    // Returns linear day count (identical relative differences across all Jalali dates)
+    function jToDay(jy, jm, jd) {
+      const y = jy + 1595;
+      let days = -355668 + (365 * y) + (Math.floor(y / 33) * 8) + Math.floor(((y % 33) + 3) / 4) + jd;
+      days += (jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186;
+      return days;
+    }
+    function dayToJ(days) {
+      let d = days + 355668 - 1;
+      let jy = -1595 + (33 * Math.floor(d / 12053));
+      d %= 12053;
+      jy += 4 * Math.floor(d / 1461);
+      d %= 1461;
+      if (d > 365) {
+        jy += Math.floor((d - 1) / 365);
+        d = (d - 1) % 365;
+      }
+      const jm = (d < 186) ? 1 + Math.floor(d / 31) : 7 + Math.floor((d - 186) / 30);
+      const jd = 1 + ((d < 186) ? (d % 31) : ((d - 186) % 30));
+      return [jy, jm, jd];
+    }
+    function isLeapJ(jy) {
+      return jToDay(jy + 1, 1, 1) - jToDay(jy, 1, 1) === 366;
+    }
+    function isValidJ(jy, jm, jd) {
+      if (jy < 1350 || jy > 1450 || jm < 1 || jm > 12 || jd < 1) return false;
+      const maxD = jm <= 6 ? 31 : jm <= 11 ? 30 : (isLeapJ(jy) ? 30 : 29);
+      return jd <= maxD;
+    }
+    function parseJ(str) {
+      const s = toEn(str).trim().replace(/[-.\s]+/g, "/");
+      const m = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+      if (!m) return null;
+      const jy = +m[1], jm = +m[2], jd = +m[3];
+      if (!isValidJ(jy, jm, jd)) return null;
+      return jToDay(jy, jm, jd);
+    }
+    function fmtJ(day) {
+      const [jy, jm, jd] = dayToJ(day);
+      return toFa(`${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`);
+    }
+    function fmtJEn(day) {
+      const [jy, jm, jd] = dayToJ(day);
+      return `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`;
+    }
+    // Exact anchor: 2026-03-21 UTC === 1405/01/01
+    function getTodayJDay() {
+      const now = new Date();
+      const utcToday = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const utcAnchor = Math.floor(Date.UTC(2026, 2, 21) / 86400000);
+      return jToDay(1405, 1, 1) + (utcToday - utcAnchor);
+    }
+
+    const TODAY = getTodayJDay();
+    const D_97_05_16 = jToDay(1397, 5, 16);
+    const D_99_08_28 = jToDay(1399, 8, 28);
+    const D_99_09_18 = jToDay(1399, 9, 18);
+    const D_01_05_10 = jToDay(1401, 5, 10);
+    const D_03_04_14 = jToDay(1403, 4, 14);
+    const D_WAR_START = jToDay(1404, 12, 9);
+    const D_WAR_END = jToDay(1405, 6, 9);
+    const D_3800_CBI = jToDay(1405, 9, 28);
+    const D_3800_PARS = jToDay(1405, 10, 1);
+    const D_BUILD_CBI = jToDay(1405, 10, 13);
+    const D_BUILD_PARS = jToDay(1405, 10, 16);
+
+    document.getElementById("todayDisplay").textContent = fmtJ(TODAY);
+
+    // ==================== TOAST HELPER ====================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // ==================== TABS ====================
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // ==================== PAYMENT INSTRUMENT SWITCH ====================
+    let INSTRUMENT = "remit";
+    function setInstrument(inst) {
+      INSTRUMENT = inst;
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.inst === inst));
+      const isRemit = inst === "remit";
+      document.getElementById("wrapTamin").style.display = isRemit ? "" : "none";
+      document.getElementById("wrapLastPay").style.display = isRemit ? "" : "none";
+      document.getElementById("wrapOldDue").style.display = isRemit ? "" : "none";
+      document.getElementById("lblIssue").textContent =
+        inst === "remit" ? "تاریخ صدور اولین حواله (همان نوبت تأمین)"
+        : inst === "lc" ? "تاریخ گشایش اعتبار اسنادی (LC)"
+        : "تاریخ اولین گواهی ثبت آماری در سمتاک";
+      document.getElementById("hintIssue").textContent =
+        inst === "remit" ? "بند ۳-۴: اولین حواله از محل هر نوبت ارز تأمین‌شده مبنای محاسبه ۳۸۰۰ است."
+        : inst === "lc" ? "مبنای محاسبه مهلت ارائه اسناد حمل و شمول نامه پنجم مقاوم‌سازی."
+        : "مبنای محاسبه مهلت ثبت وصولی اسنادی و ارائه اسناد حمل و شمول نامه پنجم مقاوم‌سازی.";
+      updateGroupHint();
+    }
+    document.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => setInstrument(b.dataset.inst)));
+
+    // ==================== REGULATORY RULES ENGINE ====================
+    const GROUP_LABELS = {
+      oth: "کالاهای اساسی و سایر کالاها",
+      pref: "ارز ترجیحی ۴۲,۰۰۰ ریالی",
+      mach: "ماشین‌آلات (دوره ساخت صمت)",
+      l352: "۳۵۲ ردیف (پیوست ۱۱)",
+      l74: "۷۴ ردیف (پیوست ۱۲ — فقط تولیدی)",
+      used: "ماشین‌آلات مستعمل (بند ۳-۱)",
+      temp: "ورود موقت پردازش تولیدی (بند ۳-۳)",
+      cocoa: "دانه کاکائو",
+      gold: "فلزات گرانبها (طلا، نقره، پلاتین)"
+    };
+
+    function getBaseDays(grp, unit, inst, issueDay) {
+      const isOld99 = inst === "remit" && issueDay !== null && issueDay < D_99_08_28;
+      if (inst !== "remit") {
+        // LC / Documentary Collection standard docs window
+        if (grp === "gold") return { oldTot: 90, new3800: 90, a10: null, old10: false, label: "فلزات گرانبها (۱۲-۶)" };
+        if (grp === "pref") return { oldTot: 90, new3800: 90, a10: null, old10: false, label: "اساسی ترجیحی" };
+        if (grp === "mach") return { oldTot: 510, new3800: 510, a10: null, old10: false, label: "دوره ساخت" };
+        if (grp === "l352" || grp === "l74") return { oldTot: 810, new3800: 810, a10: null, old10: false, label: "پیوست ۱۱/۱۲" };
+        if (grp === "cocoa") return { oldTot: 510, new3800: 510, a10: null, old10: false, label: "دانه کاکائو" };
+        if (grp === "temp") return { oldTot: 210, new3800: 210, a10: null, old10: false, label: "ورود موقت" };
+        if (grp === "used") return { oldTot: unit === "p" ? 300 : 210, new3800: unit === "p" ? 300 : 210, a10: null, old10: false, label: "مستعمل" };
+        return { oldTot: unit === "p" ? 300 : 210, new3800: unit === "p" ? 300 : 210, a10: null, old10: false, label: "سایر کالاها" };
+      }
+
+      // Remittance (حواله ارزی)
+      switch (grp) {
+        case "pref":
+          return {
+            oldTot: 120, new3800: unit === "p" ? 300 : 210,
+            a10: isOld99 ? (unit === "p" ? 360 : 270) : 90,
+            old10: isOld99, buildCheck: null
+          };
+        case "mach":
+          return {
+            oldTot: 540, new3800: 510,
+            a10: isOld99 ? 570 : 510,
+            old10: isOld99, buildCheck: isOld99 ? 540 : 480
+          };
+        case "l352":
+        case "l74":
+          return { oldTot: 840, new3800: 810, a10: 810, old10: false, buildCheck: null };
+        case "used":
+          return {
+            oldTot: unit === "p" ? 330 : 240,
+            new3800: unit === "p" ? 300 : 210,
+            a10: isOld99 ? (unit === "p" ? 360 : 270) : (unit === "p" ? 300 : 210),
+            old10: isOld99, buildCheck: null
+          };
+        case "temp":
+          return {
+            oldTot: 210, // old clause 3-3: 180 docs + 30 transfer conceptual
+            new3800: 210,
+            a10: 210,
+            old10: false, buildCheck: null, oldTempNote: true
+          };
+        case "cocoa":
+          return { oldTot: 540, new3800: 510, a10: 510, old10: false, buildCheck: null };
+        case "gold":
+          return { oldTot: 150, new3800: 120, a10: 120, old10: false, goldSale: 210, buildCheck: null };
+        default:
+          return {
+            oldTot: unit === "p" ? 330 : 240,
+            new3800: unit === "p" ? 300 : 210,
+            a10: isOld99 ? (unit === "p" ? 360 : 270) : (unit === "p" ? 300 : 210),
+            old10: isOld99, buildCheck: null
+          };
+      }
+    }
+
+    // Exact Fifth Amendment (05-341062/ا.م) engine — Clauses 1, 2 & 3!
+    function applyAmend5(startDay, dueDay, enabled) {
+      if (!enabled) {
+        return { clause: "اعمال‌نشده", ext: 0, finalDue: dueDay, formula: "تیک نامه پنجم خاموش است", cls: "b-slate" };
+      }
+      // Clause 3: issued/registered/opened inside war window 1404/12/09 .. 1405/06/09
+      if (startDay >= D_WAR_START && startDay <= D_WAR_END) {
+        const elapsed = startDay - D_WAR_START;
+        const ext = Math.max(0, 180 - elapsed);
+        return {
+          clause: "بند ۳",
+          ext,
+          finalDue: dueDay + ext,
+          formula: elapsed <= 180
+            ? `۱۸۰ منهای ${toFa(elapsed)} روز سپری‌شده از ۱۴۰۴/۱۲/۰۹ = ${toFa(ext)} روز`
+            : `صدور در ۵ روز آخر بازه (${toFa(elapsed)} روز سپری‌شده ≥ ۱۸۰) → ۰ روز تمدید`,
+          cls: ext > 0 ? "b-purple" : "b-slate"
+        };
+      }
+      // Before war window
+      if (startDay < D_WAR_START) {
+        if (dueDay >= D_WAR_START && dueDay <= D_WAR_END) {
+          return {
+            clause: "بند ۱",
+            ext: 180,
+            finalDue: dueDay + 180,
+            formula: "خاتمه مهلت در بازه جنگی: ۶۰ روز بسته اول + ۱۲۰ روز نامه پنجم = ۱۸۰ روز",
+            cls: "b-amber"
+          };
+        }
+        if (dueDay > D_WAR_END) {
+          return {
+            clause: "بند ۲",
+            ext: 180,
+            finalDue: dueDay + 180,
+            formula: "کل بازه جنگی (۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹) داخل مهلت است = ۱۸۰ روز",
+            cls: "b-blue"
+          };
+        }
+        return {
+          clause: "خارج از بازه",
+          ext: 0,
+          finalDue: dueDay,
+          formula: "سررسید پیش از ۱۴۰۴/۱۲/۰۹ تمام شده است",
+          cls: "b-slate"
+        };
+      }
+      // After war window
+      return {
+        clause: "خارج از بازه",
+        ext: 0,
+        finalDue: dueDay,
+        formula: "صدور/گشایش پس از ۱۴۰۵/۰۶/۰۹ انجام شده است",
+        cls: "b-slate"
+      };
+    }
+
+    function updateGroupHint() {
+      const grp = document.getElementById("inGroup").value;
+      const unit = document.getElementById("inUnit").value;
+      const hints = {
+        oth: `پیوست ۸ جدید: غیرتولیدی ۲۱۰ روز و تولیدی ۳۰۰ روز از صدور حواله (قدیم: ۲۴۰ / ۳۳۰ از تأمین).`,
+        pref: `هشدار: ردیف مجزای ۴۲,۰۰۰ ریالی از پیوست ۸ حذف شده ولی در پیوست ۱۰ همچنان سقف معافیت ۹۰ روز از صدور حواله دارد!`,
+        mach: `ماشین‌آلات دوره ساخت: ۵۱۰ روز (قدیم ۵۷۰)؛ تأییدیه صمت باید حداقل ۳۰ روز کمتر از پایان مهلت (۴۸۰ / ۵۴۰) باشد.`,
+        l352: `پیوست ۱۱ (۳۵۲ ردیف): تولیدی و تجاری مجاز — ۸۱۰ روز از صدور حواله (قدیم ۸۴۰ از تأمین).`,
+        l74: `پیوست ۱۲ (۷۴ ردیف): فقط واحدهای تولیدی مجاز — ۸۱۰ روز از صدور حواله.`,
+        used: `تغییر عددی مستقیم بند ۳-۱: غیرتولیدی ۲۱۰ و تولیدی ۳۰۰ روز (قدیم ۲۴۰/۱۸۰ و ۳۳۰/۲۷۰).`,
+        temp: `تغییر عددی بند ۳-۳: ۲۱۰ روز تقویمی از صدور حواله (شامل ایفای تعهد و معافیت مابه‌التفاوت؛ قدیم ۱۸۰ روز اسناد).`,
+        cocoa: `دانه کاکائو: ۵۱۰ روز از صدور حواله (قدیم ۵۴۰ از تأمین).`,
+        gold: `بند ۱۲-۴ و ۱۲-۶: حواله ۳۰ روز انتقال + ۱۲۰ روز ترخیص و ایفای تعهد + ۲۱۰ روز تأییدیه فروش شمش طلا از صدور حواله.`
+      };
+      document.getElementById("groupHint").textContent = hints[grp] || "";
+      document.getElementById("wrapGoldSale").style.display = grp === "gold" ? "" : "none";
+      document.getElementById("wrapBuildDate").style.display = grp === "mach" ? "" : "none";
+      if (grp === "l74" && unit === "n") {
+        document.getElementById("groupHint").textContent += " (توجه: واحد غیرتولیدی انتخاب شده است!)";
+      }
+    }
+    document.getElementById("inGroup").addEventListener("change", updateGroupHint);
+    document.getElementById("inUnit").addEventListener("change", updateGroupHint);
+
+    // ==================== QUICK TARIFF SEARCH ====================
+    function runQuickSearch() {
+      const code = toEn(document.getElementById("quickTariff").value).replace(/\D/g, "");
+      const fb = document.getElementById("quickTariffResult");
+      if (code.length !== 8) {
+        fb.className = "tariff-feedback show err";
+        fb.textContent = "لطفاً یک کد تعرفه دقیقاً ۸ رقمی وارد کنید.";
+        return;
+      }
+      const r11 = A11_MAP.get(code);
+      const r12 = A12_MAP.get(code);
+      if (r11 && r12) {
+        document.getElementById("inGroup").value = "l352";
+        updateGroupHint();
+        fb.className = "tariff-feedback show warn";
+        fb.innerHTML = `کد <span class="code-cell">${code}</span> <strong>در هر دو پیوست ۱۱ (ردیف ${toFa(r11[0])}) و پیوست ۱۲ (ردیف ${toFa(r12[0])})</strong> قرار دارد! شرح: ${r11[2]} — گزینه ۳۵۲ ردیف (پیوست ۱۱) انتخاب شد تا هم تولیدی و هم تجاری پوشش داده شود.`;
+      } else if (r11) {
+        document.getElementById("inGroup").value = "l352";
+        updateGroupHint();
+        fb.className = "tariff-feedback show ok";
+        fb.innerHTML = `کد <span class="code-cell">${code}</span> در <strong>پیوست ۱۱ (۳۵۲ ردیف — تولیدی و تجاری، ردیف ${toFa(r11[0])})</strong> یافت شد: ${r11[2]} — نوع کالا خودکار انتخاب شد.`;
+      } else if (r12) {
+        document.getElementById("inGroup").value = "l74";
+        document.getElementById("inUnit").value = "p";
+        updateGroupHint();
+        fb.className = "tariff-feedback show ok";
+        fb.innerHTML = `کد <span class="code-cell">${code}</span> در <strong>پیوست ۱۲ (۷۴ ردیف — مخصوص تولیدی، ردیف ${toFa(r12[0])})</strong> یافت شد: ${r12[2]} — نوع کالا و نوع واحد (تولیدی) خودکار انتخاب شدند.`;
+      } else {
+        fb.className = "tariff-feedback show warn";
+        fb.innerHTML = `کد <span class="code-cell">${code}</span> در فهرست ۳۵۲ ردیف و ۷۴ ردیف نیست؛ بر اساس نوع کالای انتخاب‌شده (سایر، مستعمل، دوره ساخت و ...) محاسبه کنید.`;
+      }
+    }
+    document.getElementById("btnQuickSearch").addEventListener("click", runQuickSearch);
+    document.getElementById("quickTariff").addEventListener("keydown", e => { if (e.key === "Enter") runQuickSearch(); });
+    document.getElementById("btnQuickClear").addEventListener("click", () => {
+      document.getElementById("quickTariff").value = "";
+      document.getElementById("quickTariffResult").className = "tariff-feedback";
+    });
+
+    // ==================== MAIN CALCULATION ====================
+    function remBadge(dueDay, refDay) {
+      const diff = dueDay - refDay;
+      if (diff > 0) return { text: `${toFa(diff)} روز مانده`, cls: "ok" };
+      if (diff === 0) return { text: "سررسید امروز!", cls: "warn" };
+      return { text: `${toFa(Math.abs(diff))} روز گذشته`, cls: "danger" };
+    }
+
+    function calculateMain() {
+      const errEl = document.getElementById("calcErr");
+      const outEl = document.getElementById("resultsWrap");
+      errEl.style.display = "none";
+
+      const isRemit = INSTRUMENT === "remit";
+      const taminStr = document.getElementById("inTamin").value.trim();
+      const issueStr = document.getElementById("inIssue").value.trim();
+      const lastPayStr = document.getElementById("inLastPay").value.trim();
+      const clearStr = document.getElementById("inClear").value.trim();
+      const goldSaleStr = document.getElementById("inGoldSale").value.trim();
+      const oldDueStr = document.getElementById("inOldDue").value.trim();
+      const buildDateStr = document.getElementById("inBuildDate").value.trim();
+
+      const tamin = isRemit ? parseJ(taminStr) : null;
+      const issue = parseJ(issueStr);
+      const lastPay = (isRemit && lastPayStr) ? parseJ(lastPayStr) : null;
+      const clearDay = clearStr ? parseJ(clearStr) : null;
+      const goldSaleDay = goldSaleStr ? parseJ(goldSaleStr) : null;
+      const manualOldDue = (isRemit && oldDueStr) ? parseJ(oldDueStr) : null;
+      const buildDate = buildDateStr ? parseJ(buildDateStr) : null;
+
+      if (isRemit && tamin === null) {
+        errEl.style.display = "block"; errEl.textContent = "لطفاً «تاریخ تأمین ارز» را با فرمت صحیح شمسی (مثلاً 1404/05/19) وارد کنید."; outEl.style.display = "none"; return;
+      }
+      if (issue === null) {
+        errEl.style.display = "block"; errEl.textContent = "لطفاً تاریخ اصلی حواله / گشایش / ثبت آماری سمتاک را با فرمت صحیح شمسی وارد کنید."; outEl.style.display = "none"; return;
+      }
+      if (lastPayStr && lastPay === null) { errEl.style.display = "block"; errEl.textContent = "فرمت «آخرین واریز به حساب ذینفع» نامعتبر است."; return; }
+      if (clearStr && clearDay === null) { errEl.style.display = "block"; errEl.textContent = "فرمت «تاریخ ترخیص» نامعتبر است."; return; }
+      if (goldSaleStr && goldSaleDay === null) { errEl.style.display = "block"; errEl.textContent = "فرمت «تاریخ تأییدیه فروش شمش طلا» نامعتبر است."; return; }
+      if (oldDueStr && manualOldDue === null) { errEl.style.display = "block"; errEl.textContent = "فرمت «سررسید پیوست ۸ قدیم» نامعتبر است."; return; }
+      if (buildDateStr && buildDate === null) { errEl.style.display = "block"; errEl.textContent = "فرمت «تاریخ صدور تأییدیه طول دوره ساخت» نامعتبر است."; return; }
+
+      const unit = document.getElementById("inUnit").value;
+      const grp = document.getElementById("inGroup").value;
+      const custAdd = parseInt(document.getElementById("inCust").value, 10) || 0;
+      const exempt = document.getElementById("inExempt").value;
+      const useWar = document.getElementById("chkWar").checked;
+      const useTpo = document.getElementById("chkTpo").checked;
+
+      // Determine transfer deadline & base date (clauses 3-4 and 3-5)
+      let transferDue = isRemit ? tamin + 30 : null;
+      let baseDay = issue;
+      let lastPayAccepted = false;
+      let transferWarning = "";
+
+      if (isRemit && lastPay !== null) {
+        if (lastPay < tamin) {
+          transferWarning = "تاریخ آخرین واریز نباید قبل از تاریخ تأمین ارز باشد؛ بنابراین اولین تاریخ حواله مبنا قرار گرفت.";
+        } else if (lastPay <= transferDue) {
+          baseDay = lastPay;
+          lastPayAccepted = true;
+        } else {
+          transferWarning = `آخرین واریز (${toFa(lastPay - tamin)} روز بعد از تأمین ارز) از مهلت ۳۰ روزه انتقال ارز گذشته است! طبق بند ۳-۵ نمی‌توان آخرین واریز را مبنا گذاشت و اولین تاریخ حواله مبنا است. اگر وجه هنوز نرفته، طبق بخشنامه ۳۷۹۵ باید ظرف ۷ روز کاری برگردانده شود.`;
+        }
+      }
+
+      const rules = getBaseDays(grp, unit, INSTRUMENT, baseDay);
+
+      // Old method
+      const oldBase = isRemit ? tamin : issue;
+      const oldDueBase = manualOldDue !== null ? manualOldDue : (oldBase + rules.oldTot);
+      const oldW = applyAmend5(oldBase, oldDueBase, useWar);
+
+      // New 3800 / LC / Collection method
+      const newDueBase = baseDay + rules.new3800;
+      const newW = applyAmend5(baseDay, newDueBase, useWar);
+      const newFinalWithCust = newW.finalDue + custAdd;
+
+      // Attachment 10 exemption (remittance only)
+      const a10Days = rules.a10;
+      const a10BaseDue = isRemit ? baseDay + a10Days : null;
+      const a10W = isRemit ? applyAmend5(baseDay, a10BaseDue, useWar) : null;
+
+      // Gold sale confirmation (Clause 12-4)
+      const goldDueBase = (grp === "gold" && isRemit) ? baseDay + 210 : null;
+      const goldW = goldDueBase !== null ? applyAmend5(baseDay, goldDueBase, useWar) : null;
+
+      // Status against today or clearance date
+      const refForStatus = clearDay !== null ? clearDay : TODAY;
+      const oldRem = remBadge(oldW.finalDue, refForStatus);
+      const newRem = remBadge(newFinalWithCust, refForStatus);
+
+      // Transfer KPI
+      let transferKpi = "";
+      if (isRemit) {
+        const payGap = lastPay !== null ? (lastPay - tamin) : (baseDay - tamin);
+        const trOk = payGap <= 30;
+        transferKpi = `
+          <div class="kpi ${trOk ? "ok" : "danger"}">
+            <div class="kl">مهلت انتقال ارز (۳۰ روز از تأمین)</div>
+            <div class="kv">${fmtJ(transferDue)}</div>
+            <div class="ks">${lastPay !== null ? (trOk ? `واریز در روز ${toFa(payGap)} — مجاز (بند ۳-۵)` : `تأخیر در واریز (${toFa(payGap)} روز از تأمین)`) : `مبنای تاریخ ۳۸۰۰: ${fmtJ(baseDay)}`}</div>
+          </div>`;
+      } else {
+        transferKpi = `
+          <div class="kpi info">
+            <div class="kl">${INSTRUMENT === "lc" ? "تاریخ گشایش اعتبار اسنادی" : "تاریخ ثبت آماری سمتاک"}</div>
+            <div class="kv">${fmtJ(issue)}</div>
+            <div class="ks">ابزار: ${INSTRUMENT === "lc" ? "اعتبار اسنادی (LC)" : "برات / وصولی اسنادی"}</div>
+          </div>`;
+      }
+
+      const amendKpi = `
+        <div class="kpi ${newW.ext > 0 ? "warn" : ""}">
+          <div class="kl">بند نامه پنجم مقاوم‌سازی (${INSTRUMENT === "remit" ? "۳۸۰۰" : "اسناد"})</div>
+          <div class="kv">${newW.clause} (${toFa(newW.ext)} روز)</div>
+          <div class="ks">${newW.formula}</div>
+        </div>`;
+
+      const gapDiff = isRemit ? (oldW.finalDue - newFinalWithCust) : 0;
+      const thirdKpi = isRemit ? `
+        <div class="kpi ${gapDiff > 0 ? "danger" : "ok"}">
+          <div class="kl">اختلاف روش ۳۸۰۰ با روش قدیم</div>
+          <div class="kv">${gapDiff > 0 ? `${toFa(gapDiff)} روز زودتر` : gapDiff < 0 ? `${toFa(Math.abs(gapDiff))} روز دیرتر` : "برابر"}</div>
+          <div class="ks">${clearDay !== null ? `مقایسه با تاریخ ترخیص ${fmtJ(clearDay)}` : `مقایسه با امروز ${fmtJ(TODAY)}`}</div>
+        </div>` : `
+        <div class="kpi ${newRem.cls}">
+          <div class="kl">وضعیت سررسید اسناد</div>
+          <div class="kv">${fmtJ(newFinalWithCust)}</div>
+          <div class="ks">${newRem.text}</div>
+        </div>`;
+
+      // Dynamic timeline bar percentages
+      const tlStart = oldBase;
+      const tlMax = Math.max(oldW.finalDue, newFinalWithCust, a10W ? a10W.finalDue : 0, goldW ? goldW.finalDue : 0, clearDay || 0, TODAY) - tlStart + 10;
+      const pct = d => Math.max(0, Math.min(100, ((d - tlStart) / Math.max(1, tlMax)) * 100));
+
+      // Attachment 10 evaluation
+      let a10Html = "";
+      if (isRemit) {
+        let exemptStatus = "";
+        let statusCls = "ok";
+        let delayDays = 0;
+        let pay180 = null;
+        let tazirat7 = null;
+        if (exempt === "self_fx" && baseDay >= D_99_09_18) {
+          exemptStatus = "معاف قطعی طبق بند ۸-۳ (منابع ارزی خود واردکننده از ۱۳۹۹/۰۹/۱۸ به بعد)";
+          statusCls = "ok";
+        } else if (exempt === "facility") {
+          exemptStatus = "معاف در طول دوره اجرا و قبل از شروع بازپرداخت اقساط (بند ۸-۹)";
+          statusCls = "ok";
+        } else if (exempt === "gov") {
+          exemptStatus = "مشمول بررسی معافیت تا ۱ سال تأخیر با تأیید معاون وزیر (بند ۸-۶؛ مابه‌التفاوت قبل از ۱۴۰۰/۰۴/۱۴ غیرقابل استرداد)";
+          statusCls = "warn";
+        } else if (exempt === "sanction") {
+          exemptStatus = "توقف شمارش تا تاریخ رفع مسدودی تأییدشده توسط هیئت‌مدیره (بند ۳-۶)";
+          statusCls = "warn";
+        } else if (exempt === "fraud") {
+          exemptStatus = "موضوع منوط به دستور / حکم مرجع قضایی ذی‌صلاح (بند ۳-۷)";
+          statusCls = "warn";
+        } else if (clearDay !== null) {
+          if (clearDay <= a10W.finalDue) {
+            exemptStatus = `بدون مابه‌التفاوت! ترخیص (${fmtJ(clearDay)}) در مهلت معافیت انجام شده (${toFa(a10W.finalDue - clearDay)} روز زودتر).`;
+            statusCls = "ok";
+          } else {
+            delayDays = clearDay - a10W.finalDue;
+            pay180 = clearDay + 180;
+            tazirat7 = pay180 + 7;
+            // Check Clause 12-4 gold overlap rule
+            if (grp === "gold" && goldSaleDay !== null && goldSaleDay > goldW.finalDue) {
+              exemptStatus = `تأخیر ترخیص (${toFa(delayDays)} روز) با تأخیر تأییدیه فروش طلا همپوشانی دارد! طبق تبصره جدید ۱۲-۴، مابه‌التفاوت تأخیر ترخیص موضوعیت ندارد و فقط مابه‌التفاوت تأییدیه فروش (بالاترین نرخ ETS) گرفته می‌شود.`;
+              statusCls = "warn";
+            } else {
+              exemptStatus = `مشمول مابه‌التفاوت تأخیر در ترخیص! (${toFa(delayDays)} روز بعد از سررسید معافیت). مبلغ مابه‌التفاوت از تاریخ تأمین ارز (${fmtJ(tamin)}) تا تاریخ ترخیص (${fmtJ(clearDay)}) محاسبه می‌شود.`;
+              statusCls = "danger";
+            }
+          }
+        } else {
+          if (TODAY <= a10W.finalDue) {
+            exemptStatus = `هنوز ترخیص نشده — تا ${fmtJ(a10W.finalDue)} (${toFa(a10W.finalDue - TODAY)} روز دیگر) معاف از مابه‌التفاوت است.`;
+            statusCls = "ok";
+          } else {
+            exemptStatus = `هنوز ترخیص نشده و ${toFa(TODAY - a10W.finalDue)} روز از مهلت معافیت گذشته است.`;
+            statusCls = "danger";
+          }
+        }
+
+        a10Html = `
+          <div class="card">
+            <div class="card-hdr">
+              <h2><span class="sec-dot">۳</span>مابه‌التفاوت تأخیر ترخیص (پیوست ۱۰)</h2>
+              <span class="badge ${rules.old10 ? "b-amber" : "b-blue"}">${rules.old10 ? "ستون قدیمی (قبل از ۱۳۹۹/۰۸/۲۸)" : "ستون جدید (از ۱۳۹۹/۰۸/۲۸ به بعد)"}</span>
+            </div>
+            <div class="grid-3">
+              <div class="kpi">
+                <div class="kl">مهلت پایه پیوست ۱۰</div>
+                <div class="kv">${toFa(a10Days)} روز</div>
+                <div class="ks">از ${fmtJ(baseDay)} تا ${fmtJ(a10BaseDue)}</div>
+              </div>
+              <div class="kpi ${a10W.ext > 0 ? "warn" : ""}">
+                <div class="kl">تمدید نامه پنجم روی پیوست ۱۰</div>
+                <div class="kv">${a10W.clause} (${toFa(a10W.ext)} روز)</div>
+                <div class="ks">اضافه گمرکی تبصره ۱۷ اعمال نمی‌شود!</div>
+              </div>
+              <div class="kpi ${statusCls}">
+                <div class="kl">مهلت نهایی معافیت ترخیص</div>
+                <div class="kv">${fmtJ(a10W.finalDue)}</div>
+                <div class="ks">${remBadge(a10W.finalDue, refForStatus).text}</div>
+              </div>
+            </div>
+            <div class="callout ${statusCls === "ok" ? "green" : statusCls === "warn" ? "amber" : "red"}">
+              <strong>وضعیت نهایی:</strong> ${exemptStatus}
+              ${pay180 !== null && statusCls === "danger" ? `<br /><strong>مهلت ۶ ماهه (۱۸۰ روز) پرداخت با اخذ وثیقه:</strong> تا ${fmtJ(pay180)} — <strong>شکایت تعزیرات و لیست سیاه (۷ روز تقویمی بعد):</strong> تا ${fmtJ(tazirat7)}` : ""}
+            </div>
+            ${goldW !== null ? `
+              <div class="callout amber">
+                <strong>کنترل ویژه شمش طلا (بند ۱۲-۴ و تبصره آن):</strong> مهلت تأییدیه تحویل و فروش طلا به مرکز مبادله: <strong>۲۱۰ روز از صدور حواله</strong> (پایه ${fmtJ(goldDueBase)}، با نامه پنجم: <strong>${fmtJ(goldW.finalDue)}</strong>).
+                ${goldSaleDay !== null ? (goldSaleDay <= goldW.finalDue ? ` — تأییدیه در مهلت ارائه شده است.` : ` — <strong>${toFa(goldSaleDay - goldW.finalDue)} روز تأخیر فروش</strong> (بالاترین نرخ فروش حواله ETS).`) : ""}
+              </div>` : ""}
+          </div>`;
+      }
+
+      // Smart case-specific notes
+      const notes = [];
+      if (transferWarning) notes.push(`<strong>هشدار انتقال ارز (بند ۳-۵ و بخشنامه ۳۷۹۵):</strong> ${transferWarning}`);
+      if (useTpo) notes.push(`<strong>محدودیت بند ۵ نامه پنجم مقاوم‌سازی:</strong> تمدیدهای مقاوم‌سازی (تا ۱۸۰ روز) به سقف قانونی کمیته تمدید مهلت واردات سازمان توسعه تجارت <strong>اضافه نمی‌شود</strong>.`);
+      if (isRemit && baseDay < D_3800_CBI) notes.push(`<strong>هشدار عطف به ماسبق:</strong> این حواله پیش از تاریخ ابلاغ بخشنامه ۳۸۰۰ (<span class="code-cell">1405/09/28</span>) صادر شده است. بخشنامه فاقد بند انتقالی صریح است؛ در موارد اختلافی با روش قبلی حتماً از مدیریت عملیات ارزی استعلام بگیرید.`);
+      if (grp === "pref" && isRemit) notes.push(`<strong>دام اجرایی ۴۲,۰۰۰ ریالی:</strong> ردیف مجزای ارز ترجیحی از پیوست ۸ حذف شده ولی در پیوست ۱۰ همچنان سقف معافیت <strong>۹۰ روز تقویمی از صدور حواله</strong> است.`);
+      if (grp === "mach" && isRemit) {
+        notes.push(`<strong>شرط جدید دوره ساخت صمت (پیوست ۱۰):</strong> تأییدیه باید حداقل ۳۰ روز کمتر از پایان مهلت (<strong>${toFa(rules.buildCheck)} روز</strong>) را تأیید کند.`);
+        if (buildDate !== null) {
+          notes.push(buildDate >= D_BUILD_CBI
+            ? `تاریخ تأییدیه (${fmtJ(buildDate)}) در محدوده قاعده جدید ۱۵ روز پس از ابلاغ است (تا پایان ۶ ماه مهلت پرداخت مابه‌التفاوت قابل ارائه است — بر مبنای پارسیان: ۱۰/۱۶).`
+            : `تاریخ تأییدیه (${fmtJ(buildDate)}) قبل از ۱۵ روز پس از ابلاغ (${fmtJ(D_BUILD_CBI)} مرکزی / ${fmtJ(D_BUILD_PARS)} پارسیان) است؛ مشمول تسهیل جدید نیست.`);
+        }
+      }
+      if (grp === "temp" && isRemit) notes.push(`<strong>تغییر عددی بند ۳-۳:</strong> ورود موقت برای پردازش تولیدی از ۱۸۰ روز اسناد به <strong>۲۱۰ روز تقویمی</strong> (هم ایفای تعهد و هم معافیت مابه‌التفاوت) اصلاح شد.`);
+      if (grp === "l74" && unit === "n") notes.push(`<strong>تضاد مهم:</strong> فهرست ۷۴ ردیف (پیوست ۱۲) <strong>مختص واحدهای تولیدی</strong> است؛ واحد غیرتولیدی انتخاب شده!`);
+      if (grp === "used" && isRemit) notes.push(`<strong>تغییر عددی بند ۳-۱:</strong> سقف ماشین‌آلات مستعمل به ۲۱۰ (غیرتولیدی) و ۳۰۰ روز (تولیدی) تغییر کرده است (به‌جای ۲۴۰ و ۳۳۰ قبلی).`);
+      if (isRemit && baseDay < D_01_05_10) notes.push(`<strong>بند ۸ و تبصره آن:</strong> اگر اسناد حمل قبل از ۱۴۰۱/۰۵/۱۰ پذیرش شده ولی ترخیص قطعی بعد از ۱۴۰۳/۰۴/۱۴ باشد، مابه‌التفاوت از تأمین تا ترخیص اخذ می‌شود.`);
+      if (exempt === "ets285") notes.push(`<strong>بخشنامه ۳۷۷۰:</strong> برای تأمین ارز نرخ ETS پس از ۱۴۰۱/۱۲/۱۴ در محدوده ۲۸۵,۰۰۰ ریال، امکان تمدید در کمیته تمدید مهلت واردات وجود ندارد.`);
+      if (custAdd > 0) notes.push(`<strong>مغایرت تبصره بند ۱۷:</strong> در فایل تجمیعی ۲۸ آذر عبارت «تاریخ اظهار کالا» جا افتاده است؛ صرفاً روی رسید مالی یا قبض انبار معتبر تکیه کنید.`);
+      if (isRemit && baseDay < D_99_08_28 && baseDay < D_97_05_16) notes.push(`<strong>توجه تاریخی:</strong> ستون قدیمی پیوست ۱۰ برای حواله‌های تأمین ارز شده از ۱۳۹۷/۰۵/۱۶ به بعد است.`);
+      if (isRemit && !rules.old10 && rules.oldTempNote) notes.push(`<strong>توضیح بند ۳-۳ قدیم:</strong> در نسخه مهر ۱۴۰۵ بند ۳-۳ فقط ۱۸۰ روز ارائه اسناد بود (بدون جمع ۳۰ روز انتقال).`);
+      if (useWar) notes.push(`<strong>بند ۴ نامه پنجم مقاوم‌سازی:</strong> طی مهلت‌های تمدیدشده، اخذ مابه‌التفاوت تأخیر ترخیص و پیگیری ایفای تعهدات ارزی موضوعیت ندارد.`);
+
+      const copyText = [
+        `گزارش محاسبه مهلت (${INSTRUMENT === "remit" ? "حواله ارزی" : INSTRUMENT === "lc" ? "اعتبار اسنادی" : "برات اسنادی"})`,
+        `نوع واحد: ${unit === "p" ? "تولیدی" : "غیرتولیدی"} | گروه: ${GROUP_LABELS[grp]}`,
+        isRemit ? `تاریخ تأمین ارز: ${fmtJEn(tamin)} | تاریخ مبنا ۳۸۰۰: ${fmtJEn(baseDay)}` : `تاریخ شروع: ${fmtJEn(issue)}`,
+        isRemit ? `روش قدیم: پایه ${fmtJEn(oldDueBase)} | تمدید ${oldW.clause} (${oldW.ext} روز) | نهایی: ${fmtJEn(oldW.finalDue)}` : "",
+        `روش ${isRemit ? "۳۸۰۰" : "اسناد"}: پایه ${fmtJEn(newDueBase)} | تمدید ${newW.clause} (${newW.ext} روز) | گمرکی: ${custAdd} روز | نهایی: ${fmtJEn(newFinalWithCust)}`,
+        isRemit ? `پیوست ۱۰ (معافیت مابه‌التفاوت): ${fmtJEn(a10W.finalDue)}` : "",
+        clearDay !== null ? `تاریخ ترخیص: ${fmtJEn(clearDay)}` : ""
+      ].filter(Boolean).join("\n");
+
+      outEl.innerHTML = `
+        <div class="card">
+          <div class="card-hdr">
+            <h2><span class="sec-dot" style="background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line);">✓</span>نتیجه تحلیل دقیق پرونده</h2>
+            <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCopyReport">کپی متن گزارش</button>
+              <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">چاپ نتیجه (A4)</button>
+            </div>
+          </div>
+
+          <div class="status-strip">
+            ${transferKpi}
+            ${amendKpi}
+            ${thirdKpi}
+          </div>
+
+          <div class="cmp-grid" ${!isRemit ? 'style="grid-template-columns:1fr;"' : ""}>
+            ${isRemit ? `
+            <div class="cmp-col">
+              <div class="cmp-col-hdr">
+                <div><h3>روش قدیم (۲۰ مهر ۱۴۰۵)</h3><small>مبدأ: تاریخ تأمین ارز (${fmtJ(tamin)}) — ستون مجموع</small></div>
+                <span class="badge b-slate">منسوخ در ۳۸۰۰</span>
+              </div>
+              <div class="cmp-rows">
+                <div class="kv-row"><span>مهلت پایه پیوست ۸ قدیم</span><strong>${manualOldDue !== null ? "ورود دستی" : `${toFa(rules.oldTot)} روز`}</strong></div>
+                <div class="kv-row"><span>سررسید پایه</span><strong>${fmtJ(oldDueBase)}</strong></div>
+                <div class="kv-row"><span>بند نامه پنجم مقاوم‌سازی</span><strong><span class="badge ${oldW.cls}">${oldW.clause}</span></strong></div>
+                <div class="kv-row"><span>روزهای تمدید</span><strong>${toFa(oldW.ext)} روز تقویمی</strong></div>
+                <div class="final-row ${oldRem.cls}">
+                  <div><div style="font-size:11px;font-weight:700;">مهلت نهایی (روش قدیم)</div><div class="fdate">${fmtJ(oldW.finalDue)}</div></div>
+                  <span class="badge ${oldRem.cls === "ok" ? "b-green" : oldRem.cls === "warn" ? "b-amber" : "b-red"}">${oldRem.text}</span>
+                </div>
+              </div>
+            </div>` : ""}
+
+            <div class="cmp-col new-col">
+              <div class="cmp-col-hdr">
+                <div><h3>${isRemit ? "روش جدید (بخشنامه ۳۸۰۰)" : "مهلت ارائه اسناد حمل"}</h3><small>مبدأ: ${fmtJ(baseDay)} ${lastPayAccepted ? "(آخرین واریز — بند ۳-۵)" : (isRemit ? "(اولین حواله — بند ۳-۴)" : "")}</small></div>
+                <span class="badge b-blue">ملاک رسمی جدید</span>
+              </div>
+              <div class="cmp-rows">
+                <div class="kv-row"><span>مهلت پایه ${isRemit ? "پیوست ۸ جدید" : "اسناد"}</span><strong>${toFa(rules.new3800)} روز</strong></div>
+                <div class="kv-row"><span>سررسید پایه</span><strong>${fmtJ(newDueBase)}</strong></div>
+                <div class="kv-row"><span>بند نامه پنجم مقاوم‌سازی</span><strong><span class="badge ${newW.cls}">${newW.clause}</span></strong></div>
+                <div class="kv-row"><span>روزهای تمدید مقاوم‌سازی</span><strong>${toFa(newW.ext)} روز تقویمی</strong></div>
+                <div class="kv-row"><span>اضافه اماکن گمرکی (تبصره ۱۷)</span><strong>${toFa(custAdd)} روز</strong></div>
+                <div class="final-row ${newRem.cls}">
+                  <div><div style="font-size:11px;font-weight:700;">مهلت نهایی ${isRemit ? "ایفای تعهد" : "اسناد حمل"}</div><div class="fdate">${fmtJ(newFinalWithCust)}</div></div>
+                  <span class="badge ${newRem.cls === "ok" ? "b-green" : newRem.cls === "warn" ? "b-amber" : "b-red"}">${newRem.text}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <div class="tl-title">
+              <span>خط زمانی بصری این پرونده</span>
+              <span style="color:var(--muted);font-weight:500;">از ${fmtJ(tlStart)} تا حداکثر سررسید</span>
+            </div>
+            <div class="tl-track" style="height:22px;">
+              <div class="tl-seg" style="right:0%;width:${pct(newDueBase)}%;top:4px;bottom:4px;background:#3b82f6;z-index:1;" title="مهلت پایه ۳۸۰۰"></div>
+              <div class="tl-seg" style="right:${pct(newDueBase)}%;width:${Math.max(0, pct(newFinalWithCust) - pct(newDueBase))}%;top:4px;bottom:4px;background:#059669;z-index:1;" title="تمدید نامه پنجم و گمرکی"></div>
+              <div style="position:absolute;top:0;bottom:0;right:${pct(D_WAR_START)}%;width:${Math.max(0, pct(D_WAR_END) - pct(D_WAR_START))}%;background:rgba(245,158,11,0.34);border-right:2px solid #d97706;border-left:2px solid #d97706;z-index:2;pointer-events:none;" title="بازه جنگی نامه پنجم"></div>
+              ${clearDay !== null ? `<div style="position:absolute;top:0;bottom:0;right:${pct(clearDay)}%;width:3px;background:#b91c1c;z-index:3;" title="تاریخ ترخیص"></div>` : ""}
+              <div style="position:absolute;top:0;bottom:0;right:${pct(TODAY)}%;width:3px;background:#0f172a;z-index:3;" title="امروز"></div>
+            </div>
+            <div class="tl-legend">
+              <span><i class="tl-dot" style="background:#3b82f6;"></i>مهلت پایه (${fmtJ(newDueBase)})</span>
+              <span><i class="tl-dot" style="background:#059669;"></i>تمدید نامه پنجم و گمرکی (${fmtJ(newFinalWithCust)})</span>
+              <span><i class="tl-dot" style="background:rgba(245,158,11,0.55);"></i>بازه جنگی (۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹)</span>
+              <span><i class="tl-dot" style="background:#0f172a;"></i>امروز (${fmtJ(TODAY)})</span>
+              ${clearDay !== null ? `<span><i class="tl-dot" style="background:#b91c1c;"></i>ترخیص (${fmtJ(clearDay)})</span>` : ""}
+            </div>
+          </div>
+        </div>
+
+        ${a10Html}
+
+        ${notes.length ? `
+          <div class="card">
+            <div class="card-hdr"><h2><span class="sec-dot" style="background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line);">!</span>هشدارها و نکات اختصاصی همین پرونده</h2></div>
+            <div class="callout blue" style="margin-top:0;"><ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul></div>
+          </div>` : ""}
+      `;
+      outEl.style.display = "block";
+      document.getElementById("btnCopyReport").addEventListener("click", () => {
+        navigator.clipboard.writeText(copyText).then(() => showToast("گزارش پرونده کپی شد")).catch(() => showToast("کپی انجام نشد"));
+      });
+      outEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    document.getElementById("btnCalc").addEventListener("click", calculateMain);
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      ["inTamin","inIssue","inLastPay","inClear","inGoldSale","inOldDue","inBuildDate","quickTariff"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("inUnit").value = "p";
+      document.getElementById("inGroup").value = "oth";
+      document.getElementById("inCust").value = "0";
+      document.getElementById("inExempt").value = "none";
+      document.getElementById("chkWar").checked = true;
+      document.getElementById("chkTpo").checked = false;
+      document.getElementById("resultsWrap").style.display = "none";
+      document.getElementById("calcErr").style.display = "none";
+      document.getElementById("quickTariffResult").className = "tariff-feedback";
+      setInstrument("remit");
+    });
+
+    // Ready-to-click sample scenarios
+    const SAMPLES = {
+      p_b1: { inst: "remit", tamin: "1404/05/19", issue: "1404/05/19", last: "", unit: "p", grp: "oth", cust: "0", clr: "", gold: "", exempt: "none" },
+      p_b3: { inst: "remit", tamin: "1405/01/05", issue: "1405/01/09", last: "", unit: "p", grp: "oth", cust: "0", clr: "", gold: "", exempt: "none" },
+      gold: { inst: "remit", tamin: "1405/01/10", issue: "1405/01/15", last: "", unit: "n", grp: "gold", cust: "0", clr: "1405/10/10", gold: "1406/02/15", exempt: "none" },
+      used: { inst: "remit", tamin: "1405/07/01", issue: "1405/07/10", last: "", unit: "p", grp: "used", cust: "0", clr: "", gold: "", exempt: "none" },
+      old99: { inst: "remit", tamin: "1399/06/10", issue: "1399/06/20", last: "", unit: "p", grp: "oth", cust: "0", clr: "1400/08/01", gold: "", exempt: "none" },
+      late_pay: { inst: "remit", tamin: "1405/07/01", issue: "1405/07/05", last: "1405/08/16", unit: "n", grp: "oth", cust: "0", clr: "", gold: "", exempt: "none" }
+    };
+    document.querySelectorAll("[data-sample]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = SAMPLES[btn.dataset.sample];
+        setInstrument(s.inst);
+        document.getElementById("inTamin").value = s.tamin;
+        document.getElementById("inIssue").value = s.issue;
+        document.getElementById("inLastPay").value = s.last;
+        document.getElementById("inUnit").value = s.unit;
+        document.getElementById("inGroup").value = s.grp;
+        document.getElementById("inCust").value = s.cust;
+        document.getElementById("inClear").value = s.clr;
+        document.getElementById("inGoldSale").value = s.gold;
+        document.getElementById("inExempt").value = s.exempt;
+        document.getElementById("chkWar").checked = true;
+        if (s.clr || s.gold) document.getElementById("advBox").open = true;
+        updateGroupHint();
+        calculateMain();
+      });
+    });
+
+    // ==================== TAB 2: BATCH MULTI-TARIFF ====================
+    let lastBatchRows = [];
+    document.getElementById("btnBatchSample").addEventListener("click", () => {
+      document.getElementById("batchInput").value = "84131900\n84192090\n84212120\n84051000\n90308900";
+      if (!document.getElementById("inTamin").value.trim()) {
+        document.getElementById("inTamin").value = "1404/05/19";
+        document.getElementById("inIssue").value = "1404/05/19";
+      }
+    });
+    document.getElementById("btnBatchRun").addEventListener("click", () => {
+      const errEl = document.getElementById("batchErr");
+      const outEl = document.getElementById("batchOut");
+      errEl.style.display = "none";
+      const tamin = parseJ(document.getElementById("inTamin").value);
+      const issue = parseJ(document.getElementById("inIssue").value);
+      if ((INSTRUMENT === "remit" && tamin === null) || issue === null) {
+        errEl.style.display = "block";
+        errEl.textContent = "ابتدا در تب «محاسبه‌گر هوشمند» تاریخ تأمین ارز و صدور حواله / شروع را وارد کنید.";
+        return;
+      }
+      const raw = toEn(document.getElementById("batchInput").value);
+      const codes = [...new Set(raw.match(/\d{8}/g) || [])];
+      if (!codes.length) {
+        errEl.style.display = "block";
+        errEl.textContent = "هیچ کد تعرفه ۸ رقمی معتبری در کادر پیدا نشد.";
+        return;
+      }
+      const unit = document.getElementById("inUnit").value;
+      const fallbackGrp = document.getElementById("inGroup").value;
+      const custAdd = parseInt(document.getElementById("inCust").value, 10) || 0;
+      const useWar = document.getElementById("chkWar").checked;
+      const lastPayStr = document.getElementById("inLastPay").value.trim();
+      const lastPay = (INSTRUMENT === "remit" && lastPayStr) ? parseJ(lastPayStr) : null;
+      const baseDay = (INSTRUMENT === "remit" && lastPay !== null && lastPay >= tamin && lastPay <= tamin + 30) ? lastPay : issue;
+      const clr = document.getElementById("inClear").value.trim() ? parseJ(document.getElementById("inClear").value) : null;
+      const ref = clr !== null ? clr : TODAY;
+
+      lastBatchRows = codes.map(code => {
+        const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
+        let grp = fallbackGrp, note = GROUP_LABELS[fallbackGrp];
+        if (r11 && r12) { grp = "l352"; note = "مشترک پیوست ۱۱ و ۱۲"; }
+        else if (r11) { grp = "l352"; note = "پیوست ۱۱ (۳۵۲ ردیف)"; }
+        else if (r12) { grp = "l74"; note = unit === "n" ? "پیوست ۱۲ (نیازمند تولیدی!)" : "پیوست ۱۲ (۷۴ ردیف)"; }
+        const r = getBaseDays(grp, unit, INSTRUMENT, baseDay);
+        const oldBase = INSTRUMENT === "remit" ? tamin : issue;
+        const oldW = applyAmend5(oldBase, oldBase + r.oldTot, useWar);
+        const newW = applyAmend5(baseDay, baseDay + r.new3800, useWar);
+        const newFinal = newW.finalDue + custAdd;
+        const a10W = INSTRUMENT === "remit" ? applyAmend5(baseDay, baseDay + r.a10, useWar) : null;
+        const rem = remBadge(newFinal, ref);
+        const diffSt = clr !== null && a10W ? (clr > a10W.finalDue ? `مشمول (${toFa(clr - a10W.finalDue)} روز تأخیر)` : "معاف") : (a10W ? (TODAY > a10W.finalDue ? "گذشته" : "در مهلت") : "—");
+        return { code, note, oldF: fmtJEn(oldW.finalDue), newF: fmtJEn(newFinal), clause: newW.clause, ext: newW.ext, rem: rem.text, remCls: rem.cls, a10F: a10W ? fmtJEn(a10W.finalDue) : "—", diffSt };
+      });
+
+      outEl.innerHTML = `<div class="tbl-wrap"><table><thead><tr>
+        <th class="c">کد تعرفه</th><th>گروه / پیوست</th><th class="c">روش قدیم</th><th class="c">روش ۳۸۰۰</th><th class="c">بند نامه ۵</th><th class="c">وضعیت ۳۸۰۰</th><th class="c">معافیت پیوست ۱۰</th><th class="c">مابه‌التفاوت</th>
+      </tr></thead><tbody>${lastBatchRows.map(x => `<tr>
+        <td class="c code-cell">${x.code}</td><td>${x.note}</td><td class="c">${toFa(x.oldF)}</td><td class="c"><strong>${toFa(x.newF)}</strong></td>
+        <td class="c"><span class="badge b-amber">${x.clause} (${toFa(x.ext)})</span></td>
+        <td class="c"><span class="badge ${x.remCls === "ok" ? "b-green" : x.remCls === "warn" ? "b-amber" : "b-red"}">${x.rem}</span></td>
+        <td class="c">${toFa(x.a10F)}</td><td class="c">${x.diffSt}</td>
+      </tr>`).join("")}</tbody></table></div>`;
+      document.getElementById("btnBatchCsv").style.display = "";
+      document.getElementById("btnBatchPrint").style.display = "";
+    });
+    document.getElementById("btnBatchPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnBatchCsv").addEventListener("click", () => {
+      const header = ["کد تعرفه","گروه","روش قدیم","روش 3800","بند نامه پنجم","تمدید روز","وضعیت","معافیت پیوست 10","مابه التفاوت"];
+      const lines = [header.join(","), ...lastBatchRows.map(x => [x.code, `"${x.note}"`, x.oldF, x.newF, `"${x.clause}"`, x.ext, `"${x.rem}"`, x.a10F, `"${x.diffSt}"`].join(","))];
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tariff_deadlines_3800.csv";
+      a.click();
+    });
+
+    // ==================== TAB 3: TARIFF DIRECTORY ====================
+    const ALL_DIR = [
+      ...A11_ROWS.map(r => ({ att: "a11", rn: r[0], code: r[1], desc: r[2], both: A12_MAP.has(r[1]) })),
+      ...A12_ROWS.map(r => ({ att: "a12", rn: r[0], code: r[1], desc: r[2], both: A11_MAP.has(r[1]) }))
+    ];
+    function renderDir() {
+      const q = toEn(document.getElementById("dirSearch").value).trim().toLowerCase();
+      const f = document.getElementById("dirFilter").value;
+      const rows = ALL_DIR.filter(x => {
+        if (f === "a11" && x.att !== "a11") return false;
+        if (f === "a12" && x.att !== "a12") return false;
+        if (f === "both" && !x.both) return false;
+        if (q && !x.code.includes(q) && !x.desc.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("tariffCountLbl").textContent = `${toFa(rows.length)} ردیف از مجموع ${toFa(ALL_DIR.length)} ردیف رسمی`;
+      document.getElementById("dirBody").innerHTML = rows.slice(0, 450).map(x => `<tr>
+        <td class="c"><span class="badge ${x.att === "a11" ? "b-blue" : "b-purple"}">${x.att === "a11" ? "پیوست ۱۱" : "پیوست ۱۲"}</span></td>
+        <td class="c">${toFa(x.rn)}</td>
+        <td class="c code-cell">${x.code}</td>
+        <td>${x.desc || "—"}</td>
+        <td class="c">
+          ${x.both ? '<span class="badge b-amber" style="margin-left:4px;">مشترک ۱۱ و ۱۲</span>' : ""}
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pickDirCode('${x.code}')">انتخاب</button>
+        </td>
+      </tr>`).join("");
+    }
+    window.pickDirCode = code => {
+      switchTab("calc");
+      document.getElementById("quickTariff").value = code;
+      runQuickSearch();
+    };
+    document.getElementById("dirSearch").addEventListener("input", renderDir);
+    document.getElementById("dirFilter").addEventListener("change", renderDir);
+    document.getElementById("btnDirClear").addEventListener("click", () => {
+      document.getElementById("dirSearch").value = "";
+      document.getElementById("dirFilter").value = "all";
+      renderDir();
+    });
+    renderDir();
+
+    // ==================== TAB 4: DATES TABLE ====================
+    const DATES_DATA = [
+      ["۱۳۹۷/۰۱/۲۵", "dp-slate", "بند ۸-۷ (۹۷/۱۵۲۴۳)", "مبنای تاریخی مجوز ورود موقت با ثبت سفارش برای پرونده‌های قدیمی بند ۸-۷.", "مرجع تاریخی", "b-slate"],
+      ["۱۳۹۷/۰۵/۱۶", "dp-slate", "پیوست ۱۰ (ستون قدیمی)", "شروع شمول ستون قدیمی پیوست ۱۰ (تأمین از این تاریخ به بعد و صدور قبل از ۱۳۹۹/۰۸/۲۸).", "ستون قدیم", "b-slate"],
+      ["۱۳۹۹/۰۸/۲۸", "dp-amber", "پیوست ۱۰ + بند ۸-۵ و ۸-۶", "مهم‌ترین مرز عددی! قبل از آن: ۲۷۰/۳۶۰/۵۷۰ روز؛ از این تاریخ به بعد: ۹۰ (ترجیحی)/۲۱۰/۳۰۰/۵۱۰ روز.", "مرز اصلی", "b-amber"],
+      ["۱۳۹۹/۰۹/۱۸", "dp-purple", "قسمت د — بند ۸-۳", "معافیت منابع ارزی خود واردکننده از پرداخت مابه‌التفاوت تأخیر ترخیص.", "معافیت جاری", "b-blue"],
+      ["۱۴۰۰/۰۳/۲۶", "dp-slate", "بند ۸-۶ (۳۷۹۴ م/ص)", "مصوبه چهل و یکمین کارگروه درباره معافیت حداکثر یک سال تأخیر قراردادهای دولتی.", "مرجع معافیت", "b-slate"],
+      ["۱۴۰۰/۰۴/۱۴", "dp-red", "قسمت د — بند ۸-۶", "مابه‌التفاوت‌های قراردادهای دولتی واریزشده پیش از این تاریخ قابل استرداد نیستند.", "عدم استرداد", "b-red"],
+      ["۱۴۰۰/۰۹/۰۸", "dp-red", "قسمت د — بند ۸-۷", "فقط ثبت سفارش‌های ورود موقت قبل از این تاریخ از محل صادرات یا منابع خود معاف‌اند.", "مرز قدیمی", "b-amber"],
+      ["۱۴۰۰/۱۲/۲۹", "dp-red", "قسمت د — بند ۸-۵", "آخرین مهلت اسناد/رسیدن کالا برای گروه کالایی ۲۱ تا ۲۵ تولیدی از محل صادرات خود.", "منقضی‌شده", "b-red"],
+      ["۱۴۰۱/۰۵/۱۰", "dp-blue", "بند ۸ قسمت د (۳۸۰۰)", "جایگزین عبارت مبهم «تاریخ ابلاغ» در بند ۸ (داخلی ۳۴۱۲ مورخ ۱۴۰۱/۰۵/۲۳).", "مرز فعال", "b-blue"],
+      ["۱۴۰۱/۱۲/۱۴", "dp-slate", "بخشنامه ۳۷۷۰", "نرخ ETS پس از این تاریخ در محدوده ۲۸۵,۰۰۰ ریال: عدم امکان تمدید در کمیته تمدید مهلت.", "محدودیت کمیته", "b-amber"],
+      ["۱۴۰۳/۰۴/۱۴", "dp-blue", "تبصره بند ۸ (۳۸۰۰)", "اسناد پذیرش‌شده قبل از ۱۴۰۱/۰۵/۱۰ که ترخیص قطعی آن‌ها بعد از ۱۴۰۳/۰۴/۱۴ باشد (داخلی ۳۵۸۵).", "مرز فعال", "b-blue"],
+      ["۱۴۰۴/۱۲/۰۹", "dp-amber", "نامه پنجم مقاوم‌سازی", "آغاز بازه جنگی (شامل بند ۱، ۲ و ۳ تمدید تا ۱۸۰ روز تقویمی).", "شروع بازه جنگ", "b-amber"],
+      ["۱۴۰۵/۰۱/۰۹", "dp-slate", "بسته اول (۱۴۰۵/۹۵)", "ابلاغ اولیه دو ماهه مقاوم‌سازی (که در نامه پنجم به ۱۸۰ روز ارتقا یافت).", "مصوبه قبلی", "b-slate"],
+      ["۱۴۰۵/۰۵/۱۸ و ۰۵/۲۰", "dp-slate", "هیئت وزیران و کمیسیون ارز", "مصوبه هیئت وزیران (۱۷۷۸۲/م/ت۶۵۸۶۹هـ) و کمیسیون ارز برای صدور نامه پنجم مقاوم‌سازی.", "مستند قانونی", "b-slate"],
+      ["۱۴۰۵/۰۶/۰۹", "dp-amber", "نامه پنجم مقاوم‌سازی", "پایان بازه جنگی مشمول تمدید خودکار نامه پنجم (۰۵-۳۴۱۰۶۲/ا.م).", "پایان بازه جنگ", "b-amber"],
+      ["۱۴۰۵/۰۹/۲۴", "dp-amber", "تغییرات غیر ۳۸۰۰", "نامه ۰۵/۲۵۰۹۸۳ (خدمات و پیوست ۱۷) و ۰۵/۲۵۰۶۲۸ (مناطق آزاد — داخلی ۳۷۹۷ مورخ ۰۹/۲۹).", "ابلاغ مجزا", "b-amber"],
+      ["۱۴۰۵/۰۹/۲۸", "dp-green", "نامه ۰۵/۲۵۴۲۹۴ (۳۸۰۰)", "تاریخ صدور بانک مرکزی، ثبت دبیرخانه پارسیان (۲۷۳۱۱۷) و فایل تجمیعی جدید بخش اول.", "شروع اجرا", "b-green"],
+      ["۱۴۰۵/۱۰/۰۱", "dp-green", "بخشنامه داخلی ۳۸۰۰", "تاریخ ابلاغ داخلی ۳۸۰۰ به کلیه شعب و واحدهای بانک پارسیان.", "شروع داخلی", "b-green"],
+      ["۱۴۰۵/۱۰/۱۳ و ۱۰/۱۶", "dp-red", "کاور ۳۸۰۰ و پیوست ۱۰", "۱۵ روز تقویمی بعد از ابلاغ؛ شروع قاعده ۶ ماهه ارائه تأییدیه دوره ساخت صمت.", "فقط آینده‌نگر", "b-red"]
+    ];
+    document.getElementById("datesTableBody").innerHTML = DATES_DATA.map(d => `<tr>
+      <td class="c"><span class="dpill ${d[1]}">${d[0]}</span></td>
+      <td><strong>${d[2]}</strong></td>
+      <td>${d[3]}</td>
+      <td class="c"><span class="badge ${d[5]}">${d[4]}</span></td>
+    </tr>`).join("");
+
+    // ==================== TAB 5: PERSISTENT CHECKLIST & COPY ====================
+    const CHECK_ITEMS = [
+      "تاریخ «تأمین ارز» و «صدور اولین حواله ارزی» را جداگانه ثبت کرده و فاصله انتقال ۳۰ روزه را چک کرده‌ام.",
+      "بند ۸-۴ حذف‌شده و ستون مجموع قدیم پیوست ۸ را دیگر به کار نمی‌برم؛ مبنا تاریخ صدور حواله تا ترخیص است.",
+      "پیوست ۱۰ را همزمان با پیوست ۸ کنترل کرده‌ام (۴۲,۰۰۰ ریالی = ۹۰ روز، قبل از ۹۹/۰۸/۲۸ = ۲۷۰/۳۶۰/۵۷۰ روز).",
+      "نوع فعالیت (تولیدی/غیرتولیدی)، مستعمل بودن (۲۱۰/۳۰۰ بند ۳-۱) و ورود موقت پردازش تولیدی (۲۱۰ بند ۳-۳) بررسی شده است.",
+      "نامه پنجم مقاوم‌سازی (بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹) شامل بند ۱، بند ۲، بند ۳ و ممنوعیت تجمیع با کمیته (بند ۵) چک شده است.",
+      "معافیت‌های بند ۸-۳ (منابع خود از ۹۹/۰۹/۱۸) و بند ۸-۹ (تسهیلات قبل از اقساط) پیش از مطالبه مابه‌التفاوت کنترل شده است.",
+      "در تأییدیه دوره ساخت صمت: شرط ۳۰ روز کمتر (۴۸۰/۵۴۰) و مرز ۱۵ روز بعد از ابلاغ (۱۰/۱۳ یا ۱۰/۱۶) کنترل شده است.",
+      "در تمدید تبصره ۱۷: فقط رسید مالی / قبض انبار معتبر ملاک است و مشتری می‌داند از پیوست ۱۰ معاف نمی‌کند.",
+      "در شمش طلا (۱۲-۴ و ۱۲-۶): ۲۱۰ روز تأییدیه فروش از صدور حواله شمرده شده و از اخذ جریمه دوبل جلوگیری شده است.",
+      "در پرونده‌های خدماتی و مناطق آزاد خارج از ۳۸۰۰: فرم پیوست ۱۷، حذف تبصره فاینانس ۳-۲ و شرط دوتایی ۳۷۹۷ رعایت شده است."
+    ];
+    const CHK_KEY = "tehranimosi_chk_v2";
+    let chkState = {};
+    try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch {}
+    function renderChk() {
+      document.getElementById("chkList").innerHTML = CHECK_ITEMS.map((t, i) => `
+        <label class="chk-item ${chkState[i] ? "done" : ""}">
+          <input type="checkbox" data-ci="${i}" ${chkState[i] ? "checked" : ""} />
+          <span class="chk-text"><strong>گام ${toFa(i + 1)}:</strong> ${t}</span>
+        </label>`).join("");
+      document.querySelectorAll("[data-ci]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          chkState[inp.dataset.ci] = inp.checked;
+          try { localStorage.setItem(CHK_KEY, JSON.stringify(chkState)); } catch {}
+          renderChk();
+        });
+      });
+    }
+    document.getElementById("btnChkReset").addEventListener("click", () => {
+      chkState = {};
+      try { localStorage.removeItem(CHK_KEY); } catch {}
+      renderChk();
+      showToast("تیک‌های چک‌لیست پاک شد");
+    });
+    renderChk();
+
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => showToast("شماره شبا کپی شد")).catch(() => showToast("کپی ناموفق بود"));
+      });
+    });
+  </script>
 </body>
 </html>
