@@ -894,7 +894,7 @@
       }
       const rules = getBaseDays(grp, unit, INSTRUMENT, baseDay);
       const oldBase = rem ? tamin : issue, oldDueBase = odM !== null ? odM : oldBase + rules.oldTot;
-      const oldW = applyAmend5(oldBase, oldDueBase, useWar);
+      const oldW = applyAmend5(issue, oldDueBase, useWar);
       const newDueBase = baseDay + rules.new3800, newW = applyAmend5(baseDay, newDueBase, useWar), newFinal = newW.finalDue + custAdd;
       const a10Base = rem ? baseDay + rules.a10 : null, a10W = rem ? applyAmend5(baseDay, a10Base, useWar) : null;
       const ref = clr !== null ? clr : TODAY;
@@ -920,6 +920,7 @@
 
       const notes = [];
       if (trWarn) notes.push(`<strong>هشدار انتقال ارز (بند ۳-۵ و ۳۷۹۵):</strong> ${trWarn}`);
+      if (useWar && rem && lp !== null && lp >= tamin && lp <= tamin + 30 && lp !== issue) notes.push(`<strong>بند ۳-۵ و نامه پنجم:</strong> تاریخ آخرین واریز به‌عنوان مبنای تاریخ صدور حواله در روش ۳۸۰۰/پیوست ۱۰ لحاظ شد؛ در روش قدیم تاریخ صدور اولین حواله مبنای کسر بند ۳ است.`);
       if (useTpo) notes.push(`<strong>بند ۵ نامه پنجم و بخشنامه ۳۷۸۴:</strong> تمدید مقاوم‌سازی به سقف کمیته توسعه تجارت اضافه نمی‌شود — از تب <strong>کمیته تمدید (۳۷۸۴)</strong> ضرب‌الاجل نامه‌ها را چک کنید.`);
       if (rem && baseDay < D_3800_CBI) notes.push(`<strong>هشدار عطف به ماسبق:</strong> حواله قبل از ۱۴۰۵/۰۹/۲۸ صادر شده؛ در موارد اختلافی با روش قدیم از مدیریت عملیات ارزی استعلام بگیرید.`);
       if (grp === "pref" && rem) notes.push(`<strong>دام ۴۲,۰۰۰ ریالی:</strong> ردیف از پیوست ۸ حذف شده ولی در پیوست ۱۰ همچنان ۹۰ روز معافیت دارد.`);
@@ -1051,7 +1052,7 @@
         else if (r11) { c11++; g = "l352"; note = "پیوست ۱۱ (۳۵۲)"; }
         else if (r12) { c12++; g = "l74"; note = unit === "n" ? "پیوست ۱۲ (نیازمند تولیدی!)" : "پیوست ۱۲ (۷۴)"; }
         const r = getBaseDays(g, unit, INSTRUMENT, base);
-        const ow = applyAmend5(INSTRUMENT === "remit" ? tamin : issue, (INSTRUMENT === "remit" ? tamin : issue) + r.oldTot, useWar);
+        const ow = applyAmend5(issue, (INSTRUMENT === "remit" ? tamin : issue) + r.oldTot, useWar);
         const nw = applyAmend5(base, base + r.new3800, useWar), nf = nw.finalDue + cust;
         if (nf < earliest) earliest = nf;
         const a10w = INSTRUMENT === "remit" ? applyAmend5(base, base + r.a10, useWar) : null;
