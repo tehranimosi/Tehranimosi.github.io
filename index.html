@@ -1141,6 +1141,25 @@
       const tlStart = oldBase, tlMax = Math.max(oldW.finalDue, newFinal, a10W ? a10W.finalDue : 0, clr || 0, TODAY) - tlStart + 10;
       const pct = d => Math.max(0, Math.min(100, ((d - tlStart) / Math.max(1, tlMax)) * 100));
 
+      const _codeStr = toEn(document.getElementById("quickTariff").value).replace(/\D/g,"");
+      const _c11 = _codeStr ? A11_MAP.get(_codeStr) : null, _c12 = _codeStr ? A12_MAP.get(_codeStr) : null;
+      const _instLbl = rem ? "حواله ارزی" : (INSTRUMENT === "lc" ? "اعتبار اسنادی" : "برات اسنادی");
+      const _unitLbl = unit === "p" ? "تولیدی" : "غیرتولیدی (تجاری)";
+      const _exLbl = document.getElementById("inExempt").selectedOptions[0]?.textContent || "حالت عادی";
+      const _eduSteps = [
+        `<strong>۱) ابزار، واحد و کد تعرفه:</strong> ابزار «${_instLbl}» | واحد «${_unitLbl}» | ردیف مؤثر «${GROUP_LABELS[grp]}»${_codeStr ? ` | کد <span class="code-cell">${escHtml(_codeStr)}</span>: ${_c11&&_c12?"مشترک پیوست ۱۱ و ۱۲":_c11?"پیوست ۱۱ (۳۵۲ ردیف)":_c12?"پیوست ۱۲ (۷۴ ردیف — فقط تولیدی)":"خارج از لیست ۱۱ و ۱۲"}` : " (کد تعرفه وارد نشده؛ طبق ردیف انتخابی محاسبه شد)"}.`,
+        `<strong>۲) مبدأ محاسبه (پیوست ۹ و بند ۳-۵):</strong> ${rem ? `روش قدیم از تاریخ تأمین (${fmtJ(tamin)}) و روش ۳۸۰۰/پیوست ۱۰ از ${baseDay === lp ? `«آخرین واریز» (${fmtJ(lp)} — بند ۳-۵ چون ≤۳۰ روز از تأمین بوده)` : `«صدور اولین حواله» (${fmtJ(issue)} — بند ۳-۴)`} شروع شد.` : `در ${_instLbl} مبدأ محاسبه تاریخ گشایش/ثبت (${fmtJ(issue)}) است.`}`,
+        `<strong>۳) مهلت انتقال ارز (۳۰ روزه):</strong> ${rem ? `فاصله تأمین تا صدور: ${toFa(issue - tamin)} روز ← ${issue <= tamin + 30 ? "در مهلت ۳۰ روزه است." : "تأخیر انتقال ارز (بخشنامه ۳۷۹۵)!"} (نکته: مانده روزهای زیر ۳۰ روز به مهلت ترخیص اضافه نمی‌شود).` : "برای اعتبار و برات اسنادی، کنترل مهلت ۳۰ روزه انتقال حواله موضوعیت ندارد."}`,
+        `<strong>۴) ردیف پیوست ۸ (قدیم ↔ ۳۸۰۰):</strong> ${rem ? `ردیف «${GROUP_LABELS[grp]}» برای واحد «${_unitLbl}»: روش قدیم ${toFa(rules.oldTot)} روز (از تأمین، ستون مجموع قدیم) ↔ روش ۳۸۰۰: ${toFa(rules.new3800)} روز (از صدور حواله؛ ستون مجموع در بخشنامه ۳۸۰۰ حذف شد).` : `طبق ${_instLbl}، مهلت پایه از تاریخ شروع ${toFa(rules.new3800)} روز تقویمی است.`}`,
+        `<strong>۵) نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲):</strong> ${useWar ? `${rem ? `قدیم: ${oldW.clause} (${toFa(oldW.ext)} روز) | ` : ""}۳۸۰۰: ${newW.clause} (${toFa(newW.ext)} روز — ${newW.formula})${rem && a10W ? ` | پیوست ۱۰: ${a10W.clause} (${toFa(a10W.ext)} روز)` : ""} — بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹ (از ۱۴۰۵/۰۶/۰۵ به بعد تمدید صفر است).` : "گزینه نامه پنجم غیرفعال است؛ تمدید بازه جنگی اعمال نشد."}`,
+        `<strong>۶) تبصره بند ۱۷ (اماکن گمرکی):</strong> ${custAdd > 0 ? `+${toFa(custAdd)} روز فقط به مهلت تعهد (پیوست ۸) اضافه شد و روی معافیت پیوست ۱۰ اثری ندارد (فقط رسید مالی/قبض انبار معتبر ملاک است).` : "افزایش ۳۰/۶۰ روزه تبصره بند ۱۷ اعمال نشده است."}`,
+        `<strong>۷) پیوست ۱۰ (معافیت مابه‌التفاوت):</strong> ${rem ? `ستون ${rules.old10 ? "قدیمی (قبل از ۱۳۹۹/۰۸/۲۸)" : "جدید (از ۱۳۹۹/۰۸/۲۸ به بعد)"} | پایه: ${toFa(rules.a10)} روز + تمدید نامه پنجم: ${toFa(a10W.ext)} روز = سررسید معافیت: ${fmtJ(a10W.finalDue)}.` : "اعتبار و برات اسنادی مشمول جدول پیوست ۱۰ حواله‌های ارزی نیستند."}`,
+        `<strong>۸) معافیت‌ها و شرایط خاص:</strong> ${exempt === "none" ? "شرایط خاصی انتخاب نشده؛ بررسی عادی انجام شد." : `گزینه «${escHtml(_exLbl)}» فعال است و در نتیجه نهایی مابه‌التفاوت لحاظ شده است.`}`,
+        `<strong>۹) مقایسه با ترخیص / امروز:</strong> مبنای مقایسه «${clr !== null ? `تاریخ ترخیص (${fmtJ(clr)})` : `امروز (${fmtJ(TODAY)})`}» ← مهلت نهایی ۳۸۰۰: ${fmtJ(newFinal)}${rem ? ` | نتیجه: ${a10St}` : ""}`,
+        `<strong>۱۰) کنترل سقف حواله (بند ۲ قسمت د):</strong> ${rem && amtNum !== null && amtNum > 0 ? (curr === "EUR" ? (amtNum > (unit==="p"?10000000:5000000) ? `⚠ مبلغ ${fmtAmt(amtNum)} یورو بیش از سقف ${unit==="p"?"۱۰ میلیون (تولیدی)":"۵ میلیون (غیرتولیدی)"} است.` : `✓ مبلغ ${fmtAmt(amtNum)} یورو داخل سقف مجاز ${unit==="p"?"۱۰ میلیون (تولیدی)":"۵ میلیون (غیرتولیدی)"} است.`) : `مبلغ ${fmtAmt(amtNum)} ${escHtml(curr)} ثبت شد (سقف عددی بند ۲ به یورو است).`) : "مبلغی وارد نشده است."}`
+      ];
+      const _eduHtml = `<details class="adv-box" open style="margin-top:12px;"><summary>توضیح گام‌به‌گام منطق محاسبه و مبنای قانونی (آموزشی)</summary><ol style="margin:8px 0 2px;padding-right:18px;font-size:12.6px;line-height:1.95;color:#1e293b;">${_eduSteps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join("")}</ol><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12.5px;"><strong>جمع‌بندی:</strong> طبق ردیف «${GROUP_LABELS[grp]}» (${_unitLbl}) با مهلت پایه ${toFa(rules.new3800)} روز${newW.ext>0?` + ${toFa(newW.ext)} روز نامه پنجم (${newW.clause})`:""}${custAdd>0?` + ${toFa(custAdd)} روز تبصره ۱۷`:""}، مهلت نهایی ۳۸۰۰ <strong>${fmtJ(newFinal)}</strong> است.${rem ? ` نتیجه مابه‌التفاوت: <strong>${a10St}</strong>` : ""}</div></details>`;
+
       out.innerHTML = `
         <div class="card">
           <div class="card-hdr">
@@ -1184,6 +1203,7 @@
           </div>
           ${rem ? `<div class="callout ${a10Cls==="ok"?"green":a10Cls==="warn"?"amber":"red"}"><strong>پیوست ۱۰ (${rules.old10 ? "ستون قدیمی قبل از ۹۹/۰۸/۲۸" : "ستون جدید"} — پایه ${toFa(rules.a10)} روز، نهایی معافیت: ${fmtJ(a10W.finalDue)}):</strong> ${a10St}${pay180 !== null ? `<br /><strong>مهلت ۶ ماهه پرداخت:</strong> تا ${fmtJ(pay180)} | <strong>شکایت تعزیرات (۷ روز بعد):</strong> تا ${fmtJ(taz7)}` : ""}</div>` : ""}
           ${notes.length ? `<div class="callout blue"><ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
+          ${_eduHtml}
         </div>`;
       out.style.display = "block";
       const _saveBtn = document.getElementById("btnSaveArch");
