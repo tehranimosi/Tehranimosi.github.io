@@ -360,6 +360,20 @@
           <button class="btn btn-ghost" id="btnQuickClear" type="button">پاک کردن</button>
         </div>
         <div id="quickTariffResult" class="feedback"></div>
+        <details class="adv-box" style="margin-top:10px;">
+          <summary>چند کد تعرفه در همین حواله دارید؟ (بررسی سریع و ساده در همین صفحه — بدون رفتن به تب گروهی)</summary>
+          <div style="margin-top:8px;">
+            <div class="hint" style="margin-bottom:6px;">کدهای ۸ رقمی را در هر خط یا با فاصله/ویرگول بنویسید — تاریخ‌ها، نوع واحد و تنظیمات همین صفحه خودکار اعمال می‌شوند.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;">
+              <textarea id="inlineMultiCodes" rows="2" class="ltr-in" style="flex:1;min-width:220px;text-align:right;" placeholder="84131900 84212120 90184991"></textarea>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <button class="btn btn-primary btn-sm" id="btnInlineMulti" type="button">بررسی سریع کدها</button>
+                <button class="btn btn-ghost btn-sm" id="btnInlineMultiClear" type="button">پاک کردن</button>
+              </div>
+            </div>
+            <div id="inlineMultiOut" style="margin-top:8px;"></div>
+          </div>
+        </details>
       </div>
 
       <div class="card no-print">
@@ -1587,6 +1601,59 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+[h.join(","),...lines].join("\n")], {type:"text/csv;charset=utf-8;"})); a.download = "fx_diff_parts.csv"; a.click();
     });
     renderDp();
+
+    // Inline simple multi-tariff check inside calculator tab
+    const btnInMul = document.getElementById("btnInlineMulti");
+    const btnInMulClr = document.getElementById("btnInlineMultiClear");
+    if (btnInMulClr) btnInMulClr.addEventListener("click", () => {
+      document.getElementById("inlineMultiCodes").value = "";
+      document.getElementById("inlineMultiOut").innerHTML = "";
+    });
+    if (btnInMul) btnInMul.addEventListener("click", () => {
+      const out = document.getElementById("inlineMultiOut");
+      const raw = toEn(document.getElementById("inlineMultiCodes").value || "");
+      const codes = [...new Set(raw.match(/\d{8}/g) || [])];
+      if (!codes.length) { out.innerHTML = '<div class="callout red">هیچ کد تعرفه ۸ رقمی پیدا نشد.</div>'; return; }
+      const rem = INSTRUMENT === "remit";
+      const tamin = rem ? parseJ(document.getElementById("inTamin").value) : null;
+      const issue = parseJ(document.getElementById("inIssue").value);
+      const lpS = document.getElementById("inLastPay").value.trim(), lp = (rem && lpS) ? parseJ(lpS) : null;
+      const baseDay = (rem && lp !== null && tamin !== null && lp >= tamin && lp <= tamin + 30) ? lp : issue;
+      const clr = document.getElementById("inClear").value.trim() ? parseJ(document.getElementById("inClear").value) : null;
+      const ref = clr !== null ? clr : TODAY;
+      const unit = document.getElementById("inUnit").value, fbGrp = document.getElementById("inGroup").value;
+      const cust = +document.getElementById("inCust").value || 0, useWar = document.getElementById("chkWar").checked;
+      const exempt = document.getElementById("inExempt").value;
+      const rows = codes.map(code => {
+        if (isGoldCode(code)) return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge b-amber">★ طلا (شیت مجزا)</span></td><td>در تب واردات طلا بررسی شود</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>`;
+        const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
+        let g = fbGrp, tag = "عادی (طبق فرم)", desc = "—";
+        if (r11 && r12) { g = "l352"; tag = "مشترک ۱۱ و ۱۲"; desc = r11[2]; }
+        else if (r11) { g = "l352"; tag = "پیوست ۱۱ (۳۵۲)"; desc = r11[2]; }
+        else if (r12) { g = "l74"; tag = "پیوست ۱۲ (۷۴)"; desc = r12[2]; }
+        if ((g === "l74" || g === "temp") && unit === "n") {
+          return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge b-red">${tag}</span></td><td>${escHtml(desc)}</td><td class="c">غیرمجاز</td><td class="c"><span class="badge b-red">فقط تولیدی</span></td><td class="c">غیرمجاز</td></tr>`;
+        }
+        if (baseDay === null) {
+          return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge b-blue">${tag}</span></td><td>${escHtml(desc)}</td><td class="c">ابتدا تاریخ بزنید</td><td class="c">—</td><td class="c">—</td></tr>`;
+        }
+        const r = getBaseDays(g, unit, INSTRUMENT, baseDay);
+        const nw = applyAmend5(baseDay, baseDay + r.new3800, useWar), nf = nw.finalDue + cust;
+        const rb = remBadge(nf, ref);
+        let a10s = "—";
+        if (rem) {
+          const a10w = applyAmend5(baseDay, baseDay + r.a10, useWar);
+          if (exempt === "self_fx" && baseDay >= D_99_09_18) a10s = "معاف (بند ۸-۳)";
+          else if (exempt === "facility") a10s = "معاف (بند ۸-۹)";
+          else if (exempt === "gov") a10s = "بررسی معافیت (۸-۶)";
+          else if (exempt === "sanction") a10s = "متوقف (بند ۳-۶)";
+          else if (exempt === "fraud") a10s = "حکم قضایی (۳-۷)";
+          else a10s = "تا " + fmtJ(a10w.finalDue);
+        } else a10s = "مشمول حواله نیست";
+        return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge ${r11||r12?"b-blue":"b-slate"}">${tag}</span></td><td>${escHtml(desc)}</td><td class="c"><strong>${fmtJ(nf)}</strong></td><td class="c"><span class="badge ${rb.cls==="ok"?"b-green":rb.cls==="warn"?"b-amber":"b-red"}">${rb.text}</span></td><td class="c">${a10s}</td></tr>`;
+      }).join("");
+      out.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">کد تعرفه</th><th class="c">پیوست / نوع</th><th>شرح کوتاه کالا</th><th class="c">مهلت نهایی ۳۸۰۰</th><th class="c">وضعیت</th><th class="c">معافیت مابه‌التفاوت (پیوست ۱۰)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    });
 
     document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast("شماره شبا کپی شد"))));
   </script>
