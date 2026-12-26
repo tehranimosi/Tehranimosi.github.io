@@ -334,6 +334,7 @@
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="calc">محاسبه‌گر هوشمند</button>
         <button class="tab-btn" data-tab="batch">محاسبه گروهی (چند کد)</button>
+        <button class="tab-btn" data-tab="diff">مابه‌التفاوت پارت‌ها</button>
         <button class="tab-btn gold-tab" data-tab="gold">واردات طلا (مجزا)</button>
         <button class="tab-btn red-tab" data-tab="committee">کمیته تمدید (۳۷۸۴)</button>
         <button class="tab-btn" data-tab="atts">پیوست ۸، ۹ و ۱۰</button>
@@ -344,6 +345,10 @@
 
     <!-- ==================== TAB 1: CALCULATOR (NO GOLD CLUTTER + ATT9 PICKER) ==================== -->
     <section id="tab-calc" class="tab-panel active">
+      <div id="editArchBanner" class="callout amber no-print" style="display:none;margin-top:0;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <span id="editArchBannerText"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCancelEditArch">انصراف از ویرایش</button>
+      </div>
       <div class="card no-print">
         <div class="card-hdr">
           <h2><span class="sec-dot">۱</span>جستجوی سریع کد تعرفه ۸ رقمی</h2>
@@ -521,6 +526,43 @@
         <div id="batchErr" class="callout red" style="display:none;"></div>
         <div id="batchKpis" style="margin-top:12px;"></div>
         <div id="batchOut" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2B: PER-PART FX DIFFERENTIAL ==================== -->
+    <section id="tab-diff" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">د</span>محاسبه مابه‌التفاوت نرخ ارز از تأمین تا ترخیص (به تفکیک پارت حواله)</h2>
+          <span class="card-sub">مطابق بندهای ۸ و ۹ قسمت د (بخش اول مقررات ارزی ۱۴۰۵/۰۹/۲۸)</span>
+        </div>
+        <div class="callout blue" style="margin-top:0;margin-bottom:12px;">
+          <strong>قواعد لحاظ‌شده:</strong> نوع واحد، نوع کالا، نامه پنجم مقاوم‌سازی و معافیت‌های <code>بند ۸-۳ / ۸-۹ / ۸-۶ / ۳-۶ / ۳-۷</code> از تب «محاسبه‌گر هوشمند» خوانده می‌شوند. طبق <strong>بند ۸-۸</strong> هزینه نقل‌وانتقال و تبدیل ارز نیز مشمول است. در صورت کاهش یا ثبات نرخ، مابه‌التفاوت صفر می‌شود.
+        </div>
+        <div class="grid-3">
+          <div class="field"><label for="dpRef">شماره ثبت سفارش / پارت</label><input id="dpRef" type="text" class="ltr-in" placeholder="مثلاً 45678901-P1" /></div>
+          <div class="field"><label for="dpTamin">تاریخ تأمین ارز <span class="req">*</span></label><input id="dpTamin" type="text" class="ltr-in" maxlength="10" placeholder="1405/07/01" /></div>
+          <div class="field"><label for="dpIssue">تاریخ صدور حواله <span class="opt">(اختیاری)</span></label><input id="dpIssue" type="text" class="ltr-in" maxlength="10" placeholder="پیش‌فرض = تاریخ تأمین" /></div>
+          <div class="field"><label for="dpClear">تاریخ ترخیص / رسید مالی <span class="req">*</span></label><input id="dpClear" type="text" class="ltr-in" maxlength="10" placeholder="1406/02/10" /></div>
+          <div class="field"><label for="dpAmt">مبلغ حواله پارت <span class="req">*</span></label><input id="dpAmt" type="text" class="ltr-in" inputmode="decimal" placeholder="100000.00" /></div>
+          <div class="field"><label for="dpFee">هزینه نقل/تبدیل (بند ۸-۸)</label><input id="dpFee" type="text" class="ltr-in" inputmode="decimal" placeholder="0.00" /></div>
+          <div class="field"><label for="dpCurr">نوع ارز</label><select id="dpCurr"><option value="EUR">EUR</option><option value="USD">USD</option><option value="AED">AED</option><option value="CNY">CNY</option><option value="TRY">TRY</option><option value="RUB">RUB</option><option value="IQD">IQD</option><option value="OMR">OMR</option><option value="سایر">سایر</option></select></div>
+          <div class="field"><label for="dpRateT">نرخ فروش تأمین (ریال) <span class="req">*</span></label><input id="dpRateT" type="text" class="ltr-in" inputmode="numeric" placeholder="650000" /></div>
+          <div class="field"><label for="dpRateC">نرخ فروش ترخیص (ریال) <span class="req">*</span></label><input id="dpRateC" type="text" class="ltr-in" inputmode="numeric" placeholder="710000" /></div>
+          <div class="field"><label for="dpMode">نحوه بررسی</label><select id="dpMode"><option value="auto">خودکار (پیوست ۱۰)</option><option value="liab">مشمول دستی</option><option value="ex">معاف دستی</option></select></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnDpAdd">افزودن پارت به جدول</button>
+          <button type="button" class="btn btn-ok" id="btnDpCsv">دانلود اکسل (CSV)</button>
+          <button type="button" class="btn btn-ghost" id="btnDpPrint" onclick="window.print()">چاپ جدول</button>
+          <button type="button" class="btn btn-ghost" id="btnDpClearAll">پاک کردن همه</button>
+        </div>
+        <div id="dpErr" class="callout red" style="display:none;"></div>
+        <div id="dpKpis" style="margin-top:12px;"></div>
+        <div id="dpTable" style="margin-top:10px;"></div>
+        <div class="callout amber" style="margin-top:12px;">
+          <strong>واریز مابه‌التفاوت (بند ۹ قسمت د — مهلت ۱۸۰ روز تقویمی از ترخیص/رسید مالی):</strong> «اداره رسیدگی به تعهدات صادراتی و وارداتی - مابه‌التفاوت تأخیر در واردات کالا» | حساب: <code>8000300000107539</code> | شبا: <code>IR260100008000300000107539</code>
+        </div>
       </div>
     </section>
 
@@ -763,6 +805,7 @@
     function switchTab(id) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+      if (id === "diff" && typeof renderDp === "function") renderDp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     window.switchTab = switchTab;
@@ -879,13 +922,58 @@
       const s = toEn(inAmtEl.value).replace(/[,،\s]/g, "");
       if (s && !isNaN(s) && +s >= 0) inAmtEl.value = (+s).toFixed(2);
     });
+    let editingArchIdx = null;
+    let quickEditIdx = null;
+    function setEditArchBanner(idx) {
+      editingArchIdx = idx;
+      const bn = document.getElementById("editArchBanner"), tx = document.getElementById("editArchBannerText");
+      if (!bn || !tx) return;
+      if (idx === null || !archRows[idx]) { bn.style.display = "none"; return; }
+      const r = archRows[idx];
+      tx.innerHTML = `<strong>در حال ویرایش ردیف ${toFa(idx+1)} بایگانی</strong>${r.ref ? ` (ثبت سفارش: <strong>${r.ref}</strong>)` : ""} — هر فیلدی را اصلاح کنید، دوباره محاسبه بزنید و روی «ذخیره تغییرات در همین ردیف» کلیک کنید.`;
+      bn.style.display = "flex";
+    }
+    const btnCancelEdit = document.getElementById("btnCancelEditArch");
+    if (btnCancelEdit) btnCancelEdit.addEventListener("click", () => { setEditArchBanner(null); toast("حالت ویرایش بایگانی لغو شد"); });
+    const escHtml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const CURR_OPTS = ["EUR","USD","AED","CNY","TRY","RUB","IQD","OMR","سایر"];
     function renderArch() {
       const w = document.getElementById("archWrap");
       if (!archRows.length) { w.innerHTML = '<div class="hint">هنوز پرونده‌ای ذخیره نشده است. پس از محاسبه در تب «محاسبه‌گر هوشمند» دکمه «ذخیره در بایگانی» را بزنید.</div>'; return; }
-      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">ثبت سفارش</th><th class="c">مبلغ</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">عملیات</th></tr></thead><tbody>` +
-        archRows.map((x, i) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${x.ref || "—"}</td><td class="c" style="white-space:nowrap;">${x.amount && !isNaN(x.amount) ? `${fmtAmt(x.amount)} ${x.curr || ""}` : (x.amount ? `${x.amount} ${x.curr || ""}` : "—")}</td><td class="c code-cell">${x.code || "—"}</td><td>${x.inst} — ${x.grp}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${x.st}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="restoreArch(${i})" title="بازگردانی به محاسبه‌گر و چاپ">↩ بازگردانی</button> <button class="btn btn-ghost btn-sm" onclick="delArch(${i})" title="حذف">×</button></td></tr>`).join("") +
+      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">شماره ثبت سفارش</th><th class="c">مبلغ حواله</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">عملیات</th></tr></thead><tbody>` +
+        archRows.map((x, i) => {
+          if (quickEditIdx === i) {
+            const curVal = x.curr || "EUR";
+            const amtVal = x.amount && !isNaN(x.amount) ? Number(x.amount).toFixed(2) : (x.amount || "");
+            return `<tr style="background:#fffbeb;"><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td>` +
+              `<td class="c"><input id="qeRef" type="text" class="ltr-in" value="${escHtml(x.ref || "")}" placeholder="شماره ثبت سفارش" style="width:120px;padding:4px 6px;font-size:12px;" /></td>` +
+              `<td class="c" style="white-space:nowrap;"><input id="qeAmt" type="text" class="ltr-in" inputmode="decimal" value="${escHtml(amtVal)}" placeholder="0.00" style="width:110px;padding:4px 6px;font-size:12px;" /> ` +
+              `<select id="qeCurr" style="padding:4px;font-size:12px;">${CURR_OPTS.map(c => `<option value="${c}"${c===curVal?" selected":""}>${c}</option>`).join("")}</select></td>` +
+              `<td class="c code-cell">${escHtml(x.code || "—")}</td><td>${escHtml(x.inst)} — ${escHtml(x.grp)}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${escHtml(x.st)}</td>` +
+              `<td class="c" style="white-space:nowrap;"><button class="btn btn-ok btn-sm" onclick="saveQuickEdit(${i})">✓ ذخیره</button> <button class="btn btn-ghost btn-sm" onclick="cancelQuickEdit()">لغو</button></td></tr>`;
+          }
+          return `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${escHtml(x.ref || "—")}</td><td class="c" style="white-space:nowrap;">${x.amount && !isNaN(x.amount) ? `${fmtAmt(x.amount)} ${escHtml(x.curr || "")}` : (x.amount ? `${escHtml(x.amount)} ${escHtml(x.curr || "")}` : "—")}</td><td class="c code-cell">${escHtml(x.code || "—")}</td><td>${escHtml(x.inst)} — ${escHtml(x.grp)}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${escHtml(x.st)}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="restoreArch(${i})" title="بازگردانی به محاسبه‌گر برای اصلاح کامل یا چاپ">↩ ویرایش / چاپ</button> <button class="btn btn-ghost btn-sm" onclick="startQuickEdit(${i})" title="اصلاح سریع شماره ثبت سفارش و مبلغ">✎</button> <button class="btn btn-ghost btn-sm" onclick="delArch(${i})" title="حذف">×</button></td></tr>`;
+        }).join("") +
         `</tbody></table></div>`;
     }
+    window.startQuickEdit = i => { quickEditIdx = i; renderArch(); };
+    window.cancelQuickEdit = () => { quickEditIdx = null; renderArch(); };
+    window.saveQuickEdit = i => {
+      const x = archRows[i]; if (!x) return;
+      const newRef = document.getElementById("qeRef").value.trim();
+      const rawA = toEn(document.getElementById("qeAmt").value).replace(/[,،\s]/g, "");
+      if (rawA && (isNaN(rawA) || +rawA < 0)) { toast("مبلغ باید عدد غیرمنفی باشد"); return; }
+      const newAmt = rawA ? (+rawA).toFixed(2) : "";
+      const newCurr = document.getElementById("qeCurr").value;
+      x.ref = newRef;
+      x.amount = newAmt;
+      x.curr = newAmt ? newCurr : "";
+      x.inputs = { ...(x.inputs || {}), orderNo: newRef, amount: newAmt, curr: newCurr };
+      localStorage.setItem(ARCH_KEY, JSON.stringify(archRows));
+      quickEditIdx = null;
+      renderArch();
+      toast(`ردیف ${toFa(i+1)} اصلاح شد`);
+    };
     window.restoreArch = i => {
       const x = archRows[i]; if (!x) return;
       const inp = x.inputs || {};
@@ -914,13 +1002,26 @@
         document.getElementById("advBox").open = true;
       }
       if (typeof updGrpHint === "function") updGrpHint();
+      setEditArchBanner(i);
       switchTab("calc");
       calculateMain();
       document.getElementById("resultsWrap").scrollIntoView({ behavior: "smooth", block: "start" });
-      toast("پرونده به محاسبه‌گر بازگردانده شد — آماده چاپ A4");
+      toast(`ردیف ${toFa(i+1)} برای اصلاح یا چاپ بازگردانده شد`);
     };
-    window.delArch = i => { archRows.splice(i, 1); localStorage.setItem(ARCH_KEY, JSON.stringify(archRows)); renderArch(); };
-    document.getElementById("btnArchClear").addEventListener("click", () => { archRows = []; localStorage.removeItem(ARCH_KEY); renderArch(); toast("بایگانی پاک شد"); });
+    window.delArch = i => {
+      if (!confirm(`آیا ردیف ${toFa(i+1)} از بایگانی حذف شود؟`)) return;
+      archRows.splice(i, 1);
+      if (editingArchIdx === i) setEditArchBanner(null);
+      else if (editingArchIdx !== null && i < editingArchIdx) setEditArchBanner(editingArchIdx - 1);
+      if (quickEditIdx === i) quickEditIdx = null;
+      localStorage.setItem(ARCH_KEY, JSON.stringify(archRows));
+      renderArch();
+    };
+    document.getElementById("btnArchClear").addEventListener("click", () => {
+      if (archRows.length && !confirm("کل بایگانی محلی پاک شود؟")) return;
+      archRows = []; setEditArchBanner(null); quickEditIdx = null;
+      localStorage.removeItem(ARCH_KEY); renderArch(); toast("بایگانی پاک شد");
+    });
     document.getElementById("btnArchCsv").addEventListener("click", () => {
       const h = ["تاریخ ثبت","شماره ثبت سفارش","مبلغ حواله","نوع ارز","کد تعرفه","ابزار","گروه","تامین","مبنا 3800","نهایی قدیم","نهایی 3800","وضعیت مابه التفاوت"];
       const csv = [h.join(","), ...archRows.map(x => [x.saved, `"${x.ref||""}"`, x.amount && !isNaN(x.amount) ? Number(x.amount).toFixed(2) : (x.amount||""), x.curr||"", x.code||"", `"${x.inst}"`, `"${x.grp}"`, x.tamin||"", x.base, x.oldF||"", x.newF, `"${x.st}"`].join(","))].join("\n");
@@ -1028,9 +1129,10 @@
       out.innerHTML = `
         <div class="card">
           <div class="card-hdr">
-            <h2><span class="sec-dot ok">✓</span>نتیجه تحلیل دقیق پرونده${orderNo ? ` <span class="badge b-blue">ثبت سفارش: ${orderNo}</span>` : ""}${amtNum !== null ? ` <span class="badge b-amber">${fmtAmt(amtNum)} ${curr}</span>` : ""}</h2>
+            <h2><span class="sec-dot ok">✓</span>نتیجه تحلیل دقیق پرونده${orderNo ? ` <span class="badge b-blue">ثبت سفارش: ${escHtml(orderNo)}</span>` : ""}${amtNum !== null ? ` <span class="badge b-amber">${fmtAmt(amtNum)} ${escHtml(curr)}</span>` : ""}</h2>
             <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-ok btn-sm" id="btnSaveArch">ذخیره در بایگانی</button>
+              ${editingArchIdx !== null && archRows[editingArchIdx] ? `<button type="button" class="btn btn-primary btn-sm" id="btnUpdateArch">✓ ذخیره تغییرات در ردیف ${toFa(editingArchIdx+1)}</button>` : ""}
+              <button type="button" class="btn btn-ok btn-sm" id="btnSaveArch">${editingArchIdx !== null ? "ذخیره به‌عنوان ردیف جدید" : "ذخیره در بایگانی"}</button>
               <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">چاپ A4</button>
             </div>
           </div>
@@ -1069,18 +1171,32 @@
           ${notes.length ? `<div class="callout blue"><ul>${notes.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
         </div>`;
       out.style.display = "block";
-      document.getElementById("btnSaveArch").addEventListener("click", () => {
-        const refNo = prompt("شماره پرونده یا ثبت سفارش:", orderNo || "") || orderNo || "";
-        archRows.unshift({ ...lastArchCandidate, ref: refNo });
+      const _saveBtn = document.getElementById("btnSaveArch");
+      const _updBtn = document.getElementById("btnUpdateArch");
+      if (_updBtn) _updBtn.addEventListener("click", () => {
+        if (editingArchIdx === null || !archRows[editingArchIdx]) return;
+        const rIdx = editingArchIdx;
+        const refNo = orderNo || archRows[rIdx].ref || "";
+        archRows[rIdx] = { ...lastArchCandidate, ref: refNo, inputs: { ...lastArchCandidate.inputs, orderNo: refNo } };
         localStorage.setItem(ARCH_KEY, JSON.stringify(archRows));
+        setEditArchBanner(null);
         renderArch();
-        toast("پرونده در بایگانی محلی ذخیره شد");
+        toast(`تغییرات ردیف ${toFa(rIdx+1)} ذخیره شد${amtNum !== null ? ` (${fmtAmt(amtNum)} ${curr})` : ""}`);
+      });
+      _saveBtn.addEventListener("click", () => {
+        const refNo = orderNo ? orderNo : (prompt("شماره پرونده یا ثبت سفارش (اختیاری):", "") || "");
+        archRows.unshift({ ...lastArchCandidate, ref: refNo, inputs: { ...lastArchCandidate.inputs, orderNo: refNo } });
+        localStorage.setItem(ARCH_KEY, JSON.stringify(archRows));
+        setEditArchBanner(null);
+        renderArch();
+        toast(`پرونده در بایگانی ذخیره شد${refNo ? ` — ثبت سفارش ${refNo}` : ""}${amtNum !== null ? ` (${fmtAmt(amtNum)} ${curr})` : ""}`);
       });
     }
     document.getElementById("btnCalc").addEventListener("click", calculateMain);
     document.getElementById("btnReset").addEventListener("click", () => {
       ["inOrderNo","inAmount","inTamin","inIssue","inLastPay","inClear","inBuildDate","inOldDue","quickTariff"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("inUnit").value = "n";
+      setEditArchBanner(null);
       document.getElementById("resultsWrap").style.display = "none"; document.getElementById("calcErr").style.display = "none";
       document.getElementById("quickTariffResult").className = "feedback"; setInstrument("remit");
     });
@@ -1344,6 +1460,133 @@
       [18,"پیوست شماره ۱۷ (جدید)","خارج ۳۸۰۰","— / ۳۳۷","۰۵/۲۵۰۹۸۳","فرم جدید «تأییدیه ثبت خدمت»"]
     ];
     document.getElementById("diff18Body").innerHTML = DIFF_18.map(x => `<tr><td class="c">${toFa(x[0])}</td><td><strong>${x[1]}</strong></td><td class="c"><span class="badge ${x[2].includes("حذف")?"b-red":x[2].includes("خارج")?"b-purple":x[2].includes("عددی")||x[2].includes("جدول")?"b-amber":"b-blue"}">${x[2]}</span></td><td class="c">${x[3]}</td><td class="c">${x[4]}</td><td>${x[5]}</td></tr>`).join("");
+
+    // Per-Part FX Differential (Clauses 8 & 9)
+    const DP_KEY = "tehranimosi_diff_parts_v1";
+    let dpRows = []; try { dpRows = JSON.parse(localStorage.getItem(DP_KEY) || "[]"); } catch {}
+    let dpEditIdx = null;
+    ["dpAmt","dpFee"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("blur", () => {
+        const s = toEn(el.value).replace(/[,،\s]/g, "");
+        if (s && !isNaN(s) && +s >= 0) el.value = (+s).toFixed(2);
+      });
+    });
+    function evalDpRow(x) {
+      const unit = document.getElementById("inUnit").value;
+      const grp = document.getElementById("inGroup").value;
+      const exempt = document.getElementById("inExempt").value;
+      const useWar = document.getElementById("chkWar").checked;
+      const tamin = parseJ(x.tamin), issue = parseJ(x.issue || x.tamin), clr = parseJ(x.clear);
+      const amt = +x.amt || 0, fee = +x.fee || 0, rt = +x.rt || 0, rc = +x.rc || 0;
+      const uDiff = Math.max(0, rc - rt);
+      let status = "", liable = false, cls = "b-slate";
+      if (x.mode === "ex") { status = "معاف (دستی)"; cls = "b-green"; }
+      else if (x.mode === "liab") {
+        if (rc <= rt) { status = "معاف (کاهش/ثبات نرخ)"; cls = "b-green"; }
+        else { status = "مشمول (دستی)"; liable = true; cls = "b-red"; }
+      } else if (exempt === "self_fx" && issue !== null && issue >= D_99_09_18) { status = "معاف (بند ۸-۳)"; cls = "b-green"; }
+      else if (exempt === "facility") { status = "معاف (بند ۸-۹)"; cls = "b-green"; }
+      else if (exempt === "gov") { status = "بررسی معافیت (۸-۶)"; cls = "b-amber"; }
+      else if (exempt === "sanction") { status = "متوقف (بند ۳-۶)"; cls = "b-amber"; }
+      else if (exempt === "fraud") { status = "حکم قضایی (۳-۷)"; cls = "b-amber"; }
+      else if (issue === null || clr === null) { status = "تاریخ نامعتبر"; cls = "b-amber"; }
+      else {
+        const r = getBaseDays(grp, unit, "remit", issue);
+        const a10w = applyAmend5(issue, issue + r.a10, useWar);
+        if (clr <= a10w.finalDue) { status = `معاف (در مهلت پیوست ۱۰)`; cls = "b-green"; }
+        else if (rc <= rt) { status = `معاف (کاهش/ثبات نرخ)`; cls = "b-green"; }
+        else { status = `مشمول (${toFa(clr - a10w.finalDue)} روز تأخیر)`; liable = true; cls = "b-red"; }
+      }
+      const rial = liable ? Math.round((amt + fee) * uDiff) : 0;
+      const due180 = (liable && rial > 0 && clr !== null) ? fmtJEn(clr + 180) : "—";
+      const due187 = (liable && rial > 0 && clr !== null) ? fmtJEn(clr + 187) : "—";
+      return { amt, fee, uDiff, status, liable, cls, rial, due180, due187 };
+    }
+    function renderDp() {
+      const kpi = document.getElementById("dpKpis"), tbl = document.getElementById("dpTable");
+      if (!kpi || !tbl) return;
+      if (!dpRows.length) {
+        kpi.innerHTML = "";
+        tbl.innerHTML = '<div class="hint">هنوز پارتی اضافه نشده است. اطلاعات پارت حواله را بالا وارد کرده و «افزودن پارت به جدول» را بزنید.</div>';
+        return;
+      }
+      let sumFx = 0, sumLiabFx = 0, cntLiab = 0, sumRial = 0;
+      const evaluated = dpRows.map((x, i) => {
+        const ev = evalDpRow(x);
+        sumFx += ev.amt + ev.fee;
+        if (ev.liable && ev.rial > 0) { sumLiabFx += ev.amt + ev.fee; cntLiab++; sumRial += ev.rial; }
+        return { x, ev, i };
+      });
+      kpi.innerHTML = `<div class="grid-4">
+        <div class="kpi"><div class="kl">تعداد پارت</div><div class="kv">${toFa(dpRows.length)} پارت</div><div class="ks">مشمول: ${toFa(cntLiab)}</div></div>
+        <div class="kpi"><div class="kl">جمع ارزی کل (با هزینه)</div><div class="kv ltr-in">${fmtAmt(sumFx)}</div><div class="ks">دو رقم اعشار</div></div>
+        <div class="kpi info"><div class="kl">مبلغ ارزی مشمول</div><div class="kv ltr-in">${fmtAmt(sumLiabFx)}</div><div class="ks">بند ۸-۸ لحاظ شد</div></div>
+        <div class="kpi ${sumRial > 0 ? "danger" : "ok"}"><div class="kl">جمع کل مابه‌التفاوت (ریال)</div><div class="kv ltr-in">${sumRial.toLocaleString("en-US")}</div><div class="ks">واریز تا ۱۸۰ روز از ترخیص</div></div>
+      </div>`;
+      tbl.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">ثبت سفارش / پارت</th><th class="c">تأمین</th><th class="c">ترخیص</th><th class="c">مبلغ حواله</th><th class="c">هزینه (۸-۸)</th><th class="c">نرخ تأمین</th><th class="c">نرخ ترخیص</th><th class="c">وضعیت</th><th class="c">اختلاف واحد</th><th class="c">مابه‌التفاوت (ریال)</th><th class="c">مهلت ۱۸۰</th><th class="c">تعزیرات (+۷)</th><th class="c">عملیات</th></tr></thead><tbody>` +
+        evaluated.map(({ x, ev, i }) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${escHtml(x.ref || "—")}</td><td class="c">${toFa(x.tamin)}</td><td class="c">${toFa(x.clear)}</td><td class="c" style="white-space:nowrap;">${fmtAmt(ev.amt)} ${escHtml(x.curr)}</td><td class="c">${fmtAmt(ev.fee)}</td><td class="c">${(+x.rt).toLocaleString("en-US")}</td><td class="c">${(+x.rc).toLocaleString("en-US")}</td><td class="c"><span class="badge ${ev.cls}">${ev.status}</span></td><td class="c">${ev.uDiff.toLocaleString("en-US")}</td><td class="c"><strong>${ev.rial.toLocaleString("en-US")}</strong></td><td class="c">${toFa(ev.due180)}</td><td class="c">${toFa(ev.due187)}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-ghost btn-sm" onclick="editDp(${i})" title="ویرایش">✎</button> <button class="btn btn-ghost btn-sm" onclick="delDp(${i})" title="حذف">×</button></td></tr>`).join("") +
+        `</tbody></table></div>`;
+    }
+    window.editDp = i => {
+      const x = dpRows[i]; if (!x) return;
+      dpEditIdx = i;
+      document.getElementById("dpRef").value = x.ref || "";
+      document.getElementById("dpTamin").value = x.tamin || "";
+      document.getElementById("dpIssue").value = x.issue || "";
+      document.getElementById("dpClear").value = x.clear || "";
+      document.getElementById("dpAmt").value = (+x.amt).toFixed(2);
+      document.getElementById("dpFee").value = (+x.fee || 0).toFixed(2);
+      document.getElementById("dpCurr").value = x.curr || "EUR";
+      document.getElementById("dpRateT").value = x.rt;
+      document.getElementById("dpRateC").value = x.rc;
+      document.getElementById("dpMode").value = x.mode || "auto";
+      document.getElementById("btnDpAdd").textContent = `✓ ذخیره اصلاح پارت ${toFa(i+1)}`;
+      document.getElementById("dpRef").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    window.delDp = i => {
+      if (!confirm(`پارت ${toFa(i+1)} حذف شود؟`)) return;
+      dpRows.splice(i, 1);
+      if (dpEditIdx === i) { dpEditIdx = null; document.getElementById("btnDpAdd").textContent = "افزودن پارت به جدول"; }
+      localStorage.setItem(DP_KEY, JSON.stringify(dpRows)); renderDp();
+    };
+    document.getElementById("btnDpAdd").addEventListener("click", () => {
+      const err = document.getElementById("dpErr"); err.style.display = "none";
+      const ref = document.getElementById("dpRef").value.trim();
+      const taminS = toEn(document.getElementById("dpTamin").value).trim();
+      const issueS = toEn(document.getElementById("dpIssue").value).trim();
+      const clearS = toEn(document.getElementById("dpClear").value).trim();
+      const amtS = toEn(document.getElementById("dpAmt").value).replace(/[,،\s]/g, "");
+      const feeS = toEn(document.getElementById("dpFee").value).replace(/[,،\s]/g, "") || "0";
+      const rtS = toEn(document.getElementById("dpRateT").value).replace(/[,،\s]/g, "");
+      const rcS = toEn(document.getElementById("dpRateC").value).replace(/[,،\s]/g, "");
+      if (parseJ(taminS) === null || parseJ(clearS) === null || (issueS && parseJ(issueS) === null)) { err.style.display = "block"; err.textContent = "⛔ تاریخ‌های تأمین، صدور و ترخیص را صحیح (YYYY/MM/DD) وارد کنید."; return; }
+      if (!amtS || isNaN(amtS) || +amtS <= 0 || isNaN(feeS) || +feeS < 0 || !rtS || isNaN(rtS) || +rtS < 0 || !rcS || isNaN(rcS) || +rcS < 0) { err.style.display = "block"; err.textContent = "⛔ مبلغ حواله، هزینه و نرخ‌های تأمین/ترخیص را به عدد معتبر وارد کنید."; return; }
+      const rec = { ref, tamin: taminS, issue: issueS, clear: clearS, amt: (+amtS).toFixed(2), fee: (+feeS).toFixed(2), curr: document.getElementById("dpCurr").value, rt: +rtS, rc: +rcS, mode: document.getElementById("dpMode").value };
+      if (dpEditIdx !== null && dpRows[dpEditIdx]) {
+        dpRows[dpEditIdx] = rec; dpEditIdx = null;
+        document.getElementById("btnDpAdd").textContent = "افزودن پارت به جدول";
+        toast("پارت اصلاح شد");
+      } else { dpRows.push(rec); toast("پارت اضافه شد"); }
+      localStorage.setItem(DP_KEY, JSON.stringify(dpRows));
+      ["dpRef","dpAmt","dpFee"].forEach(id => document.getElementById(id).value = "");
+      renderDp();
+    });
+    document.getElementById("btnDpClearAll").addEventListener("click", () => {
+      if (dpRows.length && !confirm("همه پارت‌ها پاک شوند؟")) return;
+      dpRows = []; dpEditIdx = null; document.getElementById("btnDpAdd").textContent = "افزودن پارت به جدول";
+      localStorage.removeItem(DP_KEY); renderDp();
+    });
+    document.getElementById("btnDpCsv").addEventListener("click", () => {
+      if (!dpRows.length) { toast("ابتدا حداقل یک پارت اضافه کنید"); return; }
+      const h = ["ردیف","ثبت سفارش/پارت","تامین","صدور","ترخیص","مبلغ حواله","هزینه 8-8","ارز","نرخ تامین","نرخ ترخیص","وضعیت","اختلاف واحد","مابه التفاوت (ریال)","مهلت 180","تعزیرات +7"];
+      const lines = dpRows.map((x, i) => {
+        const ev = evalDpRow(x);
+        return [i+1, `"${x.ref||""}"`, x.tamin, x.issue||x.tamin, x.clear, (+x.amt).toFixed(2), (+x.fee||0).toFixed(2), x.curr, x.rt, x.rc, `"${ev.status}"`, ev.uDiff, ev.rial, ev.due180, ev.due187].join(",");
+      });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+[h.join(","),...lines].join("\n")], {type:"text/csv;charset=utf-8;"})); a.download = "fx_diff_parts.csv"; a.click();
+    });
+    renderDp();
 
     document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast("شماره شبا کپی شد"))));
   </script>
