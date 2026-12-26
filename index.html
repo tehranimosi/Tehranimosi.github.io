@@ -394,14 +394,14 @@
           <div class="field" id="wrapLastPay">
             <label for="inLastPay">آخرین واریز به حساب ذینفع <span class="opt">(اختیاری — بند ۳-۵)</span></label>
             <input id="inLastPay" type="text" class="ltr-in" maxlength="10" placeholder="خالی = اولین حواله" />
-            <div class="hint">فقط اگر کل ارز همان نوبت ظرف ۳۰ روز تقویمی از تأمین واریز شده باشد.</div>
+            <div class="hint">فقط واریز دومِ <strong>همان نوبت تأمین ارز</strong> (ظرف ۳۰ روز)؛ تأمین ارز جدید را اینجا نزنید!</div>
           </div>
           <div class="field">
             <label for="inUnit">نوع واحد واردکننده</label>
             <select id="inUnit"><option value="p">تولیدی</option><option value="n">غیرتولیدی (تجاری)</option></select>
           </div>
           <div class="field full">
-            <label for="inGroup">نوع کالا / ردیف مقرراتی (غیرطلا — طلا در تب تخصصی جداگانه)</label>
+            <label for="inGroup">نوع کالا / ردیف مقرراتی <span class="opt">(کد تعرفه را فقط در کادر بالا بزنید)</span></label>
             <select id="inGroup">
               <option value="oth">کالاهای اساسی و ضروری و سایر کالاها (مواد اولیه، قطعات، دارو و ...)</option>
               <option value="pref">کالای اساسی با ارز ترجیحی ۴۲,۰۰۰ ریالی و کمتر (پیوست ۱۰: ۹۰ روز)</option>
@@ -466,7 +466,7 @@
         </div>
 
         <div class="samples">
-          <span>نمونه‌های آماده:</span>
+          <span>نمونه‌های آماده (فقط برای تست سریع):</span>
           <button type="button" class="chip" data-sample="p_b1">تولیدی — بند ۱ نامه پنجم</button>
           <button type="button" class="chip" data-sample="p_b3">صدور در بازه جنگ (بند ۳)</button>
           <button type="button" class="chip" data-sample="used">ماشین‌آلات مستعمل (۳-۱)</button>
@@ -488,9 +488,9 @@
           <span class="card-sub">تاریخ‌ها، واحد و پیوست ۹ از تب «محاسبه‌گر هوشمند» خوانده می‌شوند</span>
         </div>
         <div class="callout blue" style="margin-top:0;margin-bottom:11px;">
-          <strong>روش استفاده برای چند کد تعرفه در یک حواله:</strong> تاریخ تأمین، صدور حواله و تنظیمات مشترک را یک بار در تب <strong>محاسبه‌گر هوشمند</strong> وارد کنید، سپس تمام کدهای ۸ رقمی را زیر هم اینجا بچسبانید. بالای جدول خودکار <strong>زودترین (فوری‌ترین) سررسید ۳۸۰۰</strong>، تعداد گذشته/مشمول و هشدار کدهای طلا را نشان می‌دهد.
+          <strong>روش استفاده (پشتیبانی از چند کد تعرفه و چند نوبت تأمین ارز):</strong> هر کد ۸ رقمی را در یک خط بنویسید. اگر نوبت تأمین/صدور یک ردیف با <strong>محاسبه‌گر هوشمند</strong> فرق دارد، تاریخ‌ها را با ویرگول جلوی کد بزنید: <code>84212120, 1405/09/19, 1405/09/19</code>. معافیت‌های <code>بند ۸-۳/۸-۹/۸-۶/۳-۶/۳-۷</code> هم خودکار روی ستون مابه‌التفاوت اعمال می‌شوند.
         </div>
-        <textarea id="batchInput" rows="6" class="ltr-in" style="text-align:right;" placeholder="84131900&#10;84192090&#10;84212120&#10;84051000&#10;71081200"></textarea>
+        <textarea id="batchInput" rows="6" class="ltr-in" style="text-align:right;" placeholder="84131900&#10;84192090, 1405/09/19, 1405/09/19&#10;84212120, 1404/12/01, 1404/12/20&#10;84051000&#10;71081200"></textarea>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="btnBatchRun">اجرای محاسبه گروهی</button>
           <button type="button" class="btn btn-ok" id="btnBatchCsv" style="display:none;">دانلود اکسل (CSV)</button>
@@ -855,10 +855,38 @@
     function renderArch() {
       const w = document.getElementById("archWrap");
       if (!archRows.length) { w.innerHTML = '<div class="hint">هنوز پرونده‌ای ذخیره نشده است. پس از محاسبه در تب «محاسبه‌گر هوشمند» دکمه «ذخیره در بایگانی» را بزنید.</div>'; return; }
-      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">شماره پرونده</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">حذف</th></tr></thead><tbody>` +
-        archRows.map((x, i) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${x.ref || "—"}</td><td class="c code-cell">${x.code || "—"}</td><td>${x.inst} — ${x.grp}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${x.st}</td><td class="c"><button class="btn btn-ghost btn-sm" onclick="delArch(${i})">×</button></td></tr>`).join("") +
+      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">شماره پرونده</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">عملیات</th></tr></thead><tbody>` +
+        archRows.map((x, i) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${x.ref || "—"}</td><td class="c code-cell">${x.code || "—"}</td><td>${x.inst} — ${x.grp}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${x.st}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="restoreArch(${i})" title="بازگردانی به محاسبه‌گر و چاپ">↩ بازگردانی</button> <button class="btn btn-ghost btn-sm" onclick="delArch(${i})" title="حذف">×</button></td></tr>`).join("") +
         `</tbody></table></div>`;
     }
+    window.restoreArch = i => {
+      const x = archRows[i]; if (!x) return;
+      const inp = x.inputs || {};
+      const inst = inp.inst || (x.inst === "اعتبار اسنادی" ? "lc" : x.inst === "برات اسنادی" ? "coll" : "remit");
+      if (typeof setInstrument === "function") setInstrument(inst);
+      document.getElementById("quickTariff").value = inp.code !== undefined ? inp.code : (x.code || "");
+      if (inp.att9 && document.getElementById("inAtt9")) { document.getElementById("inAtt9").value = inp.att9; document.getElementById("inAtt9").dispatchEvent(new Event("change")); }
+      document.getElementById("inTamin").value = inp.tamin !== undefined ? inp.tamin : (x.tamin || "");
+      document.getElementById("inIssue").value = inp.issue !== undefined ? inp.issue : (x.base || "");
+      document.getElementById("inLastPay").value = inp.lp || "";
+      document.getElementById("inClear").value = inp.clr || "";
+      document.getElementById("inBuildDate").value = inp.bd || "";
+      document.getElementById("inOldDue").value = inp.od || "";
+      if (inp.unit) document.getElementById("inUnit").value = inp.unit;
+      if (inp.grp) document.getElementById("inGroup").value = inp.grp;
+      if (inp.cust !== undefined) document.getElementById("inCust").value = String(inp.cust);
+      if (inp.exempt) document.getElementById("inExempt").value = inp.exempt;
+      if (inp.useWar !== undefined) document.getElementById("chkWar").checked = !!inp.useWar;
+      if (inp.useTpo !== undefined) document.getElementById("chkTpo").checked = !!inp.useTpo;
+      if (inp.clr || inp.bd || inp.od || (inp.cust && +inp.cust > 0) || (inp.exempt && inp.exempt !== "none") || inp.useTpo) {
+        document.getElementById("advBox").open = true;
+      }
+      if (typeof updGrpHint === "function") updGrpHint();
+      switchTab("calc");
+      calculateMain();
+      document.getElementById("resultsWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+      toast("پرونده به محاسبه‌گر بازگردانده شد — آماده چاپ A4");
+    };
     window.delArch = i => { archRows.splice(i, 1); localStorage.setItem(ARCH_KEY, JSON.stringify(archRows)); renderArch(); };
     document.getElementById("btnArchClear").addEventListener("click", () => { archRows = []; localStorage.removeItem(ARCH_KEY); renderArch(); toast("بایگانی پاک شد"); });
     document.getElementById("btnArchCsv").addEventListener("click", () => {
@@ -941,7 +969,19 @@
         saved: fmtJEn(TODAY), code: toEn(document.getElementById("quickTariff").value).replace(/\D/g,""),
         inst: rem ? "حواله ارزی" : (INSTRUMENT === "lc" ? "اعتبار اسنادی" : "برات اسنادی"),
         grp: GROUP_LABELS[grp], tamin: rem ? fmtJEn(tamin) : "", base: fmtJEn(baseDay),
-        oldF: rem ? fmtJEn(oldW.finalDue) : "", newF: fmtJEn(newFinal), st: rem ? a10St : newRem.text
+        oldF: rem ? fmtJEn(oldW.finalDue) : "", newF: fmtJEn(newFinal), st: rem ? a10St : newRem.text,
+        inputs: {
+          inst: INSTRUMENT,
+          code: toEn(document.getElementById("quickTariff").value).replace(/\D/g,""),
+          att9: document.getElementById("inAtt9") ? document.getElementById("inAtt9").value : "",
+          tamin: rem ? fmtJEn(tamin) : "",
+          issue: fmtJEn(issue),
+          lp: lpS ? fmtJEn(lp) : "",
+          clr: clS ? fmtJEn(clr) : "",
+          bd: bdS ? fmtJEn(bd) : "",
+          od: odS ? fmtJEn(odM) : "",
+          unit, grp, cust: custAdd, exempt, useWar, useTpo
+        }
       };
 
       const tlStart = oldBase, tlMax = Math.max(oldW.finalDue, newFinal, a10W ? a10W.finalDue : 0, clr || 0, TODAY) - tlStart + 10;
@@ -1026,54 +1066,88 @@
     // Batch Multi-Tariff (with top KPIs + Gold redirect!)
     let lastBatch = [];
     document.getElementById("btnBatchSample").addEventListener("click", () => {
-      document.getElementById("batchInput").value = "84131900\n84192090\n84212120\n84051000\n71081200";
+      document.getElementById("batchInput").value = "84131900\n84192090, 1405/09/19, 1405/09/19\n84212120, 1404/12/01, 1404/12/20\n84051000\n71081200";
       if (!document.getElementById("inTamin").value.trim()) { document.getElementById("inTamin").value = "1404/05/19"; document.getElementById("inIssue").value = "1404/05/19"; }
     });
     document.getElementById("btnBatchRun").addEventListener("click", () => {
       const err = document.getElementById("batchErr"), out = document.getElementById("batchOut"), kp = document.getElementById("batchKpis");
       err.style.display = "none";
-      const tamin = parseJ(document.getElementById("inTamin").value), issue = parseJ(document.getElementById("inIssue").value);
-      if ((INSTRUMENT === "remit" && tamin === null) || issue === null) { err.style.display = "block"; err.textContent = "ابتدا تاریخ‌ها را در تب «محاسبه‌گر هوشمند» وارد کنید."; return; }
-      const codes = [...new Set(toEn(document.getElementById("batchInput").value).match(/\d{8}/g) || [])];
-      if (!codes.length) { err.style.display = "block"; err.textContent = "هیچ کد تعرفه ۸ رقمی پیدا نشد."; return; }
+      const defTamin = parseJ(document.getElementById("inTamin").value), defIssue = parseJ(document.getElementById("inIssue").value);
+      const rawLines = toEn(document.getElementById("batchInput").value).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const items = [];
+      const seen = new Set();
+      for (const line of rawLines) {
+        const parts = line.split(/[,،;\t]+/).map(p => p.trim()).filter(Boolean);
+        const mCode = parts[0] && parts[0].match(/\d{8}/);
+        if (!mCode) continue;
+        const code = mCode[0];
+        const rowTaminS = parts[1] || "";
+        const rowIssueS = parts[2] || "";
+        const key = `${code}|${rowTaminS}|${rowIssueS}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        items.push({ code, rowTaminS, rowIssueS });
+      }
+      if (!items.length) { err.style.display = "block"; err.textContent = "هیچ کد تعرفه ۸ رقمی پیدا نشد."; return; }
       const unit = document.getElementById("inUnit").value, fbGrp = document.getElementById("inGroup").value;
       const cust = +document.getElementById("inCust").value || 0, useWar = document.getElementById("chkWar").checked;
+      const exempt = document.getElementById("inExempt").value;
       const lp = INSTRUMENT === "remit" && document.getElementById("inLastPay").value.trim() ? parseJ(document.getElementById("inLastPay").value) : null;
-      const base = (INSTRUMENT === "remit" && lp !== null && lp >= tamin && lp <= tamin + 30) ? lp : issue;
+      const defBase = (INSTRUMENT === "remit" && lp !== null && defTamin !== null && lp >= defTamin && lp <= defTamin + 30) ? lp : defIssue;
       const clr = document.getElementById("inClear").value.trim() ? parseJ(document.getElementById("inClear").value) : null;
       const ref = clr !== null ? clr : TODAY;
 
       let c11 = 0, c12 = 0, cb = 0, cg = 0, cExp = 0, earliest = Infinity;
-      lastBatch = codes.map(code => {
-        if (isGoldCode(code)) { cg++; return { code, note: "★ طلا (شیت مجزا)", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "شیت واردات طلا", cls: "warn", a10F: "—", diff: "شیت واردات طلا" }; }
+      const missingDef = items.some(it => !it.rowTaminS && ((INSTRUMENT === "remit" && defTamin === null) || defIssue === null));
+      if (missingDef) { err.style.display = "block"; err.textContent = "ابتدا تاریخ‌های پیش‌فرض را در تب «محاسبه‌گر هوشمند» وارد کنید (یا برای هر ردیف تاریخ اختصاصی بنویسید)."; return; }
+      lastBatch = items.map(({ code, rowTaminS, rowIssueS }) => {
+        if (isGoldCode(code)) { cg++; return { code, note: "★ طلا (شیت مجزا)", tamin: "—", issue: "—", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "شیت واردات طلا", cls: "warn", a10F: "—", diff: "شیت واردات طلا" }; }
+        const rTamin = rowTaminS ? parseJ(rowTaminS) : defTamin;
+        const rIssue = rowIssueS ? parseJ(rowIssueS) : (rowTaminS ? rTamin : defIssue);
+        const rBase = rowIssueS ? rIssue : (rowTaminS ? rTamin : defBase);
+        const rOldRef = rowIssueS ? rIssue : (rowTaminS ? rTamin : defIssue);
+        if ((INSTRUMENT === "remit" && rTamin === null) || rBase === null) {
+          return { code, note: "تاریخ نامعتبر", tamin: rowTaminS || "—", issue: rowIssueS || "—", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "خطای تاریخ", cls: "danger", a10F: "—", diff: "—" };
+        }
         const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
         let g = fbGrp, note = GROUP_LABELS[fbGrp];
         if (r11 && r12) { cb++; g = "l352"; note = "مشترک ۱۱ و ۱۲"; }
         else if (r11) { c11++; g = "l352"; note = "پیوست ۱۱ (۳۵۲)"; }
-        else if (r12) { c12++; g = "l74"; note = unit === "n" ? "پیوست ۱۲ (نیازمند تولیدی!)" : "پیوست ۱۲ (۷۴)"; }
-        const r = getBaseDays(g, unit, INSTRUMENT, base);
-        const ow = applyAmend5(issue, (INSTRUMENT === "remit" ? tamin : issue) + r.oldTot, useWar);
-        const nw = applyAmend5(base, base + r.new3800, useWar), nf = nw.finalDue + cust;
+        else if (r12) { c12++; g = "l74"; note = unit === "n" ? "پیوست ۱۲ (فقط تولیدی!)" : "پیوست ۱۲ (۷۴)"; }
+        if ((g === "l74" || g === "temp") && unit === "n") {
+          return { code, note, tamin: INSTRUMENT === "remit" ? fmtJEn(rTamin) : "—", issue: fmtJEn(rBase), oldF: "غیرمجاز", newF: "غیرمجاز", clause: "—", ext: 0, rem: "فقط تولیدی", cls: "danger", a10F: "غیرمجاز", diff: "—" };
+        }
+        const r = getBaseDays(g, unit, INSTRUMENT, rBase);
+        const ow = applyAmend5(rOldRef, (INSTRUMENT === "remit" ? rTamin : rBase) + r.oldTot, useWar);
+        const nw = applyAmend5(rBase, rBase + r.new3800, useWar), nf = nw.finalDue + cust;
         if (nf < earliest) earliest = nf;
-        const a10w = INSTRUMENT === "remit" ? applyAmend5(base, base + r.a10, useWar) : null;
+        const a10w = INSTRUMENT === "remit" ? applyAmend5(rBase, rBase + r.a10, useWar) : null;
         const rb = remBadge(nf, ref); if (rb.cls === "danger") cExp++;
-        const ds = clr !== null && a10w ? (clr > a10w.finalDue ? `مشمول (${toFa(clr-a10w.finalDue)} روز)` : "معاف") : (a10w ? (TODAY > a10w.finalDue ? "گذشته" : "در مهلت") : "—");
-        return { code, note, oldF: fmtJEn(ow.finalDue), newF: fmtJEn(nf), clause: nw.clause, ext: nw.ext, rem: rb.text, cls: rb.cls, a10F: a10w ? fmtJEn(a10w.finalDue) : "—", diff: ds };
+        let ds = "—";
+        if (a10w) {
+          if (exempt === "self_fx" && rBase >= D_99_09_18) ds = "معاف (بند ۸-۳)";
+          else if (exempt === "facility") ds = "معاف (بند ۸-۹)";
+          else if (exempt === "gov") ds = "بررسی معافیت (۸-۶)";
+          else if (exempt === "sanction") ds = "متوقف (بند ۳-۶)";
+          else if (exempt === "fraud") ds = "حکم قضایی (۳-۷)";
+          else ds = clr !== null ? (clr > a10w.finalDue ? `مشمول (${toFa(clr-a10w.finalDue)} روز)` : "معاف") : (TODAY > a10w.finalDue ? "گذشته" : "در مهلت");
+        }
+        return { code, note, tamin: INSTRUMENT === "remit" ? fmtJEn(rTamin) : "—", issue: fmtJEn(rBase), oldF: fmtJEn(ow.finalDue), newF: fmtJEn(nf), clause: nw.clause, ext: nw.ext, rem: rb.text, cls: rb.cls, a10F: a10w ? fmtJEn(a10w.finalDue) : "—", diff: ds };
       });
       kp.innerHTML = `<div class="grid-4">
-        <div class="kpi"><div class="kl">تعداد کدها</div><div class="kv">${toFa(codes.length)} کد</div><div class="ks">۱۱: ${toFa(c11)} | ۱۲: ${toFa(c12)} | مشترک: ${toFa(cb)}</div></div>
-        <div class="kpi info"><div class="kl">زودترین سررسید ۳۸۰۰</div><div class="kv">${earliest < Infinity ? fmtJ(earliest) : "—"}</div><div class="ks">فوری‌ترین کد در همین حواله</div></div>
-        <div class="kpi ${cExp > 0 ? "danger" : "ok"}"><div class="kl">کدهای گذشته</div><div class="kv">${toFa(cExp)} کد</div><div class="ks">نسبت به ${clr !== null ? "ترخیص" : "امروز"}</div></div>
+        <div class="kpi"><div class="kl">تعداد ردیف‌ها</div><div class="kv">${toFa(items.length)} ردیف</div><div class="ks">۱۱: ${toFa(c11)} | ۱۲: ${toFa(c12)} | مشترک: ${toFa(cb)}</div></div>
+        <div class="kpi info"><div class="kl">زودترین سررسید ۳۸۰۰</div><div class="kv">${earliest < Infinity ? fmtJ(earliest) : "—"}</div><div class="ks">فوری‌ترین کد / نوبت</div></div>
+        <div class="kpi ${cExp > 0 ? "danger" : "ok"}"><div class="kl">ردیف‌های گذشته</div><div class="kv">${toFa(cExp)} ردیف</div><div class="ks">نسبت به ${clr !== null ? "ترخیص" : "امروز"}</div></div>
         <div class="kpi ${cg > 0 ? "warn" : ""}"><div class="kl">کدهای طلا/نقره/پلاتین</div><div class="kv">${toFa(cg)} کد</div><div class="ks">${cg > 0 ? '<button class="btn btn-gold btn-sm" onclick="switchTab(\'gold\')">رفتن به شیت طلا</button>' : "ندارد"}</div></div>
       </div>`;
-      out.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">کد</th><th>گروه</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th class="c">بند ۵</th><th class="c">وضعیت</th><th class="c">پیوست ۱۰</th><th class="c">مابه‌التفاوت</th></tr></thead><tbody>` +
-        lastBatch.map(x => `<tr><td class="c code-cell">${x.code}</td><td>${x.note}</td><td class="c">${toFa(x.oldF)}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td class="c">${x.clause} ${x.ext?`(${toFa(x.ext)})`:""}</td><td class="c"><span class="badge ${x.cls==="ok"?"b-green":x.cls==="warn"?"b-amber":"b-red"}">${x.rem}</span></td><td class="c">${toFa(x.a10F)}</td><td class="c">${x.diff}</td></tr>`).join("") + `</tbody></table></div>`;
+      out.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">کد</th><th>گروه</th><th class="c">تأمین / مبنا</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th class="c">بند ۵</th><th class="c">وضعیت</th><th class="c">پیوست ۱۰</th><th class="c">مابه‌التفاوت</th></tr></thead><tbody>` +
+        lastBatch.map(x => `<tr><td class="c code-cell">${x.code}</td><td>${x.note}</td><td class="c" style="white-space:nowrap;">${toFa(x.tamin)}<br><small style="color:var(--muted);">${toFa(x.issue)}</small></td><td class="c">${toFa(x.oldF)}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td class="c">${x.clause} ${x.ext?`(${toFa(x.ext)})`:""}</td><td class="c"><span class="badge ${x.cls==="ok"?"b-green":x.cls==="warn"?"b-amber":"b-red"}">${x.rem}</span></td><td class="c">${toFa(x.a10F)}</td><td class="c">${x.diff}</td></tr>`).join("") + `</tbody></table></div>`;
       document.getElementById("btnBatchCsv").style.display = ""; document.getElementById("btnBatchPrint").style.display = "";
     });
     document.getElementById("btnBatchPrint").addEventListener("click", () => window.print());
     document.getElementById("btnBatchCsv").addEventListener("click", () => {
-      const h = ["کد تعرفه","گروه","قدیم","3800","بند 5","تمدید","وضعیت","پیوست 10","مابه التفاوت"];
-      const csv = [h.join(","), ...lastBatch.map(x => [x.code,`"${x.note}"`,x.oldF,x.newF,`"${x.clause}"`,x.ext,`"${x.rem}"`,x.a10F,`"${x.diff}"`].join(","))].join("\n");
+      const h = ["کد تعرفه","گروه","تامین","مبنا 3800","قدیم","3800","بند 5","تمدید","وضعیت","پیوست 10","مابه التفاوت"];
+      const csv = [h.join(","), ...lastBatch.map(x => [x.code,`"${x.note}"`,x.tamin,x.issue,x.oldF,x.newF,`"${x.clause}"`,x.ext,`"${x.rem}"`,x.a10F,`"${x.diff}"`].join(","))].join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"})); a.download = "batch_tariffs_3800.csv"; a.click();
     });
 
