@@ -36,6 +36,7 @@ Public Sub SaveToArchiveFull()
     wa.Cells(nr, 17).Value = ws.Range("B16").Text
     wa.Cells(nr, 18).Value = ws.Range("B19").Text
     wa.Cells(nr, 19).Value = ws.Range("E6").Value
+    wa.Cells(nr, 19).NumberFormat = "#,##0.00"
     wa.Cells(nr, 20).Value = ws.Range("F6").Text
     MsgBox "پرونده با تمام فیلدها در ردیف " & (nr - 2) & " ذخیره شد.", vbInformation, "بایگانی کامل"
 End Sub
@@ -68,7 +69,10 @@ Public Sub RestoreFromArchive()
     If wa.Cells(r, 16).Text <> "" Then ws.Range("E14").Value = wa.Cells(r, 16).Text
     If wa.Cells(r, 17).Text <> "" Then ws.Range("B16").Value = wa.Cells(r, 17).Text
     If wa.Cells(r, 18).Text <> "" Then ws.Range("B19").Value = wa.Cells(r, 18).Text
-    If wa.Cells(r, 19).Value <> "" Then ws.Range("E6").Value = wa.Cells(r, 19).Value
+    If wa.Cells(r, 19).Value <> "" Then
+        ws.Range("E6").Value = wa.Cells(r, 19).Value
+        ws.Range("E6").NumberFormat = "#,##0.00"
+    End If
     If wa.Cells(r, 20).Text <> "" Then ws.Range("F6").Value = wa.Cells(r, 20).Text
     ws.Activate
     ws.Calculate
