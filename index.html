@@ -381,6 +381,27 @@
         </div>
 
         <div class="grid-2">
+          <div class="field">
+            <label for="inOrderNo">شماره ثبت سفارش <span class="opt">(اختیاری — برای چاپ و بایگانی)</span></label>
+            <input id="inOrderNo" type="text" class="ltr-in" placeholder="مثلاً 45678901" />
+          </div>
+          <div class="field">
+            <label for="inAmount">مبلغ و ارز حواله <span class="opt">(اختیاری — کنترل سقف بند ۲)</span></label>
+            <div style="display:flex;gap:6px;">
+              <input id="inAmount" type="text" class="ltr-in" inputmode="decimal" placeholder="مثلاً 250000" style="flex:1;min-width:0;" />
+              <select id="inCurr" style="width:94px;flex:0 0 94px;">
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+                <option value="AED">AED</option>
+                <option value="CNY">CNY</option>
+                <option value="TRY">TRY</option>
+                <option value="RUB">RUB</option>
+                <option value="IQD">IQD</option>
+                <option value="OMR">OMR</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+          </div>
           <div class="field" id="wrapTamin">
             <label for="inTamin">تاریخ تأمین ارز <span class="req">*</span></label>
             <input id="inTamin" type="text" class="ltr-in" maxlength="10" placeholder="1404/05/19" />
@@ -855,8 +876,8 @@
     function renderArch() {
       const w = document.getElementById("archWrap");
       if (!archRows.length) { w.innerHTML = '<div class="hint">هنوز پرونده‌ای ذخیره نشده است. پس از محاسبه در تب «محاسبه‌گر هوشمند» دکمه «ذخیره در بایگانی» را بزنید.</div>'; return; }
-      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">شماره پرونده</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">عملیات</th></tr></thead><tbody>` +
-        archRows.map((x, i) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${x.ref || "—"}</td><td class="c code-cell">${x.code || "—"}</td><td>${x.inst} — ${x.grp}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${x.st}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="restoreArch(${i})" title="بازگردانی به محاسبه‌گر و چاپ">↩ بازگردانی</button> <button class="btn btn-ghost btn-sm" onclick="delArch(${i})" title="حذف">×</button></td></tr>`).join("") +
+      w.innerHTML = `<div class="tbl-wrap"><table><thead><tr><th class="c">#</th><th class="c">تاریخ ثبت</th><th class="c">ثبت سفارش</th><th class="c">مبلغ</th><th class="c">کد</th><th>ابزار / گروه</th><th class="c">تأمین</th><th class="c">مبنا ۳۸۰۰</th><th class="c">قدیم</th><th class="c">۳۸۰۰</th><th>نتیجه مابه‌التفاوت</th><th class="c">عملیات</th></tr></thead><tbody>` +
+        archRows.map((x, i) => `<tr><td class="c">${toFa(i+1)}</td><td class="c">${toFa(x.saved)}</td><td class="c">${x.ref || "—"}</td><td class="c" style="white-space:nowrap;">${x.amount ? `${Number(x.amount).toLocaleString("en-US")} ${x.curr || ""}` : "—"}</td><td class="c code-cell">${x.code || "—"}</td><td>${x.inst} — ${x.grp}</td><td class="c">${toFa(x.tamin || "—")}</td><td class="c">${toFa(x.base)}</td><td class="c">${toFa(x.oldF || "—")}</td><td class="c"><strong>${toFa(x.newF)}</strong></td><td>${x.st}</td><td class="c" style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="restoreArch(${i})" title="بازگردانی به محاسبه‌گر و چاپ">↩ بازگردانی</button> <button class="btn btn-ghost btn-sm" onclick="delArch(${i})" title="حذف">×</button></td></tr>`).join("") +
         `</tbody></table></div>`;
     }
     window.restoreArch = i => {
@@ -865,6 +886,9 @@
       const inst = inp.inst || (x.inst === "اعتبار اسنادی" ? "lc" : x.inst === "برات اسنادی" ? "coll" : "remit");
       if (typeof setInstrument === "function") setInstrument(inst);
       document.getElementById("quickTariff").value = inp.code !== undefined ? inp.code : (x.code || "");
+      document.getElementById("inOrderNo").value = inp.orderNo !== undefined ? inp.orderNo : (x.ref || "");
+      document.getElementById("inAmount").value = inp.amount !== undefined ? inp.amount : (x.amount || "");
+      if (inp.curr || x.curr) document.getElementById("inCurr").value = inp.curr || x.curr;
       if (inp.att9 && document.getElementById("inAtt9")) { document.getElementById("inAtt9").value = inp.att9; document.getElementById("inAtt9").dispatchEvent(new Event("change")); }
       document.getElementById("inTamin").value = inp.tamin !== undefined ? inp.tamin : (x.tamin || "");
       document.getElementById("inIssue").value = inp.issue !== undefined ? inp.issue : (x.base || "");
@@ -890,8 +914,8 @@
     window.delArch = i => { archRows.splice(i, 1); localStorage.setItem(ARCH_KEY, JSON.stringify(archRows)); renderArch(); };
     document.getElementById("btnArchClear").addEventListener("click", () => { archRows = []; localStorage.removeItem(ARCH_KEY); renderArch(); toast("بایگانی پاک شد"); });
     document.getElementById("btnArchCsv").addEventListener("click", () => {
-      const h = ["تاریخ ثبت","شماره پرونده","کد تعرفه","ابزار","گروه","تامین","مبنا 3800","نهایی قدیم","نهایی 3800","وضعیت مابه التفاوت"];
-      const csv = [h.join(","), ...archRows.map(x => [x.saved, `"${x.ref||""}"`, x.code||"", `"${x.inst}"`, `"${x.grp}"`, x.tamin||"", x.base, x.oldF||"", x.newF, `"${x.st}"`].join(","))].join("\n");
+      const h = ["تاریخ ثبت","شماره ثبت سفارش","مبلغ حواله","نوع ارز","کد تعرفه","ابزار","گروه","تامین","مبنا 3800","نهایی قدیم","نهایی 3800","وضعیت مابه التفاوت"];
+      const csv = [h.join(","), ...archRows.map(x => [x.saved, `"${x.ref||""}"`, x.amount||"", x.curr||"", x.code||"", `"${x.inst}"`, `"${x.grp}"`, x.tamin||"", x.base, x.oldF||"", x.newF, `"${x.st}"`].join(","))].join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff"+csv], {type:"text/csv;charset=utf-8;"})); a.download = "archive_mohlat_3800.csv"; a.click();
     });
     renderArch();
@@ -912,6 +936,10 @@
       if ((lpS && lp === null) || (clS && clr === null) || (bdS && bd === null) || (odS && odM === null)) { err.style.display = "block"; err.textContent = "⛔ یکی از تاریخ‌های اختیاری نامعتبر است."; return; }
 
       const unit = document.getElementById("inUnit").value, grp = document.getElementById("inGroup").value;
+      const orderNo = document.getElementById("inOrderNo").value.trim();
+      const rawAmt = toEn(document.getElementById("inAmount").value).replace(/[,،\s]/g, "");
+      const amtNum = rawAmt && !isNaN(rawAmt) ? +rawAmt : null;
+      const curr = document.getElementById("inCurr").value;
       const custAdd = +document.getElementById("inCust").value || 0, exempt = document.getElementById("inExempt").value;
       const useWar = document.getElementById("chkWar").checked, useTpo = document.getElementById("chkTpo").checked;
       let baseDay = issue, trWarn = "";
@@ -964,15 +992,17 @@
       if (exempt === "ets285") notes.push(`<strong>بخشنامه ۳۷۷۰:</strong> نرخ ۲۸۵ هزار ریال بعد از ۱۴۰۱/۱۲/۱۴ قابل تمدید در کمیته نیست.`);
       if (grp === "l74" && unit === "n") notes.push(`<strong>تضاد:</strong> پیوست ۱۲ (۷۴ ردیف) مخصوص واحدهای تولیدی است!`);
       if (useWar && newW.ext > 0) notes.push(`<strong>بند ۴ نامه پنجم مقاوم‌سازی:</strong> طی مهلت تمدیدشده، اخذ مابه‌التفاوت و پیگیری ایفای تعهد موضوعیت ندارد.`);
+      if (rem && curr === "EUR" && amtNum !== null && amtNum > 0 && ((unit === "p" && amtNum > 10000000) || (unit !== "p" && amtNum > 5000000))) notes.push(`<strong>سقف حواله ارزی (بند ۲ قسمت د):</strong> مبلغ واردشده بیش از سقف ${unit === "p" ? "۱۰ میلیون یورو (تولیدی)" : "۵ میلیون یورو (غیرتولیدی)"} بابت هر ثبت سفارش است (مگر کالاهای اساسی تبصره ۱ یا تسهیلات ارزی تبصره ۵).`);
 
       lastArchCandidate = {
         saved: fmtJEn(TODAY), code: toEn(document.getElementById("quickTariff").value).replace(/\D/g,""),
         inst: rem ? "حواله ارزی" : (INSTRUMENT === "lc" ? "اعتبار اسنادی" : "برات اسنادی"),
         grp: GROUP_LABELS[grp], tamin: rem ? fmtJEn(tamin) : "", base: fmtJEn(baseDay),
-        oldF: rem ? fmtJEn(oldW.finalDue) : "", newF: fmtJEn(newFinal), st: rem ? a10St : newRem.text,
+        ref: orderNo, amount: amtNum !== null ? String(amtNum) : "", curr: amtNum !== null ? curr : "", oldF: rem ? fmtJEn(oldW.finalDue) : "", newF: fmtJEn(newFinal), st: rem ? a10St : newRem.text,
         inputs: {
           inst: INSTRUMENT,
           code: toEn(document.getElementById("quickTariff").value).replace(/\D/g,""),
+          orderNo, amount: rawAmt, curr,
           att9: document.getElementById("inAtt9") ? document.getElementById("inAtt9").value : "",
           tamin: rem ? fmtJEn(tamin) : "",
           issue: fmtJEn(issue),
@@ -990,7 +1020,7 @@
       out.innerHTML = `
         <div class="card">
           <div class="card-hdr">
-            <h2><span class="sec-dot ok">✓</span>نتیجه تحلیل دقیق پرونده</h2>
+            <h2><span class="sec-dot ok">✓</span>نتیجه تحلیل دقیق پرونده${orderNo ? ` <span class="badge b-blue">ثبت سفارش: ${orderNo}</span>` : ""}${amtNum !== null ? ` <span class="badge b-amber">${amtNum.toLocaleString("en-US")} ${curr}</span>` : ""}</h2>
             <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-ok btn-sm" id="btnSaveArch">ذخیره در بایگانی</button>
               <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">چاپ A4</button>
@@ -1032,7 +1062,7 @@
         </div>`;
       out.style.display = "block";
       document.getElementById("btnSaveArch").addEventListener("click", () => {
-        const refNo = prompt("شماره پرونده یا ثبت سفارش (اختیاری):", "") || "";
+        const refNo = prompt("شماره پرونده یا ثبت سفارش:", orderNo || "") || orderNo || "";
         archRows.unshift({ ...lastArchCandidate, ref: refNo });
         localStorage.setItem(ARCH_KEY, JSON.stringify(archRows));
         renderArch();
@@ -1041,7 +1071,7 @@
     }
     document.getElementById("btnCalc").addEventListener("click", calculateMain);
     document.getElementById("btnReset").addEventListener("click", () => {
-      ["inTamin","inIssue","inLastPay","inClear","inBuildDate","inOldDue","quickTariff"].forEach(id => document.getElementById(id).value = "");
+      ["inOrderNo","inAmount","inTamin","inIssue","inLastPay","inClear","inBuildDate","inOldDue","quickTariff"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("resultsWrap").style.display = "none"; document.getElementById("calcErr").style.display = "none";
       document.getElementById("quickTariffResult").className = "feedback"; setInstrument("remit");
     });

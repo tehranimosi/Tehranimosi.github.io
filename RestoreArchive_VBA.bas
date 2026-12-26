@@ -1,9 +1,8 @@
 Attribute VB_Name = "ArchiveUpgrade"
 Option Explicit
 
-' راهنما: در اکسل ویندوز Alt+F11 بزنید، روی Module1 کلیک کنید،
-' SaveToArchive قبلی را با SaveToArchiveFull جایگزین کنید (یا این ماژول را Import کنید)
-' تا ستون‌های M:R خودکار ذخیره شوند و RestoreFromArchive پرونده را به «محاسبه‌گر» برگرداند.
+' راهنما: در اکسل ویندوز Alt+F11 بزنید، روی Module1 کلیک کنید یا این ماژول را Import کنید
+' تا شماره ثبت سفارش (B6)، مبلغ حواله (E6)، نوع ارز (F6) و ستون‌های M:T کامل ذخیره و بازیابی شوند.
 
 Public Sub SaveToArchiveFull()
     Dim ws As Worksheet, wa As Worksheet
@@ -11,7 +10,10 @@ Public Sub SaveToArchiveFull()
     Dim refNo As String
     Set ws = ThisWorkbook.Worksheets(1)
     Set wa = ThisWorkbook.Worksheets(8)
-    refNo = InputBox("شماره پرونده / ثبت سفارش:", "ذخیره کامل در بایگانی", "")
+    refNo = Trim(ws.Range("B6").Text)
+    If refNo = "" Then
+        refNo = InputBox("شماره پرونده / ثبت سفارش:", "ذخیره کامل در بایگانی", "")
+    End If
     nr = wa.Cells(wa.Rows.Count, 1).End(xlUp).Row + 1
     If nr < 3 Then nr = 3
     wa.Cells(nr, 1).Value = nr - 2
@@ -26,13 +28,15 @@ Public Sub SaveToArchiveFull()
     wa.Cells(nr, 10).Value = ws.Range("B31").Text
     wa.Cells(nr, 11).Value = ws.Range("E31").Text
     wa.Cells(nr, 12).Value = ws.Range("B38").Text
-    ' فیلدهای تکمیلی M:R
+    ' فیلدهای تکمیلی M:T
     wa.Cells(nr, 13).Value = ws.Range("B14").Text
     wa.Cells(nr, 14).Value = ws.Range("B15").Text
     wa.Cells(nr, 15).Value = ws.Range("E15").Text
     wa.Cells(nr, 16).Value = ws.Range("E14").Text
     wa.Cells(nr, 17).Value = ws.Range("B16").Text
     wa.Cells(nr, 18).Value = ws.Range("B19").Text
+    wa.Cells(nr, 19).Value = ws.Range("E6").Value
+    wa.Cells(nr, 20).Value = ws.Range("F6").Text
     MsgBox "پرونده با تمام فیلدها در ردیف " & (nr - 2) & " ذخیره شد.", vbInformation, "بایگانی کامل"
 End Sub
 
@@ -51,6 +55,7 @@ Public Sub RestoreFromArchive()
     Dim r As Long
     r = found.Row
     Call ClearCalculatorForm
+    If wa.Cells(r, 3).Text <> "" Then ws.Range("B6").Value = wa.Cells(r, 3).Text
     If wa.Cells(r, 4).Text <> "" Then ws.Range("B5").Value = wa.Cells(r, 4).Text
     If wa.Cells(r, 5).Text <> "" Then ws.Range("B12").Value = wa.Cells(r, 5).Text
     If wa.Cells(r, 6).Text <> "" Then ws.Range("E12").Value = wa.Cells(r, 6).Text
@@ -63,6 +68,8 @@ Public Sub RestoreFromArchive()
     If wa.Cells(r, 16).Text <> "" Then ws.Range("E14").Value = wa.Cells(r, 16).Text
     If wa.Cells(r, 17).Text <> "" Then ws.Range("B16").Value = wa.Cells(r, 17).Text
     If wa.Cells(r, 18).Text <> "" Then ws.Range("B19").Value = wa.Cells(r, 18).Text
+    If wa.Cells(r, 19).Value <> "" Then ws.Range("E6").Value = wa.Cells(r, 19).Value
+    If wa.Cells(r, 20).Text <> "" Then ws.Range("F6").Value = wa.Cells(r, 20).Text
     ws.Activate
     ws.Calculate
     MsgBox "ردیف " & rowNo & " به محاسبه‌گر بازگردانده شد — آماده چاپ A4.", vbInformation, "بازگردانی"
