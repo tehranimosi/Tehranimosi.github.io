@@ -2,33 +2,26 @@ Attribute VB_Name = "ArchiveUpgrade"
 Option Explicit
 
 ' =============================================================================
-' نسخه v16 — ماژول کامل و ایمن بایگانی، اصلاح، پاک‌سازی و چاپ/PDF
+' نسخه v17 — ماژول کامل و ایمن بایگانی (۲۷ ستون A:AA)، اصلاح، پاک‌سازی و PDF
 ' راهنمای فعال‌سازی یک‌باره در اکسل ویندوز (حدود ۲۰ ثانیه):
 ' 1) کلیدهای Alt + F11 را بزنید.
 ' 2) ماژول قدیمی ArchiveUpgrade (اگر وجود دارد) را حذف یا جایگزین کنید.
 ' 3) از منوی File گزینه Import File... را انتخاب کرده و همین فایل (.bas) را وارد کنید.
-' 4) دکمه‌های شیت «محاسبه‌گر» را به رویه‌های زیر وصل کنید (راست‌کلیک -> Assign Macro):
-'    - ذخیره در بایگانی  -> SaveToArchiveFull
-'    - ویرایش ردیف بایگانی -> EditArchiveRow
-'    - بازیابی به محاسبه‌گر -> RestoreFromArchive
-'    - پاک کردن فرم محاسبه‌گر -> ClearCalculatorFormFull
+' 4) دکمه‌های شیت‌ها را به رویه‌های زیر وصل کنید (راست‌کلیک -> Assign Macro):
+'    - ذخیره در بایگانی     -> SaveToArchiveFull
+'    - ویرایش ردیف بایگانی   -> EditArchiveRow
+'    - بازیابی به محاسبه‌گر  -> RestoreFromArchive
+'    - پاک کردن محاسبه‌گر    -> ClearCalculatorFormFull
 '    - پاک کردن محاسبه گروهی -> ClearBatchForm
-'    - چاپ / PDF امن -> ExportCalculatorPDF
-'
-' رفع تمامی ایرادات گزارش بررسی فنی v15 در کد VBA:
-' - ارجاع به شیت‌ها با «نام شیت» (نه شماره ترتیبی شکننده!)
-' - خواندن مستقیم شماره ثبت سفارش از B6 (حذف ناهماهنگی با InputBox) و رد مقدار خالی/شروع با =
-' - نوشتن کامل هر ۲۰ ستون بایگانی (A تا T) + بازمحاسبه قبل از ثبت + کنترل ظرفیت ۱۰۰۰ ردیف (ردیف ۳..۱۰۰۰)
-' - کنترل تکرار، دوبار کلیک و تأیید کاربر + ذخیره فایل (ThisWorkbook.Save) پس از ثبت
-' - پاک‌سازی کامل محاسبه‌گر شامل B5, B6, E6, F6, B8, H6:H17, J35:J38, M35:M37 بدون .Select
-' - پاک‌سازی کامل شیت «محاسبه_گروهی» (A6:A55, M6:O55, S6:S55)
-' - مدیریت خطای کامل (On Error GoTo ErrHandler) و نام PDF با دقت ثانیه
+'    - پاک کردن واردات طلا   -> ClearGoldFormFull
+'    - چاپ / PDF امن         -> ExportCalculatorPDF
 ' =============================================================================
 
 Private EditingArchiveRow As Long
 
 Private Const SH_CALC As String = "محاسبه‌گر"
 Private Const SH_BATCH As String = "محاسبه_گروهی"
+Private Const SH_GOLD As String = "واردات_طلا"
 Private Const SH_ARCH As String = "بایگانی_پرونده‌ها"
 Private Const ARCH_FIRST_ROW As Long = 3
 Private Const ARCH_MAX_ROW As Long = 1000
@@ -82,7 +75,7 @@ Public Sub SaveToArchiveFull()
             nr = NextArchiveRow(wa)
         End If
     Else
-        If MsgBox("پرونده «" & refNo & "» با تاریخ تأمین «" & ws.Range("B13").Text & "» و صدور «" & ws.Range("E13").Text & "» در بایگانی ثبت و فایل ذخیره شود؟", vbYesNo + vbQuestion, "تأیید ثبت بایگانی") <> vbYes Then Exit Sub
+        If MsgBox("پرونده «" & refNo & "» با تأمین «" & ws.Range("B13").Text & "» و صدور «" & ws.Range("E13").Text & "» در بایگانی (۲۷ ستون) ثبت و فایل ذخیره شود؟", vbYesNo + vbQuestion, "تأیید ثبت بایگانی") <> vbYes Then Exit Sub
         nr = NextArchiveRow(wa)
     End If
 
@@ -94,7 +87,7 @@ Public Sub SaveToArchiveFull()
     WriteArchiveRow ws, wa, nr, refNo
     EditingArchiveRow = 0
     ThisWorkbook.Save
-    MsgBox "پرونده در ردیف " & wa.Cells(nr, 1).Text & " (هر ۲۰ ستون) ثبت و فایل ذخیره شد.", vbInformation, "بایگانی کامل"
+    MsgBox "پرونده در ردیف " & wa.Cells(nr, 1).Text & " (هر ۲۷ ستون A:AA) ثبت و فایل ذخیره شد.", vbInformation, "بایگانی کامل"
     Exit Sub
 
 ErrHandler:
@@ -142,13 +135,21 @@ Private Sub WriteArchiveRow(ByVal ws As Worksheet, ByVal wa As Worksheet, ByVal 
         wa.Cells(nr, 19).ClearContents
     End If
     wa.Cells(nr, 20).Value = ws.Range("F6").Text
+    ' ستون‌های تکمیلی کنترل ریسک v17 (U:AA)
+    wa.Cells(nr, 21).Value = ws.Range("J35").Text
+    wa.Cells(nr, 22).Value = ws.Range("M35").Value
+    wa.Cells(nr, 23).Value = ws.Range("J36").Text
+    wa.Cells(nr, 24).Value = ws.Range("M36").Value
+    wa.Cells(nr, 25).Value = ws.Range("J37").Text
+    wa.Cells(nr, 26).Value = ws.Range("M37").Text
+    wa.Cells(nr, 27).Value = ws.Range("J38").Value
 End Sub
 
 Public Sub ClearCalculatorFormFull()
     On Error GoTo ErrHandler
     Dim ws As Worksheet
     Set ws = ThisWorkbook.Worksheets(SH_CALC)
-    If MsgBox("آیا مطمئن هستید که تمام فیلدهای محاسبه‌گر (شامل شماره سفارش، مبلغ، جدول چندکدی و ورودی‌های تکمیلی H35:M38) پاک شوند؟", vbYesNo + vbQuestion, "تأیید پاک‌سازی") <> vbYes Then Exit Sub
+    If MsgBox("آیا تمام فیلدهای محاسبه‌گر (شامل شماره سفارش، مبلغ، جدول چندکدی و بلوک تکمیلی H35:M38) پاک شوند؟", vbYesNo + vbQuestion, "تأیید پاک‌سازی") <> vbYes Then Exit Sub
 
     ws.Range("B5,B6,E6,B14,B15,E15,B17,H6:H17,M35,M36,J38").ClearContents
     ws.Range("F6").Value = "EUR"
@@ -180,13 +181,33 @@ Public Sub ClearBatchForm()
     Dim wb As Worksheet
     Set wb = ThisWorkbook.Worksheets(SH_BATCH)
     If MsgBox("آیا تمام ردیف‌های ورودی در شیت «محاسبه_گروهی» پاک شوند؟", vbYesNo + vbQuestion, "تأیید پاک‌سازی گروهی") <> vbYes Then Exit Sub
-    wb.Range("A6:A55,M6:O55,S6:S55").ClearContents
+    wb.Range("A6:A55,M6:O55,R6:S55").ClearContents
     wb.Calculate
     MsgBox "ورودی‌های محاسبه گروهی پاک شد.", vbInformation, "پاک‌سازی گروهی"
     Exit Sub
 
 ErrHandler:
     MsgBox "خطا در پاک‌سازی گروهی: " & Err.Description, vbCritical, "خطای VBA"
+End Sub
+
+Public Sub ClearGoldFormFull()
+    On Error GoTo ErrHandler
+    Dim wg As Worksheet
+    Set wg = ThisWorkbook.Worksheets(SH_GOLD)
+    If MsgBox("آیا تمام تاریخ‌ها و ورودی‌های شیت «واردات_طلا» (از جمله B10) پاک شوند؟", vbYesNo + vbQuestion, "تأیید پاک‌سازی طلا") <> vbYes Then Exit Sub
+    wg.Range("B6").Value = "xxxx/xx/xx"
+    wg.Range("E6").Value = "xxxx/xx/xx"
+    wg.Range("B7").Value = "xxxx/xx/xx"
+    wg.Range("E7").Value = "xxxx/xx/xx"
+    wg.Range("B10").Value = "xxxx/xx/xx"
+    wg.Range("B5").Value = "حواله ارزی"
+    wg.Range("E5").Value = "بله"
+    wg.Calculate
+    MsgBox "فرم واردات طلا به‌طور کامل پاک‌سازی شد.", vbInformation, "پاک‌سازی طلا"
+    Exit Sub
+
+ErrHandler:
+    MsgBox "خطا در پاک‌سازی واردات طلا: " & Err.Description, vbCritical, "خطای VBA"
 End Sub
 
 Public Sub EditArchiveRow()
@@ -217,7 +238,7 @@ Public Sub EditArchiveRow()
     If modeAns = vbYes Then
         LoadArchiveRowToCalculator r
         EditingArchiveRow = r
-        MsgBox "ردیف " & rowNo & " به محاسبه‌گر منتقل شد. پس از اصلاح، «SaveToArchiveFull» را بزنید و گزینه جایگزینی را انتخاب کنید.", vbInformation, "حالت ویرایش"
+        MsgBox "ردیف " & rowNo & " (همراه فیلدهای تکمیلی U:AA) به محاسبه‌گر منتقل شد. پس از اصلاح، «SaveToArchiveFull» را بزنید.", vbInformation, "حالت ویرایش"
     Else
         newRef = InputBox("شماره ثبت سفارش:", "ویرایش سریع ردیف " & rowNo, wa.Cells(r, 3).Text)
         If StrPtr(newRef) <> 0 Then
@@ -273,7 +294,6 @@ Private Sub LoadArchiveRowToCalculator(ByVal r As Long)
     Dim ws As Worksheet, wa As Worksheet
     Set ws = ThisWorkbook.Worksheets(SH_CALC)
     Set wa = ThisWorkbook.Worksheets(SH_ARCH)
-    ' پاک‌سازی بدون پرسش دوباره
     ws.Range("B5,B6,E6,B14,B15,E15,B17,H6:H17,M35,M36,J38").ClearContents
     ws.Range("J35").Value = "xxxx/xx/xx"
     ws.Range("J36").Value = "xxxx/xx/xx"
@@ -297,6 +317,14 @@ Private Sub LoadArchiveRowToCalculator(ByVal r As Long)
         ws.Range("E6").NumberFormat = "#,##0.00"
     End If
     If wa.Cells(r, 20).Text <> "" Then ws.Range("F6").Value = wa.Cells(r, 20).Text
+    ' بازیابی ستون‌های تکمیلی U:AA
+    If wa.Cells(r, 21).Text <> "" Then ws.Range("J35").Value = wa.Cells(r, 21).Text
+    If wa.Cells(r, 22).Value <> "" Then ws.Range("M35").Value = wa.Cells(r, 22).Value
+    If wa.Cells(r, 23).Text <> "" Then ws.Range("J36").Value = wa.Cells(r, 23).Text
+    If wa.Cells(r, 24).Value <> "" Then ws.Range("M36").Value = wa.Cells(r, 24).Value
+    If wa.Cells(r, 25).Text <> "" Then ws.Range("J37").Value = wa.Cells(r, 25).Text
+    If wa.Cells(r, 26).Text <> "" Then ws.Range("M37").Value = wa.Cells(r, 26).Text
+    If wa.Cells(r, 27).Value <> "" Then ws.Range("J38").Value = wa.Cells(r, 27).Value
     ws.Activate
     ws.Calculate
 End Sub
