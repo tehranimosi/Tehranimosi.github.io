@@ -1078,7 +1078,7 @@
       const rules = getBaseDays(grp, unit, INSTRUMENT, baseDay);
       const oldBase = rem ? tamin : issue, oldDueBase = odM !== null ? odM : oldBase + rules.oldTot;
       const oldW = applyAmend5(issue, oldDueBase, useWar);
-      const newDueBase = baseDay + rules.new3800, newW = applyAmend5(baseDay, newDueBase, useWar), newFinal = newW.finalDue + custAdd;
+      const newDueBase = baseDay + rules.new3800, newW = applyAmend5(baseDay, newDueBase, useWar), newFinal = newW.finalDue + (rem ? custAdd : 0);
       const a10Base = rem ? baseDay + rules.a10 : null, a10W = rem ? applyAmend5(baseDay, a10Base, useWar) : null;
       const ref = clr !== null ? clr : TODAY;
       const oldRem = remBadge(oldW.finalDue, ref), newRem = remBadge(newFinal, ref);
@@ -1115,7 +1115,7 @@
       }
       if (rem && baseDay < D_01_05_10) notes.push(`<strong>بند ۸ و تبصره آن:</strong> اسناد قبل از ۱۴۰۱/۰۵/۱۰ با ترخیص قطعی بعد از ۱۴۰۳/۰۴/۱۴ مشمول مابه‌التفاوت از تأمین تا ترخیص است.`);
       if (rem && baseDay < D_97_05_16) notes.push(`<strong>توجه تاریخی:</strong> ستون قدیم پیوست ۱۰ برای تأمین ارز از ۱۳۹۷/۰۵/۱۶ به بعد است.`);
-      if (custAdd > 0) notes.push(`<strong>مغایرت تبصره بند ۱۷:</strong> عبارت «تاریخ اظهار کالا» در فایل ۲۸ آذر جا افتاده؛ فقط رسید مالی/قبض انبار معتبر ملاک است.`);
+      if (custAdd > 0) notes.push(rem ? `<strong>مغایرت تبصره بند ۱۷:</strong> عبارت «تاریخ اظهار کالا» در فایل ۲۸ آذر جا افتاده؛ فقط رسید مالی/قبض انبار معتبر ملاک است.` : `<strong>بند ۱۷ (اعتبار/برات):</strong> افزایش +${toFa(custAdd)} روز اماکن گمرکی روی مهلت اسناد حمل اعمال نشد؛ صرفاً به پایه ۳۰ روزه ترخیص پس از ارائه اسناد حمل (مجموع ${toFa(30 + custAdd)} روز) اضافه می‌شود.`);
       if (exempt === "ets285") notes.push(`<strong>بخشنامه ۳۷۷۰:</strong> نرخ ۲۸۵ هزار ریال بعد از ۱۴۰۱/۱۲/۱۴ قابل تمدید در کمیته نیست.`);
       if (grp === "l74" && unit === "n") notes.push(`<strong>تضاد:</strong> پیوست ۱۲ (۷۴ ردیف) مخصوص واحدهای تولیدی است!`);
       if (useWar && newW.ext > 0) notes.push(`<strong>بند ۴ نامه پنجم مقاوم‌سازی:</strong> طی مهلت تمدیدشده، اخذ مابه‌التفاوت و پیگیری ایفای تعهد موضوعیت ندارد.`);
