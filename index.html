@@ -322,14 +322,14 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v19 — همگام با اکسل ۱۴ شیتی</span>
+        <span class="meta-tag accent">نسخه v26 — همگام با اکسل ۱۴ شیتی</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
         <span class="meta-tag">۳۵۲ + ۷۴ ردیف تعرفه رسمی</span>
       </div>
       <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-        <a class="btn btn-ok" style="text-decoration:none;flex:1 1 220px;max-width:340px;" href="./%D9%81%D8%A7%DB%8C%D9%84%20%D9%86%D9%87%D8%A7%DB%8C%DB%8C%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%20%D9%85%D9%87%D9%84%D8%AA%20%D9%87%D8%A7%20%DB%B1%DB%B4%DB%B0%DB%B5%DB%B1%DB%B0%DB%B0%DB%B4%20-%20v19.xlsm" download="فایل نهایی محاسبات مهلت ها ۱۴۰۵۱۰۰۴ - v19.xlsm">⬇ دانلود فایل اکسل (v19.xlsm)</a>
+        <a class="btn btn-ok" style="text-decoration:none;flex:1 1 220px;max-width:340px;" href="./%D9%81%D8%A7%DB%8C%D9%84%20%D9%86%D9%87%D8%A7%DB%8C%DB%8C%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%20%D9%85%D9%87%D9%84%D8%AA%20%D9%87%D8%A7%20%DB%B1%DB%B4%DB%B0%DB%B5%DB%B1%DB%B0%DB%B0%DB%B4%20-%20v26.xlsm" download="فایل نهایی محاسبات مهلت ها ۱۴۰۵۱۰۰۴ - v26.xlsm">⬇ دانلود فایل اکسل (v26.xlsm)</a>
         <a class="btn btn-ghost" style="text-decoration:none;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.32);" href="./RestoreArchive_VBA.bas" download="RestoreArchive_VBA.bas">⬇ دانلود ماژول ماکرو (.bas)</a>
       </div>
     </header>
@@ -517,7 +517,7 @@
           <button type="button" class="chip" data-sample="used">ماشین‌آلات مستعمل (۳-۱)</button>
           <button type="button" class="chip" data-sample="mach">دوره ساخت صمت (۱۰/۱۳-۱۰/۱۶)</button>
           <button type="button" class="chip" data-sample="old99">حواله قدیمی قبل ۹۹/۰۸/۲۸</button>
-          <button type="button" class="chip" data-sample="late_pay">انتقال بیش از ۳۰ روز (۳۷۹۵)</button>
+          <button type="button" class="chip" data-sample="late_pay">انتقال بیش از ۳۰ روز (سابقه: ۳۲۴۵)</button>
         </div>
       </div>
 
@@ -783,7 +783,7 @@
 
     <footer class="footer">
       سامانه جامع مهلت حواله‌های ارزی — نسخه ۳ کاملاً آفلاین و همگام با فایل اکسل ۱۲ شیتی<br />
-      مستندات: بخش اول ۲۸ آذر ۱۴۰۵ | بخشنامه ۳۸۰۰ (۰۵/۲۵۴۲۹۴) | نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م) | پیوست ۹ (۰۵/۱۶۶۶۵۸) | کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳) | ۳۷۹۵، ۳۷۹۷ و ۳۷۷۰
+      مستندات: بخش اول ۲۸ آذر ۱۴۰۵ | بخشنامه ۳۸۰۰ (۰۵/۲۵۴۲۹۴) | نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲/ا.م) | پیوست ۹ (۰۵/۱۶۶۶۵۸) | کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳) | ۳۷۹۵ (عودت)، ۳۲۴۵، ۳۷۹۷ و ۳۷۷۰
     </footer>
   </div>
   <div id="toast" class="toast"></div>
@@ -1122,7 +1122,7 @@
       }
 
       const notes = [];
-      if (trWarn) notes.push(`<strong>هشدار انتقال ارز (بند ۳-۵ و ۳۷۹۵):</strong> ${trWarn}`);
+      if (trWarn) notes.push(`<strong>هشدار انتقال ارز (بند ۳-۵؛ عودت طبق ۳۷۹۵):</strong> ${trWarn}`);
       if (useWar && rem && lp !== null && lp >= tamin && lp <= tamin + 30 && lp !== issue) notes.push(`<strong>بند ۳-۵ و نامه پنجم:</strong> تاریخ آخرین واریز به‌عنوان مبنای تاریخ صدور حواله در روش ۳۸۰۰/پیوست ۱۰ لحاظ شد؛ در روش قدیم تاریخ صدور اولین حواله مبنای کسر بند ۳ است.`);
       if (useTpo) notes.push(`<strong>بند ۵ نامه پنجم و بخشنامه ۳۷۸۴:</strong> تمدید مقاوم‌سازی به سقف کمیته توسعه تجارت اضافه نمی‌شود — از تب <strong>کمیته تمدید (۳۷۸۴)</strong> ضرب‌الاجل نامه‌ها را چک کنید.`);
       if (rem && baseDay < D_3800_CBI) notes.push(`<strong>هشدار عطف به ماسبق:</strong> حواله قبل از ۱۴۰۵/۰۹/۲۸ صادر شده؛ در موارد اختلافی با روش قدیم از مدیریت عملیات ارزی استعلام بگیرید.`);
@@ -1184,7 +1184,7 @@
       const _eduSteps = [
         `<strong>۱) ابزار، واحد و کد تعرفه:</strong> ابزار «${_instLbl}» | واحد «${_unitLbl}» | ردیف مؤثر «${GROUP_LABELS[grp]}»${_codeStr ? ` | کد <span class="code-cell">${escHtml(_codeStr)}</span>: ${_c11&&_c12?"مشترک پیوست ۱۱ و ۱۲":_c11?"پیوست ۱۱ (۳۵۲ ردیف)":_c12?"پیوست ۱۲ (۷۴ ردیف — فقط تولیدی)":"خارج از لیست ۱۱ و ۱۲"}` : " (کد تعرفه وارد نشده؛ طبق ردیف انتخابی محاسبه شد)"}.`,
         `<strong>۲) مبدأ محاسبه (پیوست ۹ و بند ۳-۵):</strong> ${rem ? `روش قدیم از تاریخ تأمین (${fmtJ(tamin)}) و روش ۳۸۰۰/پیوست ۱۰ از ${baseDay === lp ? `«آخرین واریز» (${fmtJ(lp)} — بند ۳-۵ چون ≤۳۰ روز از تأمین بوده)` : `«صدور اولین حواله» (${fmtJ(issue)} — بند ۳-۴)`} شروع شد.` : `در ${_instLbl} مبدأ محاسبه تاریخ گشایش/ثبت (${fmtJ(issue)}) است.`}`,
-        `<strong>۳) مهلت انتقال ارز (۳۰ روزه):</strong> ${rem ? `فاصله تأمین تا صدور: ${toFa(issue - tamin)} روز ← ${issue <= tamin + 30 ? "در مهلت ۳۰ روزه است." : "تأخیر انتقال ارز (بخشنامه ۳۷۹۵)!"} (نکته: مانده روزهای زیر ۳۰ روز به مهلت ترخیص اضافه نمی‌شود).` : "برای اعتبار و برات اسنادی، کنترل مهلت ۳۰ روزه انتقال حواله موضوعیت ندارد."}`,
+        `<strong>۳) مهلت انتقال ارز (۳۰ روزه):</strong> ${rem ? `فاصله تأمین تا صدور: ${toFa(issue - tamin)} روز ← ${issue <= tamin + 30 ? "در مهلت ۳۰ روزه است." : "تأخیر انتقال ارز! (سابقه: بخشنامه ۳۲۴۵ مورخ ۱۳۹۹/۱۲/۱۲، نه ۳۷۹۵)"} (نکته: مانده روزهای زیر ۳۰ روز به مهلت ترخیص اضافه نمی‌شود).` : "برای اعتبار و برات اسنادی، کنترل مهلت ۳۰ روزه انتقال حواله موضوعیت ندارد."}`,
         `<strong>۴) ردیف پیوست ۸ (قدیم ↔ ۳۸۰۰):</strong> ${rem ? `ردیف «${GROUP_LABELS[grp]}» برای واحد «${_unitLbl}»: روش قدیم ${toFa(rules.oldTot)} روز (از تأمین، ستون مجموع قدیم) ↔ روش ۳۸۰۰: ${toFa(rules.new3800)} روز (از صدور حواله؛ ستون مجموع در بخشنامه ۳۸۰۰ حذف شد).` : `طبق ${_instLbl}، مهلت پایه از تاریخ شروع ${toFa(rules.new3800)} روز تقویمی است.`}`,
         `<strong>۵) نامه پنجم مقاوم‌سازی (۰۵-۳۴۱۰۶۲):</strong> ${useWar ? `${rem ? `قدیم: ${oldW.clause} (${toFa(oldW.ext)} روز) | ` : ""}۳۸۰۰: ${newW.clause} (${toFa(newW.ext)} روز — ${newW.formula})${rem && a10W ? ` | پیوست ۱۰: ${a10W.clause} (${toFa(a10W.ext)} روز)` : ""} — بازه ۱۴۰۴/۱۲/۰۹ تا ۱۴۰۵/۰۶/۰۹ (از ۱۴۰۵/۰۶/۰۵ به بعد تمدید صفر است).` : "گزینه نامه پنجم غیرفعال است؛ تمدید بازه جنگی اعمال نشد."}`,
         `<strong>۶) تبصره بند ۱۷ (اماکن گمرکی):</strong> ${custAdd > 0 ? `+${toFa(custAdd)} روز فقط به مهلت تعهد (پیوست ۸) اضافه شد و روی معافیت پیوست ۱۰ اثری ندارد (فقط رسید مالی/قبض انبار معتبر ملاک است).` : "افزایش ۳۰/۶۰ روزه تبصره بند ۱۷ اعمال نشده است."}`,
