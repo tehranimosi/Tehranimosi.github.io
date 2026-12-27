@@ -556,7 +556,7 @@
         <div class="grid-3">
           <div class="field"><label for="dpRef">شماره ثبت سفارش / پارت</label><input id="dpRef" type="text" class="ltr-in" placeholder="مثلاً 45678901-P1" /></div>
           <div class="field"><label for="dpTamin">تاریخ تأمین ارز <span class="req">*</span></label><input id="dpTamin" type="text" class="ltr-in" maxlength="10" placeholder="1405/07/01" /></div>
-          <div class="field"><label for="dpIssue">تاریخ صدور حواله <span class="opt">(اختیاری)</span></label><input id="dpIssue" type="text" class="ltr-in" maxlength="10" placeholder="پیش‌فرض = تاریخ تأمین" /></div>
+          <div class="field"><label for="dpIssue">تاریخ صدور حواله <span class="req">*</span></label><input id="dpIssue" type="text" class="ltr-in" maxlength="10" placeholder="1405/07/05" /></div>
           <div class="field"><label for="dpClear">تاریخ ترخیص / رسید مالی <span class="req">*</span></label><input id="dpClear" type="text" class="ltr-in" maxlength="10" placeholder="1406/02/10" /></div>
           <div class="field"><label for="dpAmt">مبلغ حواله پارت <span class="req">*</span></label><input id="dpAmt" type="text" class="ltr-in" inputmode="decimal" placeholder="100000.00" /></div>
           <div class="field"><label for="dpFee">هزینه نقل/تبدیل (بند ۸-۸)</label><input id="dpFee" type="text" class="ltr-in" inputmode="decimal" placeholder="0.00" /></div>
@@ -879,9 +879,12 @@
 
     function getBaseDays(grp, unit, inst, baseDay) {
       const old99 = inst === "remit" && baseDay < D_99_08_28;
+      if (inst === "lc") {
+        const d = grp === "temp" ? 180 : 360;
+        return { oldTot: d, new3800: d, a10: null, old10: false };
+      }
       if (inst !== "remit") {
-        const m = { pref: 90, mach: 510, l352: 810, l74: 810, cocoa: 510, temp: 180, used: unit === "p" ? 300 : 210, oth: unit === "p" ? 300 : 210 };
-        return { oldTot: m[grp], new3800: m[grp], a10: null, old10: false };
+        return { oldTot: 180, new3800: 180, a10: null, old10: false };
       }
       switch (grp) {
         case "pref": return { oldTot: 120, new3800: unit === "p" ? 300 : 210, a10: old99 ? (unit === "p" ? 360 : 270) : 90, old10: old99 };
@@ -1116,6 +1119,17 @@
       if (exempt === "ets285") notes.push(`<strong>بخشنامه ۳۷۷۰:</strong> نرخ ۲۸۵ هزار ریال بعد از ۱۴۰۱/۱۲/۱۴ قابل تمدید در کمیته نیست.`);
       if (grp === "l74" && unit === "n") notes.push(`<strong>تضاد:</strong> پیوست ۱۲ (۷۴ ردیف) مخصوص واحدهای تولیدی است!`);
       if (useWar && newW.ext > 0) notes.push(`<strong>بند ۴ نامه پنجم مقاوم‌سازی:</strong> طی مهلت تمدیدشده، اخذ مابه‌التفاوت و پیگیری ایفای تعهد موضوعیت ندارد.`);
+      if (rem && issue < tamin) notes.push(`<strong>خطای تاریخ (صدور قبل از تأمین):</strong> تاریخ صدور حواله (${fmtJ(issue)}) قبل از تاریخ تأمین ارز (${fmtJ(tamin)}) است — لطفاً تاریخ‌ها را بررسی کنید.`);
+      const _qCode = toEn(document.getElementById("quickTariff").value).replace(/\D/g, "");
+      if (_qCode && _qCode.length !== 8) notes.push(`<strong>کد تعرفه نامعتبر:</strong> کد واردشده (<span class="code-cell">${escHtml(_qCode)}</span>) باید دقیقاً ۸ رقم باشد.`);
+      else if (_qCode.length === 8) {
+        const _qa11 = !!A11_MAP.get(_qCode), _qa12 = !!A12_MAP.get(_qCode);
+        const _isSpecialGrp = ["used", "temp", "mach", "pref"].includes(grp);
+        if ((_qa11 || _qa12) && grp === "other") notes.push(`<strong>عدم تطابق کد تعرفه با ردیف کالا:</strong> کد <span class="code-cell">${escHtml(_qCode)}</span> در ${_qa11 && _qa12 ? "پیوست ۱۱ و ۱۲" : _qa11 ? "پیوست ۱۱" : "پیوست ۱۲"} یافت شد، اما ردیف کالا روی «سایر کالاها» است (احتمال اختلاف تا ۶۰۰ روز!).`);
+        else if (!_qa11 && !_qa12 && !_isSpecialGrp && (grp === "l352" || grp === "l74")) notes.push(`<strong>عدم تطابق کد تعرفه با ردیف کالا:</strong> کد <span class="code-cell">${escHtml(_qCode)}</span> در پیوست ۱۱/۱۲ یافت نشد، اما ردیف کالا روی «${GROUP_LABELS[grp]}» تنظیم شده است.`);
+        else if (_qa12 && !_qa11 && grp === "l352" && unit === "p") notes.push(`<strong>توجه:</strong> کد <span class="code-cell">${escHtml(_qCode)}</span> در پیوست ۱۲ (۷۴ ردیف تولیدی) است، اما ردیف کالا روی پیوست ۱۱ تنظیم شده.`);
+        else if (_qa11 && !_qa12 && grp === "l74") notes.push(`<strong>عدم تطابق کد تعرفه با ردیف کالا:</strong> کد <span class="code-cell">${escHtml(_qCode)}</span> فقط در پیوست ۱۱ (۳۵۲ ردیف) است، نه پیوست ۱۲ (۷۴ ردیف).`);
+      }
       if (rem && curr === "EUR" && amtNum !== null && amtNum > 0 && ((unit === "p" && amtNum > 10000000) || (unit !== "p" && amtNum > 5000000))) notes.push(`<strong>سقف حواله ارزی (بند ۲ قسمت د):</strong> مبلغ واردشده بیش از سقف ${unit === "p" ? "۱۰ میلیون یورو (تولیدی)" : "۵ میلیون یورو (غیرتولیدی)"} بابت هر ثبت سفارش است (مگر کالاهای اساسی تبصره ۱ یا تسهیلات ارزی تبصره ۵).`);
 
       lastArchCandidate = {
@@ -1293,17 +1307,21 @@
       lastBatch = items.map(({ code, rowTaminS, rowIssueS }) => {
         if (isGoldCode(code)) { cg++; return { code, note: "★ طلا (شیت مجزا)", tamin: "—", issue: "—", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "شیت واردات طلا", cls: "warn", a10F: "—", diff: "شیت واردات طلا" }; }
         const rTamin = rowTaminS ? parseJ(rowTaminS) : defTamin;
-        const rIssue = rowIssueS ? parseJ(rowIssueS) : (rowTaminS ? rTamin : defIssue);
-        const rBase = rowIssueS ? rIssue : (rowTaminS ? rTamin : defBase);
-        const rOldRef = rowIssueS ? rIssue : (rowTaminS ? rTamin : defIssue);
+        const rIssue = rowIssueS ? parseJ(rowIssueS) : (rowTaminS ? null : defIssue);
+        const rBase = rowIssueS ? rIssue : (rowTaminS ? null : defBase);
+        const rOldRef = rowIssueS ? rIssue : (rowTaminS ? null : defIssue);
+        if (rowTaminS && !rowIssueS) {
+          return { code, note: "⚠ تاریخ صدور اختصاصی لازم است", tamin: rowTaminS, issue: "—", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "نقص تاریخ", cls: "danger", a10F: "—", diff: "—" };
+        }
         if ((INSTRUMENT === "remit" && rTamin === null) || rBase === null) {
           return { code, note: "تاریخ نامعتبر", tamin: rowTaminS || "—", issue: rowIssueS || "—", oldF: "—", newF: "—", clause: "—", ext: 0, rem: "خطای تاریخ", cls: "danger", a10F: "—", diff: "—" };
         }
         const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
+        const isSpec = ["used","temp","mach","pref"].includes(fbGrp);
         let g = fbGrp, note = GROUP_LABELS[fbGrp];
-        if (r11 && r12) { cb++; g = "l352"; note = "مشترک ۱۱ و ۱۲"; }
-        else if (r11) { c11++; g = "l352"; note = "پیوست ۱۱ (۳۵۲)"; }
-        else if (r12) { c12++; g = "l74"; note = unit === "n" ? "پیوست ۱۲ (فقط تولیدی!)" : "پیوست ۱۲ (۷۴)"; }
+        if (r11 && r12) { cb++; if (!isSpec) g = "l352"; note = isSpec ? `مشترک ۱۱/۱۲ (سقف خاص: ${GROUP_LABELS[fbGrp]})` : "مشترک ۱۱ و ۱۲"; }
+        else if (r11) { c11++; if (!isSpec) g = "l352"; note = isSpec ? `پیوست ۱۱ (سقف خاص: ${GROUP_LABELS[fbGrp]})` : "پیوست ۱۱ (۳۵۲)"; }
+        else if (r12) { c12++; if (!isSpec) g = "l74"; note = isSpec ? `پیوست ۱۲ (سقف خاص: ${GROUP_LABELS[fbGrp]})` : (unit === "n" ? "پیوست ۱۲ (فقط تولیدی!)" : "پیوست ۱۲ (۷۴)"); }
         if ((g === "l74" || g === "temp") && unit === "n") {
           return { code, note, tamin: INSTRUMENT === "remit" ? fmtJEn(rTamin) : "—", issue: fmtJEn(rBase), oldF: "غیرمجاز", newF: "غیرمجاز", clause: "—", ext: 0, rem: "فقط تولیدی", cls: "danger", a10F: "غیرمجاز", diff: "—" };
         }
@@ -1350,21 +1368,23 @@
       const useWar = document.getElementById("gWar").checked;
       const out = document.getElementById("goldOut");
       if (issue === null || (inst === "remit" && tamin === null)) { out.innerHTML = '<div class="callout red">تاریخ تأمین و صدور حواله / گشایش را صحیح وارد کنید.</div>'; return; }
-      const isBad = src.startsWith("bad_"), is124 = src === "self_exp";
+      const isBad = src.startsWith("bad_"), is124 = inst === "remit" && src === "self_exp";
       const clrW = applyAmend5(issue, issue + (inst === "remit" ? 120 : 90), useWar);
       const saleW = applyAmend5(issue, issue + 210, useWar);
       const clrLate = clr !== null && clr > clrW.finalDue ? clr - clrW.finalDue : 0;
       const saleLate = is124 && sale !== null && sale > saleW.finalDue ? sale - saleW.finalDue : 0;
+      const saleMissingLate = is124 && sale === null && TODAY > saleW.finalDue;
       const overlap = clrLate > 0 && saleLate > 0;
+      const taminIssueBad = inst === "remit" && issue < tamin;
       out.innerHTML = `
-        <div class="callout ${isBad ? "red" : "green"}" style="margin-top:0;">${isBad ? "⛔ غیرمجاز! طبق تبصره ۱ و ۲ بند ۱۲-۵، واردات طلا/نقره/پلاتین از محل صادرات پتروشیمی، پالایشی، فولادی، فلزات رنگین، فرآورده‌های نفتی یا ارز صادرات دیگران ممنوع است!" : is124 ? "✓ مجاز (بند ۱۲-۴): اخذ تعهدنامه پیوست ۲ و ۱۶ + درج کد بخشنامه ۶۲۳۸۳۳۳ + تحویل و فروش به بانک مرکزی یا مرکز مبادله ظرف ۲۱۰ روز از صدور حواله." : "✓ مجاز (بند ۱۲-۵): بدون الزام فروش ۲۱۰ روزه بند ۱۲-۴؛ صرفاً رعایت آیین‌نامه ورود و صدور فلزات گرانبها."}</div>
+        <div class="callout ${isBad ? "red" : "green"}" style="margin-top:0;">${isBad ? "⛔ غیرمجاز! طبق تبصره ۱ و ۲ بند ۱۲-۵، واردات طلا/نقره/پلاتین از محل صادرات پتروشیمی، پالایشی، فولادی، فلزات رنگین، فرآورده‌های نفتی یا ارز صادرات دیگران ممنوع است!" : is124 ? "✓ مجاز (بند ۱۲-۴): اخذ تعهدنامه پیوست ۲ و ۱۶ + درج کد بخشنامه ۶۲۳۸۳۳۳ + تحویل و فروش به بانک مرکزی یا مرکز مبادله ظرف ۲۱۰ روز از صدور حواله." : (inst !== "remit" ? "✓ ابزار اسنادی (بند ۱۲-۶): مهلت ارائه اسناد حمل ۹۰ روز از گشایش/سمتاک (بند ۱۲-۴ فروش شمش مخصوص حواله صادرات خود است)." : "✓ مجاز (بند ۱۲-۵): بدون الزام فروش ۲۱۰ روزه بند ۱۲-۴؛ صرفاً رعایت آیین‌نامه ورود و صدور فلزات گرانبها.")}</div>
         <div class="tbl-wrap" style="margin-top:10px;"><table><thead><tr><th>عنوان مهلت</th><th class="c">پایه</th><th class="c">نامه پنجم</th><th class="c">سررسید نهایی</th><th class="c">وضعیت</th></tr></thead><tbody>
-          <tr><td>انتقال ارز (۳۰ روز از تأمین — فقط حواله)</td><td class="c">${inst==="remit"?"۳۰ روز":"—"}</td><td class="c">—</td><td class="c"><strong>${inst==="remit"?fmtJ(tamin+30):"—"}</strong></td><td class="c">${inst==="remit"?(issue<=tamin+30?'<span class="badge b-green">در مهلت</span>':'<span class="badge b-red">تأخیر انتقال (۳۷۹۵)</span>'):"—"}</td></tr>
-          <tr><td>ترخیص و ایفای تعهد (${inst==="remit"?"۱۲۰ روز حواله":"۹۰ روز LC/برات"})</td><td class="c">${inst==="remit"?"۱۲۰ روز":"۹۰ روز"}</td><td class="c">${clrW.clause} (${toFa(clrW.ext)})</td><td class="c"><strong>${fmtJ(clrW.finalDue)}</strong></td><td class="c">${clrLate>0?`<span class="badge b-red">${toFa(clrLate)} روز تأخیر</span>`:(clr!==null?'<span class="badge b-green">در مهلت</span>':remBadge(clrW.finalDue,TODAY).text)}</td></tr>
-          <tr><td>تأییدیه تحویل و فروش شمش طلا (۱۲-۴)</td><td class="c">${is124?"۲۱۰ روز":"مشمول نیست"}</td><td class="c">${is124?`${saleW.clause} (${toFa(saleW.ext)})`:"—"}</td><td class="c"><strong>${is124?fmtJ(saleW.finalDue):"—"}</strong></td><td class="c">${is124?(saleLate>0?`<span class="badge b-red">${toFa(saleLate)} روز تأخیر فروش</span>`:(sale!==null?'<span class="badge b-green">در مهلت</span>':remBadge(saleW.finalDue,TODAY).text)):"—"}</td></tr>
+          <tr><td>انتقال ارز (۳۰ روز از تأمین — فقط حواله)</td><td class="c">${inst==="remit"?"۳۰ روز":"—"}</td><td class="c">—</td><td class="c"><strong>${inst==="remit"?fmtJ(tamin+30):"—"}</strong></td><td class="c">${inst==="remit"?(taminIssueBad?'<span class="badge b-red">صدور قبل از تأمین!</span>':(issue<=tamin+30?'<span class="badge b-green">در مهلت</span>':'<span class="badge b-red">تأخیر انتقال (۳۷۹۵)</span>')):"—"}</td></tr>
+          <tr><td>${inst==="remit"?"ترخیص و ایفای تعهد (۱۲۰ روز حواله)":"ارائه اسناد حمل (۹۰ روز LC/برات)"}</td><td class="c">${inst==="remit"?"۱۲۰ روز":"۹۰ روز"}</td><td class="c">${clrW.clause} (${toFa(clrW.ext)})</td><td class="c"><strong>${fmtJ(clrW.finalDue)}</strong></td><td class="c">${clrLate>0?`<span class="badge b-red">${toFa(clrLate)} روز تأخیر ${inst==="remit"?"ترخیص":"اسناد حمل"}</span>`:(clr!==null?'<span class="badge b-green">در مهلت</span>':remBadge(clrW.finalDue,TODAY).text)}</td></tr>
+          <tr><td>تأییدیه تحویل و فروش شمش طلا (۱۲-۴)</td><td class="c">${is124?"۲۱۰ روز":(inst!=="remit"?"فقط حواله":"مشمول نیست")}</td><td class="c">${is124?`${saleW.clause} (${toFa(saleW.ext)})`:"—"}</td><td class="c"><strong>${is124?fmtJ(saleW.finalDue):"—"}</strong></td><td class="c">${is124?(saleLate>0?`<span class="badge b-red">${toFa(saleLate)} روز تأخیر فروش</span>`:(sale!==null?'<span class="badge b-green">در مهلت</span>':(saleMissingLate?'<span class="badge b-red">عدم ارائه (گذشته!)</span>':remBadge(saleW.finalDue,TODAY).text))):"—"}</td></tr>
         </tbody></table></div>
-        <div class="callout ${overlap ? "amber" : (clrLate>0 || saleLate>0 ? "red" : "green")}">
-          <strong>نتیجه همپوشانی (تبصره جدید ۱۲-۴):</strong> ${overlap ? `★ عدم جریمه دوبل فعال شد! هم ترخیص (${toFa(clrLate)} روز) و هم تأییدیه فروش (${toFa(saleLate)} روز) تأخیر دارند. فقط مابه‌التفاوت تأییدیه فروش (بالاترین نرخ فروش حواله ETS) اخذ می‌شود و مابه‌التفاوت تأخیر ترخیص موضوعیت ندارد!` : saleLate > 0 ? "مشمول مابه‌التفاوت تأخیر تأییدیه فروش (بالاترین نرخ ETS تا تاریخ فروش/تحویل) + شکایت ۷ روزه تعزیرات." : clrLate > 0 ? "مشمول مابه‌التفاوت تأخیر ترخیص (از تأمین ارز تا ترخیص)." : "تأخیر یا همپوشانی دوبل شناسایی نشد."}
+        <div class="callout ${overlap ? "amber" : (clrLate>0 || saleLate>0 || saleMissingLate ? "red" : "green")}">
+          <strong>نتیجه همپوشانی (تبصره جدید ۱۲-۴):</strong> ${overlap ? `★ عدم جریمه دوبل فعال شد! هم ترخیص (${toFa(clrLate)} روز) و هم تأییدیه فروش (${toFa(saleLate)} روز) تأخیر دارند. فقط مابه‌التفاوت تأییدیه فروش (بالاترین نرخ فروش حواله ETS) اخذ می‌شود و مابه‌التفاوت تأخیر ترخیص موضوعیت ندارد!` : saleMissingLate ? "⛔ تأییدیه تحویل و فروش ارائه نشده و مهلت ۲۱۰ روزه گذشته — شکایت «عدم ایفای تعهد ارزی» در تعزیرات." : saleLate > 0 ? "مشمول مابه‌التفاوت تأخیر تأییدیه فروش (بالاترین نرخ ETS تا تاریخ فروش/تحویل) + شکایت ۷ روزه تعزیرات." : clrLate > 0 ? (inst==="remit"?"مشمول مابه‌التفاوت تأخیر ترخیص (از تأمین ارز تا ترخیص).":"تأخیر در ارائه اسناد حمل ۹۰ روزه (بند ۱۲-۶).") : "تأخیر یا همپوشانی دوبل شناسایی نشد."}
         </div>`;
     }
     document.getElementById("btnGoldCalc").addEventListener("click", calcGold);
@@ -1513,7 +1533,7 @@
       const grp = document.getElementById("inGroup").value;
       const exempt = document.getElementById("inExempt").value;
       const useWar = document.getElementById("chkWar").checked;
-      const tamin = parseJ(x.tamin), issue = parseJ(x.issue || x.tamin), clr = parseJ(x.clear);
+      const tamin = parseJ(x.tamin), issue = x.issue ? parseJ(x.issue) : null, clr = parseJ(x.clear);
       const amt = +x.amt || 0, fee = +x.fee || 0, rt = +x.rt || 0, rc = +x.rc || 0;
       const uDiff = Math.max(0, rc - rt);
       let status = "", liable = false, cls = "b-slate";
@@ -1521,12 +1541,15 @@
       else if (x.mode === "liab") {
         if (rc <= rt) { status = "معاف (کاهش/ثبات نرخ)"; cls = "b-green"; }
         else { status = "مشمول (دستی)"; liable = true; cls = "b-red"; }
-      } else if (exempt === "self_fx" && issue !== null && issue >= D_99_09_18) { status = "معاف (بند ۸-۳)"; cls = "b-green"; }
+      } else if (!x.issue || issue === null) { status = "⚠ تاریخ صدور حواله لازم است"; cls = "b-amber"; }
+      else if (exempt === "self_fx" && issue >= D_99_09_18) { status = "معاف (بند ۸-۳)"; cls = "b-green"; }
       else if (exempt === "facility") { status = "معاف (بند ۸-۹)"; cls = "b-green"; }
       else if (exempt === "gov") { status = "بررسی معافیت (۸-۶)"; cls = "b-amber"; }
       else if (exempt === "sanction") { status = "متوقف (بند ۳-۶)"; cls = "b-amber"; }
       else if (exempt === "fraud") { status = "حکم قضایی (۳-۷)"; cls = "b-amber"; }
-      else if (issue === null || clr === null) { status = "تاریخ نامعتبر"; cls = "b-amber"; }
+      else if (clr === null) { status = "تاریخ نامعتبر"; cls = "b-amber"; }
+      else if (clr < D_01_05_10) { status = "خارج از بند ۸ (قبل از ۱۴۰۱/۰۵/۱۰)"; cls = "b-slate"; }
+      else if (issue < D_01_05_10 && clr <= jToDay(1403, 4, 14)) { status = "خارج از تبصره بند ۸"; cls = "b-slate"; }
       else {
         const r = getBaseDays(grp, unit, "remit", issue);
         const a10w = applyAmend5(issue, issue + r.a10, useWar);
@@ -1596,7 +1619,7 @@
       const feeS = toEn(document.getElementById("dpFee").value).replace(/[,،\s]/g, "") || "0";
       const rtS = toEn(document.getElementById("dpRateT").value).replace(/[,،\s]/g, "");
       const rcS = toEn(document.getElementById("dpRateC").value).replace(/[,،\s]/g, "");
-      if (parseJ(taminS) === null || parseJ(clearS) === null || (issueS && parseJ(issueS) === null)) { err.style.display = "block"; err.textContent = "⛔ تاریخ‌های تأمین، صدور و ترخیص را صحیح (YYYY/MM/DD) وارد کنید."; return; }
+      if (parseJ(taminS) === null || !issueS || parseJ(issueS) === null || parseJ(clearS) === null) { err.style.display = "block"; err.textContent = "⛔ تاریخ‌های تأمین، صدور حواله و ترخیص همگی الزامی‌اند (YYYY/MM/DD)."; return; }
       if (!amtS || isNaN(amtS) || +amtS <= 0 || isNaN(feeS) || +feeS < 0 || !rtS || isNaN(rtS) || +rtS < 0 || !rcS || isNaN(rcS) || +rcS < 0) { err.style.display = "block"; err.textContent = "⛔ مبلغ حواله، هزینه و نرخ‌های تأمین/ترخیص را به عدد معتبر وارد کنید."; return; }
       const rec = { ref, tamin: taminS, issue: issueS, clear: clearS, amt: (+amtS).toFixed(2), fee: (+feeS).toFixed(2), curr: document.getElementById("dpCurr").value, rt: +rtS, rc: +rcS, mode: document.getElementById("dpMode").value };
       if (dpEditIdx !== null && dpRows[dpEditIdx]) {
@@ -1649,10 +1672,11 @@
       const rows = codes.map(code => {
         if (isGoldCode(code)) return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge b-amber">★ طلا (شیت مجزا)</span></td><td>در تب واردات طلا بررسی شود</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>`;
         const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
+        const isSpec = ["used","temp","mach","pref"].includes(fbGrp);
         let g = fbGrp, tag = "عادی (طبق فرم)", desc = "—";
-        if (r11 && r12) { g = "l352"; tag = "مشترک ۱۱ و ۱۲"; desc = r11[2]; }
-        else if (r11) { g = "l352"; tag = "پیوست ۱۱ (۳۵۲)"; desc = r11[2]; }
-        else if (r12) { g = "l74"; tag = "پیوست ۱۲ (۷۴)"; desc = r12[2]; }
+        if (r11 && r12) { if (!isSpec) g = "l352"; tag = isSpec ? `مشترک ۱۱/۱۲ (سقف خاص)` : "مشترک ۱۱ و ۱۲"; desc = r11[2]; }
+        else if (r11) { if (!isSpec) g = "l352"; tag = isSpec ? `پیوست ۱۱ (سقف خاص)` : "پیوست ۱۱ (۳۵۲)"; desc = r11[2]; }
+        else if (r12) { if (!isSpec) g = "l74"; tag = isSpec ? `پیوست ۱۲ (سقف خاص)` : "پیوست ۱۲ (۷۴)"; desc = r12[2]; }
         if ((g === "l74" || g === "temp") && unit === "n") {
           return `<tr><td class="c code-cell">${code}</td><td class="c"><span class="badge b-red">${tag}</span></td><td>${escHtml(desc)}</td><td class="c">غیرمجاز</td><td class="c"><span class="badge b-red">فقط تولیدی</span></td><td class="c">غیرمجاز</td></tr>`;
         }
