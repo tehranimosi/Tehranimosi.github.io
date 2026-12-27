@@ -200,6 +200,7 @@ Public Sub ClearGoldFormFull()
     wg.Range("B7").Value = "xxxx/xx/xx"
     wg.Range("E7").Value = "xxxx/xx/xx"
     wg.Range("B10").Value = "xxxx/xx/xx"
+    wg.Range("E10").Value = "طلا (شمش استاندارد)"
     wg.Range("B5").Value = "حواله ارزی"
     wg.Range("E5").Value = "بله"
     wg.Calculate
