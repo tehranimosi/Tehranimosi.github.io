@@ -322,14 +322,14 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v17 — همگام با اکسل ۱۴ شیتی</span>
+        <span class="meta-tag accent">نسخه v18 — همگام با اکسل ۱۴ شیتی</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
         <span class="meta-tag">۳۵۲ + ۷۴ ردیف تعرفه رسمی</span>
       </div>
       <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-        <a class="btn btn-ok" style="text-decoration:none;flex:1 1 220px;max-width:340px;" href="./%D9%81%D8%A7%DB%8C%D9%84%20%D9%86%D9%87%D8%A7%DB%8C%DB%8C%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%20%D9%85%D9%87%D9%84%D8%AA%20%D9%87%D8%A7%20%DB%B1%DB%B4%DB%B0%DB%B5%DB%B1%DB%B0%DB%B0%DB%B4%20-%20v17.xlsm" download="فایل نهایی محاسبات مهلت ها ۱۴۰۵۱۰۰۴ - v17.xlsm">⬇ دانلود فایل اکسل (v17.xlsm)</a>
+        <a class="btn btn-ok" style="text-decoration:none;flex:1 1 220px;max-width:340px;" href="./%D9%81%D8%A7%DB%8C%D9%84%20%D9%86%D9%87%D8%A7%DB%8C%DB%8C%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%20%D9%85%D9%87%D9%84%D8%AA%20%D9%87%D8%A7%20%DB%B1%DB%B4%DB%B0%DB%B5%DB%B1%DB%B0%DB%B0%DB%B4%20-%20v18.xlsm" download="فایل نهایی محاسبات مهلت ها ۱۴۰۵۱۰۰۴ - v18.xlsm">⬇ دانلود فایل اکسل (v18.xlsm)</a>
         <a class="btn btn-ghost" style="text-decoration:none;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.32);" href="./RestoreArchive_VBA.bas" download="RestoreArchive_VBA.bas">⬇ دانلود ماژول ماکرو (.bas)</a>
       </div>
     </header>
@@ -485,13 +485,14 @@
                 <label for="inExempt">معافیت یا شرایط خاص</label>
                 <select id="inExempt">
                   <option value="none">هیچ‌کدام (حالت عادی)</option>
-                  <option value="self_fx">بند ۸-۳: منابع ارزی خود واردکننده (از ۱۳۹۹/۰۹/۱۸ به بعد)</option>
+                  <option value="self_fx">بند ۸-۳: فقط «منابع ارزی واردکننده» (ردیف ۴ پاورقی ۱ — نه صادرات خود!)</option>
                   <option value="facility">بند ۸-۹: تسهیلات ارزی (قبل از شروع اقساط)</option>
                   <option value="gov">بند ۸-۶: قرارداد دولتی (تأیید معاون وزیر)</option>
                   <option value="sanction">بند ۳-۶: تحریم (تأیید هیئت‌مدیره)</option>
                   <option value="fraud">بند ۳-۷: کلاهبرداری (حکم قضایی)</option>
                   <option value="ets285">بخشنامه ۳۷۷۰: نرخ ۲۸۵ هزار ریال بعد از ۱۴۰۱/۱۲/۱۴</option>
                 </select>
+                <div class="hint">پاورقی ۱ ص ۴ مقررات ۱۴۰۵/۰۹/۲۸: «ارز حاصل از صادرات خود» (ردیف ۲) با «منابع ارزی واردکننده» (ردیف ۴) متفاوت است و طبق بند ۸-۱ مشمول مابه‌التفاوت است.</div>
               </div>
               <div class="field" id="wrapOldDue">
                 <label for="inOldDue">سررسید پیوست ۸ قدیم دستی <span class="opt">(اختیاری)</span></label>
@@ -687,6 +688,19 @@
     <!-- ==================== TAB 5: OFFICIAL ATTACHMENTS 8, 9 & 10 ==================== -->
     <section id="tab-atts" class="tab-panel">
       <div class="card">
+        <div class="card-hdr"><h2><span class="sec-dot">۷</span>تعریف رسمی «ارزهای در دسترس» — پاورقی ۱ بند ۱۲ (صفحه ۴ مقررات ۱۴۰۵/۰۹/۲۸)</h2><span class="badge b-red">تفکیک بند ۸-۱ از ۸-۳</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th class="c">ردیف</th><th>منبع تأمین ارز (متن رسمی)</th><th>حکم مابه‌التفاوت تأخیر ترخیص</th></tr></thead><tbody>
+          <tr><td class="c">۱</td><td>منابع بانک مرکزی ج.ا.ا</td><td><span class="badge b-red">مشمول (بند ۸-۱)</span> — مگر تسهیلات واجد بند ۸-۹</td></tr>
+          <tr><td class="c">۲</td><td><strong>ارز حاصل از صادرات خود</strong></td><td><span class="badge b-red">مشمول (بند ۸-۱)</span> — معافیت بند ۸-۳ شامل این منبع <strong>نیست</strong>!</td></tr>
+          <tr><td class="c">۳</td><td>ارز حاصل از صادرات دیگران</td><td><span class="badge b-red">مشمول (بند ۸-۱)</span></td></tr>
+          <tr><td class="c">۴</td><td><strong>منابع ارزی واردکننده</strong></td><td><span class="badge b-green">معاف (بند ۸-۳)</span> — برای حواله‌های از ۱۳۹۹/۰۹/۱۸ به بعد (رفع تعهد الزامی!)</td></tr>
+          <tr><td class="c">۵</td><td>منابع ارزی دیگران</td><td><span class="badge b-red">مشمول (بند ۸-۱)</span></td></tr>
+          <tr><td class="c">۶</td><td>منابع مؤسسه اعتباری</td><td><span class="badge b-amber">عادی: بند ۸-۱</span> | <span class="badge b-green">تسهیلاتی قبل از اقساط: بند ۸-۹</span></td></tr>
+          <tr><td class="c">۷</td><td>مرکز مبادله ارز و طلای ایران</td><td><span class="badge b-red">مشمول (بند ۸-۱)</span></td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="card">
         <div class="card-hdr"><h2><span class="sec-dot">۸</span>پیوست شماره (۸) — ۰۵/۲۵۴۲۹۴ مورخ ۱۴۰۵/۰۹/۲۸</h2><span class="badge b-blue">۳ ستون جدید</span></div>
         <div class="tbl-wrap"><table><thead><tr><th>نوع کالا</th><th class="c">انتقال ارز از تأمین ارز</th><th class="c">ایفای تعهد ارزی وارداتی (از صدور حواله تا سند ترخیص)</th><th class="c">تغییر نسبت به قدیم</th></tr></thead><tbody>
           <tr><td>ماشین‌آلات و تجهیزات خط تولید (دوره ساخت صمت)</td><td class="c">۳۰ روز تقویمی</td><td class="c"><strong>۵۱۰ روز تقویمی</strong></td><td class="c"><span class="badge b-amber">ستون مجموع ۵۴۰ حذف شد</span></td></tr>
@@ -832,6 +846,7 @@
 
     // Populate Attachment 9 Picker + Table
     const att9Sel = document.getElementById("inAtt9");
+    function isOwnFxSource() { const v = (document.getElementById("inAtt9")?.value || "").trim(); return !v || v.startsWith("منابع واردکننده"); }
     ATT9_ROWS.forEach((r, i) => {
       const o = document.createElement("option"); o.value = i; o.textContent = r[0];
       if (i === 7) o.selected = true; // مرکز مبادله مستقیم
@@ -1091,7 +1106,8 @@
       // Attachment 10 status
       let a10St = "", a10Cls = "ok", pay180 = null, taz7 = null;
       if (rem) {
-        if (exempt === "self_fx" && baseDay >= D_99_09_18) a10St = "معاف صرفاً از پرداخت مابه‌التفاوت تأخیر ترخیص (بند ۸-۳) — رعایت ضوابط رفع تعهد ارزی همچنان الزامی است!";
+        if (exempt === "self_fx" && !isOwnFxSource()) { a10Cls = "danger"; a10St = "⛔ خطای بند ۸-۳: محل تأمین انتخاب‌شده «منابع ارزی واردکننده» نیست (پاورقی ۱ ص ۴)! ارز حاصل از صادرات خود/دیگران، مرکز مبادله و... طبق بند ۸-۱ مشمول مابه‌التفاوت هستند."; }
+        else if (exempt === "self_fx" && baseDay >= D_99_09_18) a10St = "معاف صرفاً از پرداخت مابه‌التفاوت تأخیر ترخیص (بند ۸-۳) — رعایت ضوابط رفع تعهد ارزی همچنان الزامی است!";
         else if (exempt === "facility") a10St = "معاف در طول دوره اجرا و قبل از شروع بازپرداخت اقساط (بند ۸-۹).";
         else if (exempt === "gov") { a10St = "بررسی معافیت تا ۱ سال تأخیر با تأیید معاون وزیر (بند ۸-۶؛ قبل از ۱۴۰۰/۰۴/۱۴ غیرقابل استرداد)."; a10Cls = "warn"; }
         else if (exempt === "sanction") { a10St = "توقف شمارش تا تاریخ رفع مسدودی تأییدشده توسط هیئت‌مدیره (بند ۳-۶)."; a10Cls = "warn"; }
@@ -1119,6 +1135,7 @@
       }
       if (rem && baseDay < D_01_05_10) notes.push(`<strong>بند ۸ و تبصره آن:</strong> اسناد قبل از ۱۴۰۱/۰۵/۱۰ با ترخیص قطعی بعد از ۱۴۰۳/۰۴/۱۴ مشمول مابه‌التفاوت از تأمین تا ترخیص است.`);
       if (rem && baseDay < D_97_05_16) notes.push(`<strong>توجه تاریخی:</strong> ستون قدیم پیوست ۱۰ برای تأمین ارز از ۱۳۹۷/۰۵/۱۶ به بعد است.`);
+      if ((document.getElementById("inAtt9")?.value || "").startsWith("صادرات خود") && exempt !== "self_fx") notes.push(`<strong>یادآوری بند ۸-۱ (پاورقی ۱ ص ۴):</strong> «ارز حاصل از صادرات خود» (ردیف ۲) با «منابع ارزی واردکننده» (ردیف ۴) متفاوت است و مشمول مابه‌التفاوت تأخیر ترخیص است.`);
       if (custAdd > 0) notes.push(rem ? `<strong>مغایرت تبصره بند ۱۷:</strong> عبارت «تاریخ اظهار کالا» در فایل ۲۸ آذر جا افتاده؛ فقط رسید مالی/قبض انبار معتبر ملاک است.` : `<strong>بند ۱۷ (اعتبار/برات):</strong> افزایش +${toFa(custAdd)} روز اماکن گمرکی روی مهلت اسناد حمل اعمال نشد؛ صرفاً به پایه ۳۰ روزه ترخیص پس از ارائه اسناد حمل (مجموع ${toFa(30 + custAdd)} روز) اضافه می‌شود.`);
       if (exempt === "ets285") notes.push(`<strong>بخشنامه ۳۷۷۰:</strong> نرخ ۲۸۵ هزار ریال بعد از ۱۴۰۱/۱۲/۱۴ قابل تمدید در کمیته نیست.`);
       if (grp === "l74" && unit === "n") notes.push(`<strong>تضاد:</strong> پیوست ۱۲ (۷۴ ردیف) مخصوص واحدهای تولیدی است!`);
@@ -1337,7 +1354,7 @@
         const rb = remBadge(nf, ref); if (rb.cls === "danger") cExp++;
         let ds = "—";
         if (a10w) {
-          if (exempt === "self_fx" && rBase >= D_99_09_18) ds = "معاف (بند ۸-۳)";
+          if (exempt === "self_fx" && rBase >= D_99_09_18 && isOwnFxSource()) ds = "معاف (بند ۸-۳)";
           else if (exempt === "facility") ds = "معاف (بند ۸-۹)";
           else if (exempt === "gov") ds = "بررسی معافیت (۸-۶)";
           else if (exempt === "sanction") ds = "متوقف (بند ۳-۶)";
@@ -1546,7 +1563,7 @@
         if (rc <= rt) { status = "معاف (کاهش/ثبات نرخ)"; cls = "b-green"; }
         else { status = "مشمول (دستی)"; liable = true; cls = "b-red"; }
       } else if (!x.issue || issue === null) { status = "⚠ تاریخ صدور حواله لازم است"; cls = "b-amber"; }
-      else if (exempt === "self_fx" && issue >= D_99_09_18) { status = "معاف (بند ۸-۳)"; cls = "b-green"; }
+      else if (exempt === "self_fx" && issue >= D_99_09_18 && isOwnFxSource()) { status = "معاف (بند ۸-۳)"; cls = "b-green"; }
       else if (exempt === "facility") { status = "معاف (بند ۸-۹)"; cls = "b-green"; }
       else if (exempt === "gov") { status = "بررسی معافیت (۸-۶)"; cls = "b-amber"; }
       else if (exempt === "sanction") { status = "متوقف (بند ۳-۶)"; cls = "b-amber"; }
@@ -1693,7 +1710,7 @@
         let a10s = "—";
         if (rem) {
           const a10w = applyAmend5(baseDay, baseDay + r.a10, useWar);
-          if (exempt === "self_fx" && baseDay >= D_99_09_18) a10s = "معاف (بند ۸-۳)";
+          if (exempt === "self_fx" && baseDay >= D_99_09_18 && isOwnFxSource()) a10s = "معاف (بند ۸-۳)";
           else if (exempt === "facility") a10s = "معاف (بند ۸-۹)";
           else if (exempt === "gov") a10s = "بررسی معافیت (۸-۶)";
           else if (exempt === "sanction") a10s = "متوقف (بند ۳-۶)";
