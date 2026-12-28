@@ -298,7 +298,7 @@
       .grid-2, .grid-3, .grid-4, .cmp-grid, .dcard-grid, .seg, .tariff-bar { grid-template-columns: 1fr; }
     }
     @media print {
-      /* v27: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
+      /* v27-fixed: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
       body { background: #fff !important; font-size: 10px; }
       .nav-wrap, .no-print, .samples, .toast, button, .btn { display: none !important; }
       .container { max-width: 100%; padding: 0; }
@@ -326,7 +326,7 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v27 — همگام با اکسل ۱۶ شیتی (چاپ تک‌صفحه‌ای A4)</span>
+        <span class="meta-tag accent">نسخه v27-fixed — همگام با اکسل ۱۶ شیتی (چاپ تک‌صفحه‌ای A4)</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
@@ -474,12 +474,12 @@
     </section>
 
 
-    <!-- ==================== TAB: SUPPLEMENTARY & MULTI-CODE (v27) ==================== -->
+    <!-- ==================== TAB: SUPPLEMENTARY & MULTI-CODE (v27-fixed) ==================== -->
     <section id="tab-supp" class="tab-panel">
       <div class="card">
         <div class="card-hdr">
           <h2><span class="sec-dot">ت</span>ورودی تکمیلی و چندکدی</h2>
-          <span class="card-sub">همگام با شیت «ورودی تکمیلی و چندکدی» اکسل v27 — محاسبه‌گر اصلی خلوت می‌ماند</span>
+          <span class="card-sub">همگام با شیت «ورودی تکمیلی و چندکدی» اکسل v27-fixed — محاسبه‌گر اصلی خلوت می‌ماند</span>
         </div>
         <div class="callout blue" style="margin-top:0;">این ورودی‌ها روی همان محاسبه‌گر هوشمند اثر می‌گذارند؛ بعد از تنظیم، به زبانه محاسبه‌گر برگردید و «محاسبه و تحلیل دقیق پرونده» را بزنید. <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('calc')">بازگشت به محاسبه‌گر</button></div>
         <details class="adv-box" style="margin-top:10px;">
@@ -543,12 +543,12 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: REMITTANCES OF ONE ORDER (v27) ==================== -->
+    <!-- ==================== TAB: REMITTANCES OF ONE ORDER (v27-fixed) ==================== -->
     <section id="tab-orders" class="tab-panel">
       <div class="card">
         <div class="card-hdr">
           <h2><span class="sec-dot">ث</span>حواله‌های یک ثبت سفارش</h2>
-          <span class="card-sub">همگام با شیت هم‌نام اکسل v27 — مشخصات مشترک یک بار، هر ردیف یک حواله</span>
+          <span class="card-sub">همگام با شیت هم‌نام اکسل v27-fixed — مشخصات مشترک یک بار، هر ردیف یک حواله</span>
         </div>
         <div class="callout amber" style="margin-top:0;margin-bottom:11px;"><strong>توجه:</strong> نامه پنجم مقاوم‌سازی، مجوز کمیته تمدید و شرط‌های خاص (۸-۵ تا ۸-۹، ۳-۶/۳-۷) روی این بخش اعمال نمی‌شود؛ برای پرونده خاص از محاسبه‌گر و ورودی تکمیلی استفاده کنید.</div>
         <div class="grid-3">
@@ -565,7 +565,7 @@
         </table></div>
         <div class="actions no-print">
           <button type="button" class="btn btn-primary" id="btnOrdAdd">افزودن حواله</button>
-          <button type="button" class="btn btn-ghost" id="btnOrdSample">پر کردن نمونه گزارش v27</button>
+          <button type="button" class="btn btn-ghost" id="btnOrdSample">پر کردن نمونه گزارش v27-fixed</button>
           <button type="button" class="btn btn-ghost" id="btnOrdClear">پاک کردن ردیف‌ها</button>
           <button type="button" class="btn btn-ghost" id="btnOrdPrint" onclick="window.print()">چاپ مقایسه</button>
         </div>
@@ -1773,7 +1773,7 @@
 
     document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast("شماره شبا کپی شد"))));
 
-    // ===== v27: Remittances of one order registration =====
+    // ===== v27-fixed: Remittances of one order registration =====
     const ORD_TYPE_OPTS = [["auto","خودکار از کد تعرفه"],["oth","سایر کالاها"],["pref","ارز ترجیحی"],["mach","دوره ساخت صمت"],["used","مستعمل (۳-۱)"],["temp","ورود موقت (۳-۳)"],["cocoa","دانه کاکائو"],["l352","۳۵۲ ردیف (پیوست ۱۱)"],["l74","۷۴ ردیف (پیوست ۱۲)"]];
     function ordRowHtml() {
       const opts = ORD_TYPE_OPTS.map(([v,t]) => `<option value="${v}">${t}</option>`).join("");
