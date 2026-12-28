@@ -287,6 +287,9 @@
     .iban-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #f8fafc; margin-bottom: 7px; }
     .iban { direction: ltr; unicode-bidi: embed; font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-weight: 800; font-size: 12.2px; background: #e2e8f0; color: var(--navy); padding: 2px 7px; border-radius: 6px; }
 
+    .ord-input { min-width: 92px; padding: 6px 7px !important; font-size: 12px !important; }
+    .ord-input.wide { min-width: 128px; }
+    td .ord-input { background: #fffbeb; }
     .footer { text-align: center; font-size: 11.4px; color: var(--muted); margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line-strong); line-height: 1.7; }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 12.4px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 100; box-shadow: var(--shadow); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -295,7 +298,7 @@
       .grid-2, .grid-3, .grid-4, .cmp-grid, .dcard-grid, .seg, .tariff-bar { grid-template-columns: 1fr; }
     }
     @media print {
-      /* v26-fixed2: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
+      /* v27: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
       body { background: #fff !important; font-size: 10px; }
       .nav-wrap, .no-print, .samples, .toast, button, .btn { display: none !important; }
       .container { max-width: 100%; padding: 0; }
@@ -323,7 +326,7 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v26-fixed2 — همگام با اکسل ۱۴ شیتی (چاپ تک‌صفحه‌ای A4)</span>
+        <span class="meta-tag accent">نسخه v27 — همگام با اکسل ۱۶ شیتی (چاپ تک‌صفحه‌ای A4)</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
@@ -337,6 +340,8 @@
     <div class="nav-wrap no-print">
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="calc">محاسبه‌گر هوشمند</button>
+        <button class="tab-btn" data-tab="supp">ورودی تکمیلی و چندکدی</button>
+        <button class="tab-btn" data-tab="orders">حواله‌های یک ثبت سفارش</button>
         <button class="tab-btn" data-tab="batch">محاسبه گروهی (چند کد)</button>
         <button class="tab-btn" data-tab="diff">مابه‌التفاوت پارت‌ها</button>
         <button class="tab-btn gold-tab" data-tab="gold">واردات طلا (مجزا)</button>
@@ -364,20 +369,6 @@
           <button class="btn btn-ghost" id="btnQuickClear" type="button">پاک کردن</button>
         </div>
         <div id="quickTariffResult" class="feedback"></div>
-        <details class="adv-box" style="margin-top:10px;">
-          <summary>چند کد تعرفه در همین حواله دارید؟ (بررسی سریع و ساده در همین صفحه — بدون رفتن به تب گروهی)</summary>
-          <div style="margin-top:8px;">
-            <div class="hint" style="margin-bottom:6px;">کدهای ۸ رقمی را در هر خط یا با فاصله/ویرگول بنویسید — تاریخ‌ها، نوع واحد و تنظیمات همین صفحه خودکار اعمال می‌شوند.</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;">
-              <textarea id="inlineMultiCodes" rows="2" class="ltr-in" style="flex:1;min-width:220px;text-align:right;" placeholder="84131900 84212120 90184991"></textarea>
-              <div style="display:flex;flex-direction:column;gap:5px;">
-                <button class="btn btn-primary btn-sm" id="btnInlineMulti" type="button">بررسی سریع کدها</button>
-                <button class="btn btn-ghost btn-sm" id="btnInlineMultiClear" type="button">پاک کردن</button>
-              </div>
-            </div>
-            <div id="inlineMultiOut" style="margin-top:8px;"></div>
-          </div>
-        </details>
       </div>
 
       <div class="card no-print">
@@ -460,6 +451,51 @@
           </div>
         </div>
 
+
+        <div class="callout blue no-print" style="margin-top:11px;">ورودی‌های تکمیلی (اماکن گمرکی، ترخیص، دوره ساخت، معافیت و نامه پنجم) و بررسی چندکدی در زبانه جدا «ورودی تکمیلی و چندکدی» است تا محاسبه‌گر خلوت بماند. <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('supp')">رفتن به ورودی تکمیلی</button></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary main-act" id="btnCalc">محاسبه و تحلیل دقیق پرونده</button>
+          <button type="button" class="btn btn-ghost" id="btnReset">پاک کردن فرم</button>
+        </div>
+
+        <div class="samples">
+          <span>نمونه‌های آماده (فقط برای تست سریع):</span>
+          <button type="button" class="chip" data-sample="p_b1">تولیدی — بند ۱ نامه پنجم</button>
+          <button type="button" class="chip" data-sample="p_b3">صدور در بازه جنگ (بند ۳)</button>
+          <button type="button" class="chip" data-sample="used">ماشین‌آلات مستعمل (۳-۱)</button>
+          <button type="button" class="chip" data-sample="mach">دوره ساخت صمت (۱۰/۱۳-۱۰/۱۶)</button>
+          <button type="button" class="chip" data-sample="old99">حواله قدیمی قبل ۹۹/۰۸/۲۸</button>
+          <button type="button" class="chip" data-sample="late_pay">انتقال بیش از ۳۰ روز (سابقه: ۳۲۴۵)</button>
+        </div>
+      </div>
+
+      <div id="calcErr" class="callout red" style="display:none;margin-bottom:12px;"></div>
+      <div id="resultsWrap" style="display:none;"></div>
+    </section>
+
+
+    <!-- ==================== TAB: SUPPLEMENTARY & MULTI-CODE (v27) ==================== -->
+    <section id="tab-supp" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">ت</span>ورودی تکمیلی و چندکدی</h2>
+          <span class="card-sub">همگام با شیت «ورودی تکمیلی و چندکدی» اکسل v27 — محاسبه‌گر اصلی خلوت می‌ماند</span>
+        </div>
+        <div class="callout blue" style="margin-top:0;">این ورودی‌ها روی همان محاسبه‌گر هوشمند اثر می‌گذارند؛ بعد از تنظیم، به زبانه محاسبه‌گر برگردید و «محاسبه و تحلیل دقیق پرونده» را بزنید. <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('calc')">بازگشت به محاسبه‌گر</button></div>
+        <details class="adv-box" style="margin-top:10px;">
+          <summary>چند کد تعرفه در همین حواله دارید؟ (بررسی سریع و ساده در همین صفحه — بدون رفتن به تب گروهی)</summary>
+          <div style="margin-top:8px;">
+            <div class="hint" style="margin-bottom:6px;">کدهای ۸ رقمی را در هر خط یا با فاصله/ویرگول بنویسید — تاریخ‌ها، نوع واحد و تنظیمات همین صفحه خودکار اعمال می‌شوند.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;">
+              <textarea id="inlineMultiCodes" rows="2" class="ltr-in" style="flex:1;min-width:220px;text-align:right;" placeholder="84131900 84212120 90184991"></textarea>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <button class="btn btn-primary btn-sm" id="btnInlineMulti" type="button">بررسی سریع کدها</button>
+                <button class="btn btn-ghost btn-sm" id="btnInlineMultiClear" type="button">پاک کردن</button>
+              </div>
+            </div>
+            <div id="inlineMultiOut" style="margin-top:8px;"></div>
+          </div>
+        </details>
         <details class="adv" id="advBox">
           <summary>گزینه‌های تکمیلی (اماکن گمرکی، ترخیص، تأییدیه دوره ساخت صمت، معافیت بند ۸ و کمیته تمدید ۳۷۸۴)</summary>
           <div class="adv-body">
@@ -504,25 +540,38 @@
             <label class="toggle-box"><input id="chkTpo" type="checkbox" /><div><strong>پرونده مرتبط با کمیته تمدید مهلت واردات (بخشنامه ۳۷۸۴) است</strong> <button type="button" class="btn btn-red btn-sm" style="margin-right:8px;" onclick="switchTab('committee')">باز کردن صفحه کمیته تمدید</button></div></label>
           </div>
         </details>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary main-act" id="btnCalc">محاسبه و تحلیل دقیق پرونده</button>
-          <button type="button" class="btn btn-ghost" id="btnReset">پاک کردن فرم</button>
-        </div>
-
-        <div class="samples">
-          <span>نمونه‌های آماده (فقط برای تست سریع):</span>
-          <button type="button" class="chip" data-sample="p_b1">تولیدی — بند ۱ نامه پنجم</button>
-          <button type="button" class="chip" data-sample="p_b3">صدور در بازه جنگ (بند ۳)</button>
-          <button type="button" class="chip" data-sample="used">ماشین‌آلات مستعمل (۳-۱)</button>
-          <button type="button" class="chip" data-sample="mach">دوره ساخت صمت (۱۰/۱۳-۱۰/۱۶)</button>
-          <button type="button" class="chip" data-sample="old99">حواله قدیمی قبل ۹۹/۰۸/۲۸</button>
-          <button type="button" class="chip" data-sample="late_pay">انتقال بیش از ۳۰ روز (سابقه: ۳۲۴۵)</button>
-        </div>
       </div>
+    </section>
 
-      <div id="calcErr" class="callout red" style="display:none;margin-bottom:12px;"></div>
-      <div id="resultsWrap" style="display:none;"></div>
+    <!-- ==================== TAB: REMITTANCES OF ONE ORDER (v27) ==================== -->
+    <section id="tab-orders" class="tab-panel">
+      <div class="card">
+        <div class="card-hdr">
+          <h2><span class="sec-dot">ث</span>حواله‌های یک ثبت سفارش</h2>
+          <span class="card-sub">همگام با شیت هم‌نام اکسل v27 — مشخصات مشترک یک بار، هر ردیف یک حواله</span>
+        </div>
+        <div class="callout amber" style="margin-top:0;margin-bottom:11px;"><strong>توجه:</strong> نامه پنجم مقاوم‌سازی، مجوز کمیته تمدید و شرط‌های خاص (۸-۵ تا ۸-۹، ۳-۶/۳-۷) روی این بخش اعمال نمی‌شود؛ برای پرونده خاص از محاسبه‌گر و ورودی تکمیلی استفاده کنید.</div>
+        <div class="grid-3">
+          <div class="field"><label for="ordNo">شماره ثبت سفارش</label><input id="ordNo" type="text" class="ltr-in" placeholder="مثلاً 45678901" /></div>
+          <div class="field"><label for="ordCompany">نام شرکت / متقاضی</label><input id="ordCompany" type="text" placeholder="نام شرکت" /></div>
+          <div class="field"><label for="ordTotal">مبلغ کل ثبت سفارش</label><input id="ordTotal" type="text" class="ltr-in" inputmode="decimal" placeholder="1000" /></div>
+          <div class="field"><label for="ordCurr">ارز</label><select id="ordCurr"><option value="EUR">EUR</option><option value="USD">USD</option><option value="AED">AED</option><option value="CNY">CNY</option><option value="TRY">TRY</option><option value="RUB">RUB</option><option value="IQD">IQD</option><option value="OMR">OMR</option><option value="سایر">سایر</option></select></div>
+          <div class="field"><label for="ordUnit">نوع واحد</label><select id="ordUnit"><option value="n" selected>غیرتولیدی (تجاری)</option><option value="p">تولیدی</option></select></div>
+          <div class="field"><label for="ordBuildOk">تأییدیه دوره ساخت صمت معتبر است؟</label><select id="ordBuildOk"><option value="y" selected>بله</option><option value="n">خیر</option></select></div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px;"><table>
+          <thead><tr><th class="c">ردیف</th><th class="c">کد تعرفه</th><th>نوع خاص دستی (اختیاری)</th><th class="c">مبلغ حواله</th><th class="c">تأمین</th><th class="c">صدور</th><th class="c">ترخیص</th><th>نوع مؤثر</th><th class="c">ایفای تعهد</th><th class="c">معافیت پیوست ۱۰</th><th class="c">وضعیت</th><th class="c"></th></tr></thead>
+          <tbody id="ordRows"></tbody>
+        </table></div>
+        <div class="actions no-print">
+          <button type="button" class="btn btn-primary" id="btnOrdAdd">افزودن حواله</button>
+          <button type="button" class="btn btn-ghost" id="btnOrdSample">پر کردن نمونه گزارش v27</button>
+          <button type="button" class="btn btn-ghost" id="btnOrdClear">پاک کردن ردیف‌ها</button>
+          <button type="button" class="btn btn-ghost" id="btnOrdPrint" onclick="window.print()">چاپ مقایسه</button>
+        </div>
+        <div id="ordErr" class="callout red" style="display:none;"></div>
+        <div id="ordCompare" style="margin-top:12px;"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: BATCH MULTI-TARIFF ==================== -->
@@ -1723,6 +1772,111 @@
     });
 
     document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast("شماره شبا کپی شد"))));
+
+    // ===== v27: Remittances of one order registration =====
+    const ORD_TYPE_OPTS = [["auto","خودکار از کد تعرفه"],["oth","سایر کالاها"],["pref","ارز ترجیحی"],["mach","دوره ساخت صمت"],["used","مستعمل (۳-۱)"],["temp","ورود موقت (۳-۳)"],["cocoa","دانه کاکائو"],["l352","۳۵۲ ردیف (پیوست ۱۱)"],["l74","۷۴ ردیف (پیوست ۱۲)"]];
+    function ordRowHtml() {
+      const opts = ORD_TYPE_OPTS.map(([v,t]) => `<option value="${v}">${t}</option>`).join("");
+      return `<td class="c ord-idx"></td>
+        <td><input type="text" class="ltr-in ord-input ord-code" maxlength="8" inputmode="numeric" placeholder="84212200" /></td>
+        <td><select class="ord-input wide ord-type">${opts}</select></td>
+        <td><input type="text" class="ltr-in ord-input ord-amt" inputmode="decimal" placeholder="0" /></td>
+        <td><input type="text" class="ltr-in ord-input ord-tamin" maxlength="10" placeholder="1405/01/01" /></td>
+        <td><input type="text" class="ltr-in ord-input ord-issue" maxlength="10" placeholder="1405/01/10" /></td>
+        <td><input type="text" class="ltr-in ord-input ord-clear" maxlength="10" placeholder="ترخیص" /></td>
+        <td class="ord-eff">—</td><td class="c ord-obl">—</td><td class="c ord-a10">—</td><td class="c ord-st">—</td>
+        <td class="c no-print"><button type="button" class="btn btn-ghost btn-sm ord-del">حذف</button></td>`;
+    }
+    function ordAddRow(data) {
+      const tb = document.getElementById("ordRows");
+      if (tb.rows.length >= 30) { toast("حداکثر ۳۰ حواله"); return null; }
+      const tr = document.createElement("tr"); tr.innerHTML = ordRowHtml(); tb.appendChild(tr);
+      if (data) {
+        tr.querySelector(".ord-code").value = data.code || "";
+        tr.querySelector(".ord-type").value = data.type || "auto";
+        tr.querySelector(".ord-amt").value = data.amt ?? "";
+        tr.querySelector(".ord-tamin").value = data.tamin || "";
+        tr.querySelector(".ord-issue").value = data.issue || "";
+        tr.querySelector(".ord-clear").value = data.clear || "";
+      }
+      tr.querySelectorAll("input,select").forEach(el => el.addEventListener("input", ordCalc));
+      tr.querySelector(".ord-del").addEventListener("click", () => { tr.remove(); ordCalc(); });
+      ordCalc(); return tr;
+    }
+    function ordEffective(code, manual, unit, buildOk) {
+      const special = ["used","temp","mach","pref"].includes(manual);
+      let g = manual === "auto" ? "oth" : manual, note = "";
+      const r11 = A11_MAP.get(code), r12 = A12_MAP.get(code);
+      if (!special && manual === "auto") {
+        if (r11) { g = "l352"; }
+        else if (r12) { g = "l74"; }
+      } else if (special && (r11 || r12)) note = "سقف خاص بر کد مقدم است";
+      if (g === "mach" && !buildOk) { g = "oth"; note = "تأییدیه دوره ساخت معتبر نیست؛ سایر کالاها"; }
+      return { g, label: GROUP_LABELS[g] + (note ? ` (${note})` : "") };
+    }
+    function ordCalc() {
+      const unit = document.getElementById("ordUnit").value;
+      const buildOk = document.getElementById("ordBuildOk").value === "y";
+      const total = parseFloat(toEn(document.getElementById("ordTotal").value).replace(/[,،\s]/g, ""));
+      const curr = document.getElementById("ordCurr").value;
+      let count = 0, sum = 0, cLiab = 0, cEx = 0, cIn = 0, nearObl = Infinity, nearA10 = Infinity;
+      [...document.getElementById("ordRows").rows].forEach((tr, i) => {
+        tr.querySelector(".ord-idx").textContent = toFa(i + 1);
+        const code = toEn(tr.querySelector(".ord-code").value).replace(/\D/g, "");
+        const manual = tr.querySelector(".ord-type").value;
+        const amt = parseFloat(toEn(tr.querySelector(".ord-amt").value).replace(/[,،\s]/g, ""));
+        const taminS = tr.querySelector(".ord-tamin").value.trim(), issueS = tr.querySelector(".ord-issue").value.trim(), clearS = tr.querySelector(".ord-clear").value.trim();
+        const entered = code || manual !== "auto" || !isNaN(amt) || taminS || issueS || clearS;
+        const effEl = tr.querySelector(".ord-eff"), oblEl = tr.querySelector(".ord-obl"), a10El = tr.querySelector(".ord-a10"), stEl = tr.querySelector(".ord-st");
+        if (!entered) { effEl.textContent = oblEl.textContent = a10El.textContent = stEl.textContent = "—"; return; }
+        count++; if (!isNaN(amt)) sum += amt;
+        const issue = parseJ(issueS), tamin = parseJ(taminS), clr = clearS ? parseJ(clearS) : null;
+        if (isGoldCode(code)) { effEl.textContent = "طلا — زبانه واردات طلا"; oblEl.textContent = a10El.textContent = "—"; stEl.innerHTML = `<span class="badge b-amber">شیت طلا</span>`; return; }
+        if (issue === null || (taminS && tamin === null) || (clearS && clr === null)) {
+          effEl.textContent = "تاریخ نامعتبر"; oblEl.textContent = a10El.textContent = "—";
+          stEl.innerHTML = `<span class="badge b-red">خطای تاریخ</span>`; return;
+        }
+        const { g, label } = ordEffective(code, manual, unit, buildOk);
+        effEl.textContent = label;
+        if ((g === "l74" || g === "temp") && unit === "n") {
+          oblEl.textContent = a10El.textContent = "غیرمجاز";
+          stEl.innerHTML = `<span class="badge b-red">فقط تولیدی</span>`; return;
+        }
+        const r = getBaseDays(g, unit, "remit", issue);
+        const oblDue = issue + r.new3800, a10Due = issue + r.a10;
+        oblEl.innerHTML = `${toFa(r.new3800)} روز<br><strong>${fmtJ(oblDue)}</strong>`;
+        a10El.innerHTML = `${toFa(r.a10)} روز${r.old10 ? " (ستون قدیم)" : ""}<br><strong>${fmtJ(a10Due)}</strong>`;
+        if (oblDue < nearObl) nearObl = oblDue;
+        if (a10Due < nearA10) nearA10 = a10Due;
+        if (clr !== null && clr <= a10Due) { cEx++; stEl.innerHTML = `<span class="badge b-green">معاف</span>`; }
+        else if (clr !== null) { cLiab++; stEl.innerHTML = `<span class="badge b-red">مشمول (${toFa(clr - a10Due)} روز تأخیر)</span>`; }
+        else if (TODAY <= a10Due) { cIn++; stEl.innerHTML = `<span class="badge b-blue">در مهلت</span>`; }
+        else { cLiab++; stEl.innerHTML = `<span class="badge b-red">مشمول (${toFa(TODAY - a10Due)} روز گذشته)</span>`; }
+      });
+      const remain = isNaN(total) ? null : total - sum;
+      const fmtAmt = v => toFa(Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }));
+      document.getElementById("ordCompare").innerHTML = `<div class="grid-4">
+        <div class="kpi info"><div class="kl">تعداد حواله‌های واردشده</div><div class="kv">${toFa(count)} حواله</div><div class="ks">جمع مبلغ: ${fmtAmt(sum)} ${curr}</div></div>
+        <div class="kpi ${remain !== null && remain < 0 ? "danger" : "ok"}"><div class="kl">مانده ثبت سفارش</div><div class="kv">${remain === null ? "—" : fmtAmt(remain) + " " + curr}</div><div class="ks">مبلغ کل: ${isNaN(total) ? "—" : fmtAmt(total) + " " + curr}</div></div>
+        <div class="kpi warn"><div class="kl">نزدیک‌ترین سررسید ایفای تعهد</div><div class="kv">${nearObl < Infinity ? fmtJ(nearObl) : "—"}</div><div class="ks">نزدیک‌ترین معافیت پیوست ۱۰: ${nearA10 < Infinity ? fmtJ(nearA10) : "—"}</div></div>
+        <div class="kpi ${cLiab ? "danger" : "ok"}"><div class="kl">وضعیت مابه‌التفاوت</div><div class="kv">${toFa(cLiab)} مشمول | ${toFa(cEx)} معاف | ${toFa(cIn)} در مهلت</div><div class="ks">بدون نامه پنجم و کمیته</div></div>
+      </div>`;
+      return { count, sum, remain, nearObl, nearA10, cLiab, cEx, cIn };
+    }
+    window.ordCalc = ordCalc; window.ordAddRow = ordAddRow;
+    document.getElementById("btnOrdAdd").addEventListener("click", () => ordAddRow());
+    document.getElementById("btnOrdClear").addEventListener("click", () => { document.getElementById("ordRows").innerHTML = ""; ordAddRow(); ordAddRow(); ordAddRow(); });
+    document.getElementById("btnOrdSample").addEventListener("click", () => {
+      document.getElementById("ordTotal").value = "1000"; document.getElementById("ordCurr").value = "EUR";
+      document.getElementById("ordUnit").value = "n"; document.getElementById("ordBuildOk").value = "y";
+      document.getElementById("ordRows").innerHTML = "";
+      ordAddRow({ code: "", type: "oth", amt: 400, tamin: "1405/01/01", issue: "1405/01/10", clear: "1405/03/01" });
+      ordAddRow({ code: "84212200", type: "auto", amt: 300, tamin: "1405/01/01", issue: "1405/01/10", clear: "" });
+      ordAddRow({ code: "", type: "pref", amt: 200, tamin: "1405/01/01", issue: "1405/01/10", clear: "1405/06/01" });
+    });
+    ["ordTotal","ordCurr","ordUnit","ordBuildOk"].forEach(id => document.getElementById(id).addEventListener("input", ordCalc));
+    ordAddRow(); ordAddRow(); ordAddRow();
+
   </script>
 </body>
 </html>
