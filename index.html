@@ -298,7 +298,7 @@
       .grid-2, .grid-3, .grid-4, .cmp-grid, .dcard-grid, .seg, .tariff-bar { grid-template-columns: 1fr; }
     }
     @media print {
-      /* v27-fixed: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
+      /* v27: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
       body { background: #fff !important; font-size: 10px; }
       .nav-wrap, .no-print, .samples, .toast, button, .btn { display: none !important; }
       .container { max-width: 100%; padding: 0; }
@@ -326,7 +326,7 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v27-fixed — همگام با اکسل ۱۶ شیتی (چاپ تک‌صفحه‌ای A4)</span>
+        <span class="meta-tag accent">نسخه v28 — همگام با اکسل ۱۶ شیتی (چاپ تک‌صفحه‌ای A4)</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
@@ -474,12 +474,12 @@
     </section>
 
 
-    <!-- ==================== TAB: SUPPLEMENTARY & MULTI-CODE (v27-fixed) ==================== -->
+    <!-- ==================== TAB: SUPPLEMENTARY & MULTI-CODE (v27) ==================== -->
     <section id="tab-supp" class="tab-panel">
       <div class="card">
         <div class="card-hdr">
           <h2><span class="sec-dot">ت</span>ورودی تکمیلی و چندکدی</h2>
-          <span class="card-sub">همگام با شیت «ورودی تکمیلی و چندکدی» اکسل v27-fixed — محاسبه‌گر اصلی خلوت می‌ماند</span>
+          <span class="card-sub">همگام با شیت «ورودی تکمیلی و چندکدی» اکسل v28 — محاسبه‌گر اصلی خلوت می‌ماند</span>
         </div>
         <div class="callout blue" style="margin-top:0;">این ورودی‌ها روی همان محاسبه‌گر هوشمند اثر می‌گذارند؛ بعد از تنظیم، به زبانه محاسبه‌گر برگردید و «محاسبه و تحلیل دقیق پرونده» را بزنید. <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('calc')">بازگشت به محاسبه‌گر</button></div>
         <details class="adv-box" style="margin-top:10px;">
@@ -543,12 +543,12 @@
       </div>
     </section>
 
-    <!-- ==================== TAB: REMITTANCES OF ONE ORDER (v27-fixed) ==================== -->
+    <!-- ==================== TAB: REMITTANCES OF ONE ORDER (v27) ==================== -->
     <section id="tab-orders" class="tab-panel">
       <div class="card">
         <div class="card-hdr">
           <h2><span class="sec-dot">ث</span>حواله‌های یک ثبت سفارش</h2>
-          <span class="card-sub">همگام با شیت هم‌نام اکسل v27-fixed — مشخصات مشترک یک بار، هر ردیف یک حواله</span>
+          <span class="card-sub">همگام با شیت هم‌نام اکسل v28 — مشخصات مشترک یک بار، هر ردیف یک حواله</span>
         </div>
         <div class="callout amber" style="margin-top:0;margin-bottom:11px;"><strong>توجه:</strong> نامه پنجم مقاوم‌سازی، مجوز کمیته تمدید و شرط‌های خاص (۸-۵ تا ۸-۹، ۳-۶/۳-۷) روی این بخش اعمال نمی‌شود؛ برای پرونده خاص از محاسبه‌گر و ورودی تکمیلی استفاده کنید.</div>
         <div class="grid-3">
@@ -565,7 +565,7 @@
         </table></div>
         <div class="actions no-print">
           <button type="button" class="btn btn-primary" id="btnOrdAdd">افزودن حواله</button>
-          <button type="button" class="btn btn-ghost" id="btnOrdSample">پر کردن نمونه گزارش v27-fixed</button>
+          <button type="button" class="btn btn-ghost" id="btnOrdSample">پر کردن نمونه گزارش v28</button>
           <button type="button" class="btn btn-ghost" id="btnOrdClear">پاک کردن ردیف‌ها</button>
           <button type="button" class="btn btn-ghost" id="btnOrdPrint" onclick="window.print()">چاپ مقایسه</button>
         </div>
@@ -1773,7 +1773,7 @@
 
     document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast("شماره شبا کپی شد"))));
 
-    // ===== v27-fixed: Remittances of one order registration =====
+    // ===== v28: Remittances of one order registration =====
     const ORD_TYPE_OPTS = [["auto","خودکار از کد تعرفه"],["oth","سایر کالاها"],["pref","ارز ترجیحی"],["mach","دوره ساخت صمت"],["used","مستعمل (۳-۱)"],["temp","ورود موقت (۳-۳)"],["cocoa","دانه کاکائو"],["l352","۳۵۲ ردیف (پیوست ۱۱)"],["l74","۷۴ ردیف (پیوست ۱۲)"]];
     function ordRowHtml() {
       const opts = ORD_TYPE_OPTS.map(([v,t]) => `<option value="${v}">${t}</option>`).join("");
@@ -1822,20 +1822,27 @@
       let count = 0, sum = 0, cLiab = 0, cEx = 0, cIn = 0, nearObl = Infinity, nearA10 = Infinity;
       [...document.getElementById("ordRows").rows].forEach((tr, i) => {
         tr.querySelector(".ord-idx").textContent = toFa(i + 1);
-        const code = toEn(tr.querySelector(".ord-code").value).replace(/\D/g, "");
+        const codeRaw = tr.querySelector(".ord-code").value.trim();
+        const code = codeRaw;
         const manual = tr.querySelector(".ord-type").value;
         const amt = parseFloat(toEn(tr.querySelector(".ord-amt").value).replace(/[,،\s]/g, ""));
-        const taminS = tr.querySelector(".ord-tamin").value.trim(), issueS = tr.querySelector(".ord-issue").value.trim(), clearS = tr.querySelector(".ord-clear").value.trim();
+        const normD = v => /^x{4}\/x{2}\/x{2}$/i.test(v) ? "" : v;
+        const taminS = normD(tr.querySelector(".ord-tamin").value.trim()), issueS = normD(tr.querySelector(".ord-issue").value.trim()), clearS = normD(tr.querySelector(".ord-clear").value.trim());
         const entered = code || manual !== "auto" || !isNaN(amt) || taminS || issueS || clearS;
         const effEl = tr.querySelector(".ord-eff"), oblEl = tr.querySelector(".ord-obl"), a10El = tr.querySelector(".ord-a10"), stEl = tr.querySelector(".ord-st");
         if (!entered) { effEl.textContent = oblEl.textContent = a10El.textContent = stEl.textContent = "—"; return; }
-        count++; if (!isNaN(amt)) sum += amt;
+        const codeBad = codeRaw !== "" && !/^[0-9]{8}$/.test(codeRaw);
+        if (codeBad) { effEl.textContent = "⛔ کد نامعتبر (۸ رقم انگلیسی)"; oblEl.textContent = a10El.textContent = "—"; stEl.innerHTML = `<span class="badge b-red">کد نامعتبر</span>`; return; }
+        if (!isNaN(amt) && amt < 0) { effEl.textContent = "⛔ مبلغ منفی"; oblEl.textContent = a10El.textContent = "—"; stEl.innerHTML = `<span class="badge b-red">خطای مبلغ</span>`; return; }
         const issue = parseJ(issueS), tamin = parseJ(taminS), clr = clearS ? parseJ(clearS) : null;
         if (isGoldCode(code)) { effEl.textContent = "طلا — زبانه واردات طلا"; oblEl.textContent = a10El.textContent = "—"; stEl.innerHTML = `<span class="badge b-amber">شیت طلا</span>`; return; }
         if (issue === null || (taminS && tamin === null) || (clearS && clr === null)) {
           effEl.textContent = "تاریخ نامعتبر"; oblEl.textContent = a10El.textContent = "—";
           stEl.innerHTML = `<span class="badge b-red">خطای تاریخ</span>`; return;
         }
+        const inBank = A11_MAP.has(code) || A12_MAP.has(code);
+        if (code && !inBank && manual === "auto") { effEl.textContent = "⚠ در بانک تعرفه نیست؛ نوع دستی انتخاب کنید"; oblEl.textContent = a10El.textContent = "—"; stEl.innerHTML = `<span class="badge b-amber">بدون عدد قطعی</span>`; return; }
+        count++; if (!isNaN(amt)) sum += amt;
         const { g, label } = ordEffective(code, manual, unit, buildOk);
         effEl.textContent = label;
         if ((g === "l74" || g === "temp") && unit === "n") {
@@ -1846,8 +1853,8 @@
         const oblDue = issue + r.new3800, a10Due = issue + r.a10;
         oblEl.innerHTML = `${toFa(r.new3800)} روز<br><strong>${fmtJ(oblDue)}</strong>`;
         a10El.innerHTML = `${toFa(r.a10)} روز${r.old10 ? " (ستون قدیم)" : ""}<br><strong>${fmtJ(a10Due)}</strong>`;
-        if (oblDue < nearObl) nearObl = oblDue;
-        if (a10Due < nearA10) nearA10 = a10Due;
+        if (clr === null && oblDue >= TODAY && oblDue < nearObl) nearObl = oblDue;
+        if (clr === null && a10Due >= TODAY && a10Due < nearA10) nearA10 = a10Due;
         if (clr !== null && clr <= a10Due) { cEx++; stEl.innerHTML = `<span class="badge b-green">معاف</span>`; }
         else if (clr !== null) { cLiab++; stEl.innerHTML = `<span class="badge b-red">مشمول (${toFa(clr - a10Due)} روز تأخیر)</span>`; }
         else if (TODAY <= a10Due) { cIn++; stEl.innerHTML = `<span class="badge b-blue">در مهلت</span>`; }
@@ -1857,7 +1864,7 @@
       const fmtAmt = v => toFa(Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }));
       document.getElementById("ordCompare").innerHTML = `<div class="grid-4">
         <div class="kpi info"><div class="kl">تعداد حواله‌های واردشده</div><div class="kv">${toFa(count)} حواله</div><div class="ks">جمع مبلغ: ${fmtAmt(sum)} ${curr}</div></div>
-        <div class="kpi ${remain !== null && remain < 0 ? "danger" : "ok"}"><div class="kl">مانده ثبت سفارش</div><div class="kv">${remain === null ? "—" : fmtAmt(remain) + " " + curr}</div><div class="ks">مبلغ کل: ${isNaN(total) ? "—" : fmtAmt(total) + " " + curr}</div></div>
+        <div class="kpi ${remain !== null && remain < 0 ? "danger" : "ok"}"><div class="kl">مانده ثبت سفارش</div><div class="kv">${remain === null ? "—" : fmtAmt(remain) + " " + curr}</div><div class="ks">مبلغ کل: ${isNaN(total) ? "—" : fmtAmt(total) + " " + curr}${remain !== null && remain < 0 ? " — ⚠ جمع حواله‌ها از مبلغ ثبت سفارش بیشتر است" : ""}</div></div>
         <div class="kpi warn"><div class="kl">نزدیک‌ترین سررسید ایفای تعهد</div><div class="kv">${nearObl < Infinity ? fmtJ(nearObl) : "—"}</div><div class="ks">نزدیک‌ترین معافیت پیوست ۱۰: ${nearA10 < Infinity ? fmtJ(nearA10) : "—"}</div></div>
         <div class="kpi ${cLiab ? "danger" : "ok"}"><div class="kl">وضعیت مابه‌التفاوت</div><div class="kv">${toFa(cLiab)} مشمول | ${toFa(cEx)} معاف | ${toFa(cIn)} در مهلت</div><div class="ks">بدون نامه پنجم و کمیته</div></div>
       </div>`;
