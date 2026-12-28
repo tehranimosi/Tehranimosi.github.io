@@ -295,16 +295,17 @@
       .grid-2, .grid-3, .grid-4, .cmp-grid, .dcard-grid, .seg, .tariff-bar { grid-template-columns: 1fr; }
     }
     @media print {
-      body { background: #fff !important; font-size: 11px; }
-      .nav-wrap, .no-print, .samples, .toast { display: none !important; }
+      /* v26-fixed2: چاپ تک‌صفحه‌ای A4 (Fit 1×1) — فقط بخش اصلی، بدون دکمه‌ها */
+      body { background: #fff !important; font-size: 10px; }
+      .nav-wrap, .no-print, .samples, .toast, button, .btn { display: none !important; }
       .container { max-width: 100%; padding: 0; }
-      .hero { box-shadow: none; padding: 10px 14px; border-radius: 8px; }
-      .card { box-shadow: none; break-inside: avoid; padding: 10px 12px; }
+      .hero { box-shadow: none; padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; }
+      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; padding: 6px 8px; margin-bottom: 6px; }
       .cmp-grid { grid-template-columns: repeat(2,1fr) !important; }
       .grid-3 { grid-template-columns: repeat(3,1fr) !important; }
       .tab-panel { display: none !important; }
       .tab-panel.active { display: block !important; }
-      @page { size: A4 portrait; margin: 10mm; }
+      @page { size: A4 portrait; margin: 6mm; }
     }
   </style>
 </head>
@@ -322,7 +323,7 @@
         <div class="today-chip"><span>امروز (شمسی)</span><strong id="todayDisplay">—</strong></div>
       </div>
       <div class="hero-meta">
-        <span class="meta-tag accent">نسخه v26 — همگام با اکسل ۱۴ شیتی</span>
+        <span class="meta-tag accent">نسخه v26-fixed2 — همگام با اکسل ۱۴ شیتی (چاپ تک‌صفحه‌ای A4)</span>
         <span class="meta-tag">پیوست ۹ هوشمند (۰۵/۱۶۶۶۵۸)</span>
         <span class="meta-tag">واردات طلا مجزا (۱۲-۴ تا ۱۲-۶)</span>
         <span class="meta-tag">کمیته تمدید ۳۷۸۴ (۰۵/۱۸۶۸۰۳)</span>
